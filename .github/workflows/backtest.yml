@@ -1,0 +1,67 @@
+name: backtest
+
+# Uruchamiany ręcznie: zakładka Actions -> backtest -> Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      timerange:
+        description: "Zakres backtestu (YYYYMMDD-YYYYMMDD, puste = do dziś)"
+        default: "20240601-"
+      min_volume:
+        description: "Minimalny obrót 24 h pary (USDT) przy wyborze listy par"
+        default: "5000000"
+      fee:
+        description: "Opłata za stronę transakcji (taker Bitget ~0.0006)"
+        default: "0.0006"
+      wallet:
+        description: "Kapitał startowy (USDT)"
+        default: "100"
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install freqtrade==2026.11
+
+      - name: Lista par z Bitget
+        run: |
+          python scripts/make_pairlist.py ${{ inputs.min_volume }} > user_data/config.pairs.json
+          cat user_data/config.pairs.json
+
+      - name: Pobranie danych (H1, D1, funding)
+        run: |
+          freqtrade download-data --userdir user_data \
+            -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
+            --trading-mode futures -t 1h 1d --timerange 20231001-
+          freqtrade download-data --userdir user_data -c user_data/config.json \
+            --trading-mode futures -t 1h 1d --timerange 20231001- --pairs "BTC/USDT:USDT"
+
+      - name: Backtest
+        run: |
+          freqtrade backtesting --userdir user_data \
+            -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
+            --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
+            --dry-run-wallet ${{ inputs.wallet }} \
+            --breakdown month --export trades --cache none | tee backtest.txt
+
+      - name: Podsumowanie
+        if: always()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          sed -n '/BACKTESTING REPORT/,$p' backtest.txt >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wyniki-backtestu
+          path: |
+            backtest.txt
+            user_data/backtest_results/
+            user_data/config.pairs.json

@@ -1,0 +1,25 @@
+{
+    "//": "Skopiuj jako config.private.json NA SERWERZE. Nigdy nie wrzucaj tego pliku do repo.",
+    "exchange": {
+        "key": "WKLEJ_KLUCZ_API",
+        "secret": "WKLEJ_SECRET",
+        "password": "WKLEJ_HASLO_KLUCZA_BITGET"
+    },
+    "telegram": {
+        "enabled": true,
+        "token": "TOKEN_OD_BOTFATHER",
+        "chat_id": "TWOJ_CHAT_ID"
+    },
+    "api_server": {
+        "enabled": true,
+        "listen_ip_address": "0.0.0.0",
+        "listen_port": 8080,
+        "verbosity": "error",
+        "enable_openapi": false,
+        "CORS_origins": [],
+        "jwt_secret_key": "ZMIEN_NA_LOSOWY_CIAG_MIN_32_ZNAKI_0000000",
+        "ws_token": "ZMIEN_NA_INNY_LOSOWY_CIAG_MIN_32_ZNAKI_000",
+        "username": "igor",
+        "password": "MOCNE_HASLO_DO_PANELU"
+    }
+}
