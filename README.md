@@ -21,7 +21,7 @@ Plik: [`user_data/strategies/AltyTydzien.py`](user_data/strategies/AltyTydzien.p
    wystawiony na giełdzie; bez celu, zamknięcie po 48 h.
 4. **Wielkość pozycji** – ryzyko analizy 2% kapitału × mnożnik zmienności BTC (0,5–2), po równo
    na 3 pary. Dźwignia maks. 3x, margines izolowany.
-5. **Bezpiecznik** – spadek kapitału o 30% od szczytu zatrzymuje nowe wejścia do ręcznego
+5. **Bezpiecznik** – spadek kapitału o 40% od szczytu zatrzymuje nowe wejścia do ręcznego
    odblokowania.
 
 ## Struktura

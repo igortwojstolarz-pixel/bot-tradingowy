@@ -31,7 +31,7 @@ Krok 3 - wielkość pozycji
 
 Bezpieczeństwo
   * Stop wystawiony na giełdzie (config: stoploss_on_exchange).
-  * MaxDrawdown: spadek kapitału o 30% od szczytu zatrzymuje nowe wejścia
+  * MaxDrawdown: spadek kapitału o 40% od szczytu zatrzymuje nowe wejścia
     do ręcznego odblokowania (Telegram /unlock lub FreqUI).
 
 To narzędzie do testów i automatyzacji, nie porada inwestycyjna.
@@ -46,6 +46,8 @@ import numpy as np
 import pandas as pd
 from pandas import DataFrame
 
+from freqtrade.data.history import load_pair_history
+from freqtrade.enums import CandleType, RunMode
 from freqtrade.persistence import Trade
 from freqtrade.strategy import IStrategy, stoploss_from_absolute
 
@@ -92,6 +94,20 @@ def atr(df: DataFrame, period: int = 14) -> pd.Series:
         axis=1,
     ).max(axis=1)
     return tr.rolling(period).mean()
+
+
+def resample_d1(h1: DataFrame) -> DataFrame:
+    """Świece D1 (UTC) zbudowane ze świec H1."""
+    h = h1[["date", "open", "high", "low", "close", "volume"]].copy()
+    h["date"] = pd.to_datetime(h["date"], utc=True)
+    d = (
+        h.set_index("date")
+        .resample("1D", label="left", closed="left")
+        .agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"})
+        .dropna()
+        .reset_index()
+    )
+    return d
 
 
 def daily_stats(d1: DataFrame) -> DataFrame:
@@ -314,13 +330,13 @@ class AltyTydzien(IStrategy):
     def protections(self):
         return [
             {
-                # Spadek kapitału o 30% od szczytu = koniec nowych wejść do ręcznego odblokowania
+                # Spadek kapitału o 40% od szczytu (decyzja Igora 6.12.2026 po backteście) = koniec nowych wejść do ręcznego odblokowania
                 "method": "MaxDrawdown",
                 "calculation_mode": "equity",
                 "lookback_period_candles": 24 * 365,
                 "trade_limit": 1,
                 "stop_duration_candles": 24 * 365 * 5,
-                "max_allowed_drawdown": 0.30,
+                "max_allowed_drawdown": 0.40,
             }
         ]
 
@@ -329,6 +345,7 @@ class AltyTydzien(IStrategy):
         self._picks_key = None
         self._picks = pd.DataFrame()
         self._h1_cache: dict[str, DataFrame] = {}
+        self._full_h1: dict[str, DataFrame] = {}
 
     # ---------- dane ----------
     def informative_pairs(self):
@@ -339,17 +356,58 @@ class AltyTydzien(IStrategy):
         inf.append((BTC_PAIR, "1h"))
         return inf
 
+    def _is_rwa(self, pair: str) -> bool:
+        """Tokenizowane akcje, ETF-y i surowce (Bitget: isRwa) - nie są altami, pomijamy."""
+        try:
+            market = self.dp.market(pair) or {}
+        except Exception:
+            return False
+        info = market.get("info") or {}
+        return str(info.get("isRwa", "")).upper() in ("YES", "TRUE", "1")
+
     def _universe(self) -> list[str]:
-        return [p for p in self.dp.current_whitelist() if p != BTC_PAIR]
+        return [
+            p for p in self.dp.current_whitelist() if p != BTC_PAIR and not self._is_rwa(p)
+        ]
+
+    def _is_backtest(self) -> bool:
+        return self.dp.runmode in (RunMode.BACKTEST, RunMode.HYPEROPT)
+
+    def _h1_d1(self, pair: str) -> tuple[DataFrame | None, DataFrame | None]:
+        """
+        Backtest: pełna historia H1 z dysku, D1 zbudowane z H1 (Bitget nie daje długiej historii D1).
+        Live/dry-run: świeże H1 i D1 z giełdy (D1 z giełdy w UTC).
+        """
+        if self._is_backtest():
+            if pair not in self._full_h1:
+                h1 = load_pair_history(
+                    pair=pair,
+                    timeframe="1h",
+                    datadir=self.config["datadir"],
+                    fill_up_missing=False,
+                    data_format=self.config.get("dataformat_ohlcv"),
+                    candle_type=CandleType.FUTURES,
+                )
+                self._full_h1[pair] = h1
+            h1 = self._full_h1[pair]
+            if h1 is None or h1.empty:
+                return None, None
+            return h1, resample_d1(h1)
+        h1 = self.dp.get_pair_dataframe(pair, "1h")
+        d1 = self.dp.get_pair_dataframe(pair, "1d")
+        if d1 is None or d1.empty or len(d1) < MIN_HISTORY_DAYS:
+            d1 = resample_d1(h1) if h1 is not None and not h1.empty else d1
+        return h1, d1
 
     def _ensure_picks(self) -> None:
-        btc_h1 = self.dp.get_pair_dataframe(BTC_PAIR, "1h")
-        btc_d1 = self.dp.get_pair_dataframe(BTC_PAIR, "1d")
+        btc_h1, btc_d1 = self._h1_d1(BTC_PAIR)
         if btc_h1 is None or btc_h1.empty or btc_d1 is None or btc_d1.empty:
             self._picks = pd.DataFrame()
             return
         universe = self._universe()
         key = (str(btc_h1["date"].iloc[-1]), tuple(universe))
+        if self._is_backtest():
+            key = ("backtest", tuple(universe))
         if key == self._picks_key:
             return
 
@@ -360,14 +418,14 @@ class AltyTydzien(IStrategy):
         metrics = {}
         self._h1_cache = {}
         for pair in universe:
-            h1 = self.dp.get_pair_dataframe(pair, "1h")
-            d1 = self.dp.get_pair_dataframe(pair, "1d")
+            h1, d1 = self._h1_d1(pair)
             if h1 is None or h1.empty or d1 is None or d1.empty:
                 continue
             metrics[pair] = pair_metrics(h1, d1)
             self._h1_cache[pair] = h1
         self._picks = select_picks(metrics, btc)
         self._picks_key = key
+        logger.info("Analiz z wyborem par: %d", self._picks["t"].nunique() if not self._picks.empty else 0)
         if not self._picks.empty:
             last = self._picks[self._picks["t"] == self._picks["t"].max()]
             logger.info(
