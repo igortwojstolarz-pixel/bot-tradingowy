@@ -1,0 +1,127 @@
+name: serwer
+
+# Ręczne zarządzanie serwerem Hetzner. Repozytorium jest publiczne, więc ten workflow
+# nigdy nie wypisuje adresu IP ani sekretów: adres IP przychodzi do Igora na Telegramie.
+#
+# 1. adres-ip     - rezerwuje stały adres IPv4 i wysyła go na Telegram (do blokady klucza Bitget)
+# 2. utworz       - stawia serwer (albo odtwarza go z nowymi sekretami); dysk z danymi i IP zostają
+# 3. usun-serwer  - usuwa sam serwer; adres IP i dysk z danymi zostają
+
+on:
+  workflow_dispatch:
+    inputs:
+      akcja:
+        description: "Co zrobić"
+        type: choice
+        options: [adres-ip, utworz, usun-serwer]
+        default: adres-ip
+      tryb:
+        description: "Tryb bota (tylko dla: utworz)"
+        type: choice
+        options: [na-zywo, na-niby]
+        default: na-niby
+      lokalizacja:
+        description: "Lokalizacja Hetzner (fsn1, nbg1, hel1)"
+        type: string
+        default: fsn1
+
+concurrency:
+  group: serwer
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+  LOC: ${{ inputs.lokalizacja }}
+  SERWER: igorstraders
+  IP_NAZWA: igorstraders-ip
+  DYSK: igorstraders-dane
+  ZAPORA: igorstraders-zapora
+
+jobs:
+  serwer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sprawdź sekrety Hetznera i Telegrama
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          brak=""
+          [ -n "$HCLOUD_TOKEN" ] || brak="$brak HCLOUD_TOKEN"
+          [ -n "$TELEGRAM_TOKEN" ] || brak="$brak TELEGRAM_TOKEN"
+          [ -n "$TELEGRAM_CHAT_ID" ] || brak="$brak TELEGRAM_CHAT_ID"
+          if [ -n "$brak" ]; then echo "::error::Brakuje sekretów w GitHubie:$brak"; exit 1; fi
+
+      - uses: hetznercloud/setup-hcloud@v1
+
+      - name: Stały adres IPv4
+        if: inputs.akcja != 'usun-serwer'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if ! hcloud primary-ip describe "$IP_NAZWA" -o json > /dev/null 2>&1; then
+            hcloud primary-ip create --type ipv4 --name "$IP_NAZWA" --location "$LOC" \
+              --enable-protection delete --quiet
+            echo "Utworzono stały adres IPv4."
+          fi
+          IP=$(hcloud primary-ip describe "$IP_NAZWA" -o format='{{.IP}}')
+          echo "::add-mask::$IP"
+          curl -sf -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=igorstraders: adres IP serwera to ${IP}. Wpisz go w kluczu API Bitget (Bind IP)."
+          echo "Adres IP wysłany na Telegram."
+
+      - name: Zapora i dysk z danymi
+        if: inputs.akcja == 'utworz'
+        run: |
+          if ! hcloud firewall describe "$ZAPORA" -o json > /dev/null 2>&1; then
+            # bez reguł przychodzących = wszystko przychodzące zablokowane, wychodzące wolne
+            hcloud firewall create --name "$ZAPORA" --quiet
+            echo "Utworzono zaporę."
+          fi
+          if ! hcloud volume describe "$DYSK" -o json > /dev/null 2>&1; then
+            hcloud volume create --name "$DYSK" --size 10 --location "$LOC" --format ext4 \
+              --enable-protection delete --quiet
+            echo "Utworzono dysk z danymi (10 GB)."
+          fi
+
+      - name: Sekrety Bitget i plik startowy
+        if: inputs.akcja == 'utworz'
+        env:
+          BITGET_KEY: ${{ secrets.BITGET_KEY }}
+          BITGET_SECRET: ${{ secrets.BITGET_SECRET }}
+          BITGET_PASSWORD: ${{ secrets.BITGET_PASSWORD }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/przygotuj_serwer.py "${{ inputs.tryb }}" "$RUNNER_TEMP/cloud-init.yml"
+
+      - name: Usuń stary serwer (adres IP i dysk zostają)
+        if: inputs.akcja != 'adres-ip'
+        run: |
+          if hcloud server describe "$SERWER" -o json > /dev/null 2>&1; then
+            hcloud server delete "$SERWER" --quiet
+            echo "Usunięto serwer."
+          else
+            echo "Serwera nie było."
+          fi
+
+      - name: Utwórz serwer
+        if: inputs.akcja == 'utworz'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          hcloud server create --name "$SERWER" --type cx33 --image ubuntu-24.04 --location "$LOC" \
+            --primary-ipv4 "$IP_NAZWA" --without-ipv6 --volume "$DYSK" --firewall "$ZAPORA" \
+            --enable-backup --user-data-from-file "$RUNNER_TEMP/cloud-init.yml" --quiet
+          rm -f "$RUNNER_TEMP/cloud-init.yml"
+          curl -sf -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=igorstraders: serwer powstaje (tryb ${{ inputs.tryb }}). Za ok. 5 minut bot sam napisze tutaj, że działa."
+          echo "Serwer utworzony, tryb: ${{ inputs.tryb }}."

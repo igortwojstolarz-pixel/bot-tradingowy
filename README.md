@@ -21,8 +21,8 @@ Plik: [`user_data/strategies/AltyTydzien.py`](user_data/strategies/AltyTydzien.p
    wystawiony na giełdzie; bez celu, zamknięcie po 48 h.
 4. **Wielkość pozycji** – ryzyko analizy 2% kapitału × mnożnik zmienności BTC (0,5–2), po równo
    na 3 pary. Dźwignia maks. 3x, margines izolowany.
-5. **Bezpiecznik** – spadek kapitału o 40% od szczytu zatrzymuje nowe wejścia do ręcznego
-   odblokowania.
+5. **Limit spadku kapitału** – ustala zespół (klucz `limit_obsuniecia` w configu, brak = bez
+   limitu). Backtest pokazuje też wariant z limitem 40% (`user_data/config.limit40.json`).
 
 ## Struktura
 
@@ -34,7 +34,8 @@ Plik: [`user_data/strategies/AltyTydzien.py`](user_data/strategies/AltyTydzien.p
 | `scripts/make_pairlist.py` | lista płynnych perpów Bitget do backtestu |
 | `tests/` | testy logiki na sztucznych danych (w tym brak zaglądania w przyszłość) i pełny backtest offline na sztucznych danych |
 | `.github/workflows/backtest.yml` | backtest na danych Bitget uruchamiany z zakładki Actions |
-| `docker-compose.yml` | uruchomienie bota na serwerze |
+| `docker-compose.yml` | uruchomienie bota na własnym komputerze lub ręcznie |
+| `deploy/`, `.github/workflows/serwer.yml` | serwer Hetzner stawiany z GitHuba, bot na żywo |
 
 ## Backtest
 
@@ -44,20 +45,37 @@ i pliki do pobrania („wyniki-backtestu”).
 Ograniczenia: lista par to pary płynne dziś (wynik zawyżony), poślizg nie jest modelowany,
 opłata domyślnie 0,06% za stronę, funding liczony z danych Bitget.
 
-## Uruchomienie na serwerze (dopiero po zatwierdzeniu backtestu)
+## Serwer (Hetzner, bez Twojego komputera)
 
-```bash
-git clone <adres repo> && cd bot-tradingowy
-cp user_data/config.private.example.json user_data/config.private.json   # uzupełnij sekrety
-docker compose up -d
-```
+Serwer stawia workflow **Actions → serwer → Run workflow**. Sekrety wpisujesz tylko w
+**Settings → Secrets and variables → Actions** (nigdy na czacie ani w repo). Repozytorium jest
+publiczne, więc workflow nie wypisuje adresu IP ani kluczy; IP przychodzi na Telegram.
 
-Panel FreqUI działa tylko lokalnie na serwerze; otwierasz go przez tunel SSH:
-`ssh -L 8080:127.0.0.1:8080 uzytkownik@serwer`, potem http://localhost:8080.
+| Sekret | Skąd |
+| --- | --- |
+| `HCLOUD_TOKEN` | console.hetzner.cloud → projekt → Security → API Tokens (Read & Write) |
+| `TELEGRAM_TOKEN` | @BotFather → `/newbot` |
+| `TELEGRAM_CHAT_ID` | @userinfobot → liczba „Id” |
+| `BITGET_KEY`, `BITGET_SECRET`, `BITGET_PASSWORD` | klucz API subkonta Bitget: tylko handel futures, bez wypłat, Bind IP = adres z Telegrama |
+
+Kolejność:
+
+1. Sekrety Hetznera i Telegrama → workflow z akcją **adres-ip** → adres IP przychodzi na Telegram.
+2. Klucz API Bitget na subkoncie z tym IP → trzy sekrety Bitget.
+3. Workflow z akcją **utworz** i trybem **na-zywo** (albo **na-niby**). Po ok. 5 minutach bot pisze
+   na Telegramie, że działa.
+
+Jak to działa: serwer CX33 bez otwartych portów i bez SSH, dysk 10 GB na bazę transakcji, logi
+i config z sekretami (przetrwa odtworzenie serwera), stały adres IPv4, kopie zapasowe Hetznera.
+Co 5 minut serwer sam pobiera gałąź `main`, więc wdrożenie nowej wersji = scalenie PR.
+Zmiana sekretów albo trybu = ponowne **utworz** (serwer powstaje od nowa, dane i IP zostają;
+stopy otwartych pozycji czekają na giełdzie). Pliki: `deploy/`, `scripts/przygotuj_serwer.py`.
 
 ## Zasady bezpieczeństwa
 
 - Klucz API Bitget: tylko handel futures, **bez wypłat**, z blokadą na IP serwera, najlepiej na
   osobnym subkoncie z samym kapitałem bota.
 - Sekrety tylko w `user_data/config.private.json` na serwerze (plik jest w `.gitignore`).
-- Zmiany reguł strategii tylko przez pull request i po backteście.
+- Zmiany kodu tylko przez pull request; serwer wdraża wyłącznie gałąź `main`.
+- Ryzyko (wielkość pozycji, dźwignia, limit spadku) ustala zespół; stałe są subkonto, klucz bez
+  wypłat, stop na giełdzie i przycisk STOP.
