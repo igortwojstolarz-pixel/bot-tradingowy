@@ -51,6 +51,7 @@ jobs:
 
       - name: Backtest bez bezpiecznika (czysta strategia)
         run: |
+          mkdir -p user_data/backtest_results/bez_bezpiecznika user_data/backtest_results/z_bezpiecznikiem
           freqtrade backtesting --userdir user_data \
             -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
             --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
@@ -61,6 +62,7 @@ jobs:
 
       - name: Backtest z bezpiecznikiem 30% (tak, jak bot działałby naprawdę)
         run: |
+          mkdir -p user_data/backtest_results/bez_bezpiecznika user_data/backtest_results/z_bezpiecznikiem
           freqtrade backtesting --userdir user_data \
             -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
             --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
