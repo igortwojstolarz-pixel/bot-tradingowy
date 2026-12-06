@@ -31,7 +31,7 @@ Krok 3 - wielkość pozycji
 
 Bezpieczeństwo
   * Stop wystawiony na giełdzie (config: stoploss_on_exchange).
-  * MaxDrawdown: spadek kapitału o 30% od szczytu zatrzymuje nowe wejścia
+  * MaxDrawdown: spadek kapitału o 40% od szczytu zatrzymuje nowe wejścia
     do ręcznego odblokowania (Telegram /unlock lub FreqUI).
 
 To narzędzie do testów i automatyzacji, nie porada inwestycyjna.
@@ -330,13 +330,13 @@ class AltyTydzien(IStrategy):
     def protections(self):
         return [
             {
-                # Spadek kapitału o 30% od szczytu = koniec nowych wejść do ręcznego odblokowania
+                # Spadek kapitału o 40% od szczytu (decyzja Igora 6.12.2026 po backteście) = koniec nowych wejść do ręcznego odblokowania
                 "method": "MaxDrawdown",
                 "calculation_mode": "equity",
                 "lookback_period_candles": 24 * 365,
                 "trade_limit": 1,
                 "stop_duration_candles": 24 * 365 * 5,
-                "max_allowed_drawdown": 0.30,
+                "max_allowed_drawdown": 0.40,
             }
         ]
 

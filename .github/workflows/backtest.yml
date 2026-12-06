@@ -60,7 +60,7 @@ jobs:
             --backtest-directory user_data/backtest_results/bez_bezpiecznika | tee backtest.txt
           python scripts/analyze_results.py user_data/backtest_results/bez_bezpiecznika "(bez bezpiecznika)" | tee wyniki_R.txt
 
-      - name: Backtest z bezpiecznikiem 30% (tak, jak bot działałby naprawdę)
+      - name: Backtest z bezpiecznikiem 40% (tak, jak bot działałby naprawdę)
         run: |
           mkdir -p user_data/backtest_results/bez_bezpiecznika user_data/backtest_results/z_bezpiecznikiem
           freqtrade backtesting --userdir user_data \
@@ -69,7 +69,7 @@ jobs:
             --dry-run-wallet ${{ inputs.wallet }} --enable-protections \
             --breakdown month --export trades --cache none \
             --backtest-directory user_data/backtest_results/z_bezpiecznikiem | tee backtest_bezpiecznik.txt
-          python scripts/analyze_results.py user_data/backtest_results/z_bezpiecznikiem "(z bezpiecznikiem 30%)" | tee -a wyniki_R.txt
+          python scripts/analyze_results.py user_data/backtest_results/z_bezpiecznikiem "(z bezpiecznikiem 40%)" | tee -a wyniki_R.txt
 
       - name: Podsumowanie
         if: always()
