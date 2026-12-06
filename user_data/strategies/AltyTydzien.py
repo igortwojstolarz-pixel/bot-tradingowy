@@ -297,7 +297,7 @@ class AltyTydzien(IStrategy):
     stoploss = -0.5
     use_custom_stoploss = True
     trailing_stop = False
-    use_exit_signal = False
+    use_exit_signal = True  # wymagane, by działał custom_exit (wyjście po 48 h); sygnałów wyjścia brak
 
     order_types = {
         "entry": "market",

@@ -18,3 +18,5 @@ jobs:
         run: pytest -q tests
       - name: Freqtrade widzi strategię
         run: freqtrade list-strategies --userdir user_data
+      - name: Pełny backtest na sztucznych danych (bez internetu)
+        run: python tests/smoke_backtest.py

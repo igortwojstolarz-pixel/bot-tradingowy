@@ -32,7 +32,7 @@ Plik: [`user_data/strategies/AltyTydzien.py`](user_data/strategies/AltyTydzien.p
 | `user_data/config.backtest.json` | nakładka do backtestu (stała lista par) |
 | `user_data/config.private.example.json` | wzór pliku z sekretami (tylko na serwerze, nigdy w repo) |
 | `scripts/make_pairlist.py` | lista płynnych perpów Bitget do backtestu |
-| `tests/` | testy logiki na sztucznych danych, w tym test braku zaglądania w przyszłość |
+| `tests/` | testy logiki na sztucznych danych (w tym brak zaglądania w przyszłość) i pełny backtest offline na sztucznych danych |
 | `.github/workflows/backtest.yml` | backtest na danych Bitget uruchamiany z zakładki Actions |
 | `docker-compose.yml` | uruchomienie bota na serwerze |
 
