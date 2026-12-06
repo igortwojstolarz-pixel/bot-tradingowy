@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install freqtrade==2026.11 pytest
+      - run: pip install -r requirements.txt
       - name: Testy logiki strategii (sztuczne dane)
         run: pytest -q tests
       - name: Freqtrade widzi strategię
