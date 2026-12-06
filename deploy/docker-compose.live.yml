@@ -1,0 +1,22 @@
+# Bot na serwerze Hetzner. Uruchamia go skrypt igorstraders-aktualizuj (deploy/cloud-init.yml.tpl).
+# Dane, które muszą przetrwać (baza transakcji, logi, config z sekretami), leżą na dysku /opt/dane.
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:2026.11
+    restart: always
+    container_name: igorstraders-bot
+    volumes:
+      - "../user_data:/freqtrade/user_data"
+      - "/opt/dane:/dane"
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    command: >
+      trade
+      --logfile /dane/logs/freqtrade.log
+      --db-url sqlite:////dane/trades.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /dane/config.private.json
+      --strategy AltyTydzien

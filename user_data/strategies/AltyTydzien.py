@@ -328,15 +328,20 @@ class AltyTydzien(IStrategy):
 
     @property
     def protections(self):
+        # Limit spadku kapitału ustala zespół (decyzja Igora 6.12.2026: bez twardych limitów).
+        # Klucz "limit_obsuniecia" w configu, np. 0.40 = koniec nowych wejść po spadku o 40% od szczytu.
+        # Brak klucza albo null = brak limitu.
+        limit = (getattr(self, "config", None) or {}).get("limit_obsuniecia")
+        if not limit:
+            return []
         return [
             {
-                # Spadek kapitału o 40% od szczytu (decyzja Igora 6.12.2026 po backteście) = koniec nowych wejść do ręcznego odblokowania
                 "method": "MaxDrawdown",
                 "calculation_mode": "equity",
                 "lookback_period_candles": 24 * 365,
                 "trade_limit": 1,
                 "stop_duration_candles": 24 * 365 * 5,
-                "max_allowed_drawdown": 0.40,
+                "max_allowed_drawdown": float(limit),
             }
         ]
 

@@ -1,0 +1,4 @@
+{
+    "//": "Tylko do backtestu wariantu z limitem spadku 40%. Na żywo limit ustala zespół.",
+    "limit_obsuniecia": 0.40
+}

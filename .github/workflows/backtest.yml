@@ -65,6 +65,7 @@ jobs:
           mkdir -p user_data/backtest_results/bez_bezpiecznika user_data/backtest_results/z_bezpiecznikiem
           freqtrade backtesting --userdir user_data \
             -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
+            -c user_data/config.limit40.json \
             --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
             --dry-run-wallet ${{ inputs.wallet }} --enable-protections \
             --breakdown month --export trades --cache none \
