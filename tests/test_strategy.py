@@ -156,3 +156,40 @@ def test_position_size_formula():
     assert risk == pytest.approx(0.6667, rel=1e-3)
     assert notional == pytest.approx(22.22, rel=1e-3)
     assert notional / S.MAX_LEVERAGE == pytest.approx(7.41, rel=1e-3)
+
+
+def hourly_picks(btc_h1, pairs, cut=None, max_open=9):
+    def c(df):
+        return df if cut is None else df[df["date"] < cut].reset_index(drop=True)
+
+    b1 = c(btc_h1)
+    btc = S.btc_context(b1, to_d1(b1))
+    btc["btc_ret30"] = S.pair_metrics(b1, to_d1(b1))["ret30"]
+    metrics = {p: S.pair_metrics(c(h), to_d1(c(h))) for p, h in pairs.items() if len(c(h))}
+    return S.select_picks(metrics, btc, hourly=True, max_open=max_open)
+
+
+def test_hourly_scan_rules(market):
+    btc, pairs = market
+    picks = hourly_picks(btc, pairs, max_open=9)
+    assert not picks.empty
+    assert (picks["t"].dt.day_of_week < 5).all()
+    assert picks["t"].dt.hour.nunique() > 1  # wejścia w różnych godzinach
+    hold = pd.Timedelta(hours=S.HOLD_HOURS)
+    # ta sama para nie wraca przed upływem 48 h
+    for _, g in picks.groupby("pair"):
+        assert (g["t"].sort_values().diff().dropna() >= hold).all()
+    # nigdy więcej niż max_open pozycji naraz
+    for t in picks["t"].unique():
+        live = picks[(picks["t"] <= t) & (picks["t"] + hold > t)]
+        assert len(live) <= 9
+
+
+def test_hourly_no_lookahead(market):
+    btc, pairs = market
+    full = hourly_picks(btc, pairs)
+    times = sorted(full["t"].unique())
+    for t in [times[5], times[len(times) // 2]]:
+        a = full[full["t"] <= t].reset_index(drop=True)
+        b = hourly_picks(btc, pairs, cut=t).reset_index(drop=True)
+        pd.testing.assert_frame_equal(a, b, check_exact=False, rtol=1e-9)

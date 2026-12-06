@@ -4,6 +4,9 @@ name: backtest
 on:
   workflow_dispatch:
     inputs:
+      strategy:
+        description: "Strategia: AltyTydzien (raz dziennie) albo AltySkan (co godzinę)"
+        default: "AltyTydzien"
       timerange:
         description: "Zakres backtestu (YYYYMMDD-YYYYMMDD, puste = do dziś)"
         default: "20240601-"
@@ -54,22 +57,24 @@ jobs:
           mkdir -p user_data/backtest_results/bez_bezpiecznika user_data/backtest_results/z_bezpiecznikiem
           freqtrade backtesting --userdir user_data \
             -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
+            --strategy ${{ inputs.strategy }} \
             --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
             --dry-run-wallet ${{ inputs.wallet }} \
             --breakdown month --export trades --cache none \
             --backtest-directory user_data/backtest_results/bez_bezpiecznika | tee backtest.txt
-          python scripts/analyze_results.py user_data/backtest_results/bez_bezpiecznika "(bez bezpiecznika)" | tee wyniki_R.txt
+          python scripts/analyze_results.py user_data/backtest_results/bez_bezpiecznika "${{ inputs.strategy }} (bez bezpiecznika)" | tee wyniki_R.txt
 
       - name: Backtest z bezpiecznikiem 40% (tak, jak bot działałby naprawdę)
         run: |
           mkdir -p user_data/backtest_results/bez_bezpiecznika user_data/backtest_results/z_bezpiecznikiem
           freqtrade backtesting --userdir user_data \
             -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
+            --strategy ${{ inputs.strategy }} \
             --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
             --dry-run-wallet ${{ inputs.wallet }} --enable-protections \
             --breakdown month --export trades --cache none \
             --backtest-directory user_data/backtest_results/z_bezpiecznikiem | tee backtest_bezpiecznik.txt
-          python scripts/analyze_results.py user_data/backtest_results/z_bezpiecznikiem "(z bezpiecznikiem 40%)" | tee -a wyniki_R.txt
+          python scripts/analyze_results.py user_data/backtest_results/z_bezpiecznikiem "${{ inputs.strategy }} (z bezpiecznikiem 40%)" | tee -a wyniki_R.txt
 
       - name: Podsumowanie
         if: always()

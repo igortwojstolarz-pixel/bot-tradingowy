@@ -227,13 +227,25 @@ def btc_context(btc_h1: DataFrame, btc_d1: DataFrame) -> DataFrame:
 
 
 def select_picks(
-    metrics: dict[str, DataFrame], btc: DataFrame, analysis_hour: int = ANALYSIS_HOUR_UTC
+    metrics: dict[str, DataFrame],
+    btc: DataFrame,
+    analysis_hour: int = ANALYSIS_HOUR_UTC,
+    hourly: bool = False,
+    max_open: int = 9,
 ) -> DataFrame:
     """
     Zwraca tabelę wyborów: t (czas analizy), pair, direction, w, score, rank.
-    Analizy idą chronologicznie, bo wykluczamy pary z poprzedniej analizy.
+
+    Tryb dzienny (hourly=False): jedna analiza o analysis_hour, 3 pary, bez par z poprzedniej analizy.
+    Tryb ciągły (hourly=True): analiza co godzinę pon-pt; wejście w pary z top 5, których nie
+    gramy (żadnej pary dwa razy w ciągu HOLD_HOURS), tylko gdy są wolne miejsca (max_open).
+    Wolne miejsca liczone konserwatywnie: pozycja zajmuje miejsce pełne 48 h.
     """
-    times = btc.index[(btc.index.hour == analysis_hour) & (btc.index.day_of_week < 5)]
+    weekday = btc.index.day_of_week < 5
+    if hourly:
+        times = btc.index[weekday]
+    else:
+        times = btc.index[(btc.index.hour == analysis_hour) & weekday]
     if not len(metrics):
         return pd.DataFrame(columns=["t", "pair", "direction", "w", "score", "rank"])
 
@@ -243,7 +255,15 @@ def select_picks(
 
     rows = []
     previous: set[str] = set()
+    active: dict[str, pd.Timestamp] = {}
+    hold = pd.Timedelta(hours=HOLD_HOURS)
     for t in times:
+        if hourly:
+            active = {p: until for p, until in active.items() if until > t}
+            free = max_open - len(active)
+            if free <= 0:
+                continue
+            previous = set(active)
         b = btc.loc[t]
         if not np.isfinite(b["btc_dist"]) or abs(b["btc_dist"]) < MIN_BTC_DISTANCE:
             continue
@@ -269,7 +289,7 @@ def select_picks(
             & rel.notna()
         )
         pool = [p for p in ok[ok].index if not is_excluded(p) and p not in previous]
-        if len(pool) < PICKS:
+        if len(pool) < (1 if hourly else PICKS):
             continue
         sign = 1.0 if direction == "long" else -1.0
         m1 = rp[pool] if direction == "long" else 1 - rp[pool]
@@ -278,7 +298,10 @@ def select_picks(
         score = m1.rank(pct=True) + m2.rank(pct=True) + m3.rank(pct=True)
         score = score.sort_values(ascending=False, kind="mergesort")
         top = score.head(TOP_N)
-        chosen = list(top.index[:PICKS])
+        if hourly:
+            chosen = list(top.index[: min(PICKS, free)])
+        else:
+            chosen = list(top.index[:PICKS])
         for i, pair in enumerate(chosen):
             rows.append(
                 {
@@ -290,7 +313,11 @@ def select_picks(
                     "rank": i + 1,
                 }
             )
-        previous = set(chosen)
+        if hourly:
+            for pair in chosen:
+                active[pair] = t + hold
+        else:
+            previous = set(chosen)
     return pd.DataFrame(rows, columns=["t", "pair", "direction", "w", "score", "rank"])
 
 
@@ -301,6 +328,9 @@ def btc_ret30_at(btc: DataFrame, t: pd.Timestamp) -> float | None:
 
 class AltyTydzien(IStrategy):
     INTERFACE_VERSION = 3
+
+    # False = jedna analiza dziennie o ANALYSIS_HOUR_UTC (jak ręczna „analiza”)
+    hourly_scan = False
 
     timeframe = "1h"
     can_short = True
@@ -423,7 +453,9 @@ class AltyTydzien(IStrategy):
                 continue
             metrics[pair] = pair_metrics(h1, d1)
             self._h1_cache[pair] = h1
-        self._picks = select_picks(metrics, btc)
+        self._picks = select_picks(
+            metrics, btc, hourly=self.hourly_scan, max_open=int(self.config.get("max_open_trades", 9))
+        )
         self._picks_key = key
         logger.info("Analiz z wyborem par: %d", self._picks["t"].nunique() if not self._picks.empty else 0)
         if not self._picks.empty:
@@ -530,3 +562,13 @@ class AltyTydzien(IStrategy):
         if current_time - trade.open_date_utc >= timedelta(hours=HOLD_HOURS):
             return "czas_48h"
         return None
+
+
+class AltySkan(AltyTydzien):
+    """
+    Ta sama strategia w trybie ciągłym: ranking liczony co godzinę (pon-pt),
+    wejście w parę z top 5, gdy jest wolne miejsce. Ryzyko na pozycję bez zmian
+    (2% x w / 3), maks. max_open_trades pozycji naraz.
+    """
+
+    hourly_scan = True

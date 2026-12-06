@@ -3,7 +3,7 @@ Pełny backtest Freqtrade na SZTUCZNYCH danych, bez internetu (giełda podmienio
 Sprawdza, że cała ścieżka bota działa: sygnały, wielkość pozycji, stop, wyjście po 48 h.
 Wyniki finansowe z tego testu nic nie znaczą.
 
-Użycie: python tests/smoke_backtest.py
+Użycie: python tests/smoke_backtest.py [AltyTydzien|AltySkan]
 """
 
 import json
@@ -67,7 +67,7 @@ def fake_markets(pairs) -> dict:
     return out
 
 
-def run() -> pd.DataFrame:
+def run(strategy: str = "AltyTydzien") -> pd.DataFrame:
     tmp = Path(tempfile.mkdtemp())
     pairs = write_data(tmp / "data")
     markets = fake_markets(pairs)
@@ -92,6 +92,7 @@ def run() -> pd.DataFrame:
                 "-c", str(ROOT / "user_data/config.json"),
                 "-c", str(ROOT / "user_data/config.backtest.json"),
                 "-c", str(tmp / "pairs.json"),
+                "--strategy", strategy,
                 "--timerange", "20250601-", "--fee", "0.0006", "--cache", "none",
                 "--export", "trades", "--backtest-directory", str(results),
             ])
@@ -102,7 +103,8 @@ def run() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    trades = run()
+    strategy = sys.argv[1] if len(sys.argv) > 1 else "AltyTydzien"
+    trades = run(strategy)
     print(f"Transakcji: {len(trades)}")
     print(trades["exit_reason"].value_counts().to_string())
     assert len(trades) > 20, "za mało transakcji"
@@ -112,5 +114,6 @@ if __name__ == "__main__":
     assert "czas_48h" in set(trades["exit_reason"]), "brak wyjść po 48 h"
     opened = pd.to_datetime(trades["open_date"])
     assert (opened.dt.day_of_week < 5).all(), "wejście w weekend"
-    assert (opened.dt.hour == 7).all(), "wejście poza godziną analizy"
+    if strategy == "AltyTydzien":
+        assert (opened.dt.hour == 7).all(), "wejście poza godziną analizy"
     print("OK: smoke backtest przeszedł")
