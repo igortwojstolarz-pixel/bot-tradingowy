@@ -49,19 +49,32 @@ jobs:
           freqtrade download-data --userdir user_data -c user_data/config.json \
             --trading-mode futures -t 1h 1d --timerange 20231001- --pairs "BTC/USDT:USDT"
 
-      - name: Backtest
+      - name: Backtest bez bezpiecznika (czysta strategia)
         run: |
           freqtrade backtesting --userdir user_data \
             -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
             --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
             --dry-run-wallet ${{ inputs.wallet }} \
-            --breakdown month --export trades --cache none | tee backtest.txt
+            --breakdown month --export trades --cache none \
+            --backtest-directory user_data/backtest_results/bez_bezpiecznika | tee backtest.txt
+          python scripts/analyze_results.py user_data/backtest_results/bez_bezpiecznika "(bez bezpiecznika)" | tee wyniki_R.txt
+
+      - name: Backtest z bezpiecznikiem 30% (tak, jak bot działałby naprawdę)
+        run: |
+          freqtrade backtesting --userdir user_data \
+            -c user_data/config.json -c user_data/config.backtest.json -c user_data/config.pairs.json \
+            --timerange "${{ inputs.timerange }}" --fee ${{ inputs.fee }} \
+            --dry-run-wallet ${{ inputs.wallet }} --enable-protections \
+            --breakdown month --export trades --cache none \
+            --backtest-directory user_data/backtest_results/z_bezpiecznikiem | tee backtest_bezpiecznik.txt
+          python scripts/analyze_results.py user_data/backtest_results/z_bezpiecznikiem "(z bezpiecznikiem 30%)" | tee -a wyniki_R.txt
 
       - name: Podsumowanie
         if: always()
         run: |
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          sed -n '/BACKTESTING REPORT/,$p' backtest.txt >> "$GITHUB_STEP_SUMMARY" || true
+          cat wyniki_R.txt >> "$GITHUB_STEP_SUMMARY" || true
+          sed -n '/SUMMARY METRICS/,$p' backtest.txt >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
@@ -77,5 +90,7 @@ jobs:
           name: wyniki-backtestu
           path: |
             backtest.txt
+            backtest_bezpiecznik.txt
+            wyniki_R.txt
             user_data/backtest_results/
             user_data/config.pairs.json
