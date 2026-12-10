@@ -9,6 +9,14 @@ Wykrywanie patternów jest w jednym pliku `docs/patterns.js`, używanym przez st
 | `test.js` | testy detektorów (ręczne świece, brak zaglądania w przyszłość): `node test.js` |
 | `fetch_bitget.py` | pobiera historię świec perpa z publicznego API Bitget do CSV: `python3 fetch_bitget.py BTCUSDT 4H 2021-01-01 BTCUSDT_4H.csv` |
 | `backtest.js` | backtest swingowy po opłatach: `node backtest.js plik.csv 4` (CSV: czas_ms,o,h,l,c,vol; 4 = godziny interwału; pełna siatka filtrów) albo z dopiskiem `focus` – stałe ustawienia, każdy pattern w czterech filtrach plus baseline bez patternu (rzetelniejsze niż wybór najlepszej kombinacji); `node backtest.js synthetic` to dane losowe i „sufit szczęścia” |
+| `grid.js` | szeroka siatka stopów i celów (ATR 0,5–12× i procenty 0,5–12% przy celach 1–30%, w tym SL 9% / TP 21%) × interwały 1m…1D × patterny, osobno kierunek zgodny i odwrócony. Mierzy **nadwyżkę nad rzutem monetą** i porównuje ją z permutacyjnym progiem szumu (maksimum po wszystkich komórkach): `node grid.js BTCUSDT,ETHUSDT,SOLUSDT 1m,5m,15m,30m,1H,4H,12H,1D wyniki.txt` |
+| `candidate.js` | sprawdza jednego kandydata z siatki w połowach czasu, latach i na parach: `node candidate.js 1H rejection "SL 1.5ATR/TP 1.5R" odwrotnie BTCUSDT,ETHUSDT` |
+| `trend.js`, `trend_check.js` | podążanie za trendem bez patternów (kanał Donchiana 20/55/100/200 świec, trailing 3 ATR, long i short), netto po opłatach; `trend_check.js` rozbija na longi/shorty i liczy obsunięcie |
+| `funding_test.js`, `fetch_funding.py` | funding jako sygnał kontrariański (Bitget daje tylko ok. 90 dni historii funding) |
+| `bias_check.js` | kontrola silnika na danych losowych bez dryfu; pokazuje, że przewaga longów rośnie z wahaniami ceny (wypukłość), nie jest błędem |
+| `fetch_all.sh` | pobiera 1m/5m/15m/30m/1H/12H dla jednej pary (API Bitget daje maks. ok. 80 000 świec na interwał, bez świec sekundowych) |
+| `results_*.txt` | wyniki z 10.12.2026 (BTC, ETH, SOL; dane Bitget) |
+
 | `make_mock.js`, `test_page.py` | test strony w Chrome na atrapie danych (Playwright), bez internetu |
 
 Uwaga: narzędzie pokazuje setupy, nie przewagę. Backtesty Węża (3.12.2026) nie wykazały zysku, a na danych losowych najlepsza z kilkuset kombinacji filtrów daje +0,4 do +0,9R czystym przypadkiem, więc wynik na prawdziwych danych trzeba z tym porównać. Tylko paper trading.
