@@ -12,6 +12,9 @@ Wykrywanie patternów jest w jednym pliku `docs/patterns.js`, używanym przez st
 | `grid.js` | szeroka siatka stopów i celów (ATR 0,5–12× i procenty 0,5–12% przy celach 1–30%, w tym SL 9% / TP 21%) × interwały 1m…1D × patterny, osobno kierunek zgodny i odwrócony. Mierzy **nadwyżkę nad rzutem monetą** i porównuje ją z permutacyjnym progiem szumu (maksimum po wszystkich komórkach): `node grid.js BTCUSDT,ETHUSDT,SOLUSDT 1m,5m,15m,30m,1H,4H,12H,1D wyniki.txt` |
 | `candidate.js` | sprawdza jednego kandydata z siatki w połowach czasu, latach i na parach: `node candidate.js 1H rejection "SL 1.5ATR/TP 1.5R" odwrotnie BTCUSDT,ETHUSDT` |
 | `trend.js`, `trend_check.js` | podążanie za trendem bez patternów (kanał Donchiana 20/55/100/200 świec, trailing 3 ATR, long i short), netto po opłatach; `trend_check.js` rozbija na longi/shorty i liczy obsunięcie |
+| `portfolio.js`, `robust.js` | portfel trendowy (Donchian + trailing 3 ATR) na 9 parach: ryzyko 1% na transakcję od stopu, limit ekspozycji, wycena co świecę, opłata 0,12%, funding, porównanie z kup-i-trzymaj; `robust.js` sprawdza gładkość względem N, okres 2019–2020 i samego BTC |
+| `events.js` | bateria zdarzeń w obie strony (ruch > 2 ATR, skok wolumenu, RSI, Bollinger, seria 4 świec, wybicie 20) × 6 interwałów × 4 horyzonty, korekta dryfu, próg Bonferroniego, potwierdzenie na innych parach |
+| `calendar.js`, `xsmom.js` | godzina doby, sesje, dzień tygodnia; siła względna między parami (momentum i odwrotnie) |
 | `funding_test.js`, `fetch_funding.py` | funding jako sygnał kontrariański (Bitget daje tylko ok. 90 dni historii funding) |
 | `bias_check.js` | kontrola silnika na danych losowych bez dryfu; pokazuje, że przewaga longów rośnie z wahaniami ceny (wypukłość), nie jest błędem |
 | `fetch_all.sh` | pobiera 1m/5m/15m/30m/1H/12H dla jednej pary (API Bitget daje maks. ok. 80 000 świec na interwał, bez świec sekundowych) |

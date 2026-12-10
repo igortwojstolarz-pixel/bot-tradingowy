@@ -1,0 +1,9 @@
+ruch2ATR  h= 4 przed 2021: n=14 adj   0.12% t=-0.1  |  od 2021: n=45 adj   2.34% t=1.4
+ruch2ATR  h=12 przed 2021: n=14 adj   2.20% t=0.8  |  od 2021: n=39 adj   6.06% t=2.2
+ruch2ATR  h=24 przed 2021: n=12 adj  -0.68% t=-0.1  |  od 2021: n=38 adj   3.98% t=0.8
+wybicie20 h= 4 przed 2021: n=55 adj   2.60% t=1.6  |  od 2021: n=365 adj   0.74% t=0.5
+wybicie20 h=12 przed 2021: n=40 adj   4.84% t=1.9  |  od 2021: n=243 adj   3.20% t=2.4
+wybicie20 h=24 przed 2021: n=29 adj  13.36% t=1.3  |  od 2021: n=171 adj   4.68% t=2.0
+wol3x     h= 4 przed 2021: za mało  |  od 2021: n=40 adj   2.02% t=1.6
+wol3x     h=12 przed 2021: za mało  |  od 2021: n=32 adj   1.64% t=0.5
+wol3x     h=24 przed 2021: za mało  |  od 2021: n=30 adj  -2.98% t=-0.1
