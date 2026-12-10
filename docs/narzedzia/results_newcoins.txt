@@ -1,0 +1,160 @@
+Monety: 706  (ocalałe 476, wycofane z historią 230)
+Dożyło dnia 90: 688 z 706; nie dożyło/za młode: 18 (z tego wycofane przed dniem 90: 7)
+
+==================================================================================================================================
+A. WSZYSTKIE MONETY (ocalałe + wycofane z historią)
+==================================================================================================================================
+Zbiór: n=688; kubełki dnia 90: 1 spadek >=50%: 255, 2 trzymał (-50%..+10%): 281, 3 wzrost >=10%: 152
+-- horyzont +30 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h= 30  n=678  mediana     -6%  średnia     +3%  strata>=80%   0%  >=+100%   3%  BTC    +1%  nadwyżka nad BTC (średnia)     +0%  t=  0.0
+  kubełek: spadek >=50%              h= 30  n=248  mediana     -8%  średnia     +1%  strata>=80%   1%  >=+100%   3%  BTC    +1%  nadwyżka nad BTC (średnia)     -1%  t= -0.3
+  kubełek: trzymał                   h= 30  n=280  mediana     -4%  średnia     +4%  strata>=80%   0%  >=+100%   2%  BTC    +2%  nadwyżka nad BTC (średnia)     -1%  t= -0.2
+  kubełek: wzrost >=10%              h= 30  n=150  mediana     -7%  średnia     +6%  strata>=80%   0%  >=+100%   4%  BTC    +1%  nadwyżka nad BTC (średnia)     +3%  t=  0.5
+  FILTR: żywy obrót                  h= 30  n=479  mediana     -5%  średnia     +3%  strata>=80%   0%  >=+100%   3%  BTC    +2%  nadwyżka nad BTC (średnia)     -2%  t= -0.8
+  FILTR: żywy + nie spadł >=50%      h= 30  n=341  mediana     -5%  średnia     +3%  strata>=80%   0%  >=+100%   2%  BTC    +2%  nadwyżka nad BTC (średnia)     -2%  t= -0.7
+  FILTR: żywy + wzrost >=10%         h= 30  n=125  mediana    -11%  średnia     +4%  strata>=80%   0%  >=+100%   4%  BTC    +1%  nadwyżka nad BTC (średnia)     +1%  t=  0.1
+  odrzucone: martwy obrót            h= 30  n=199  mediana     -8%  średnia     +5%  strata>=80%   1%  >=+100%   3%  BTC    -1%  nadwyżka nad BTC (średnia)     +5%  t=  1.0
+-- horyzont +90 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h= 90  n=663  mediana    -16%  średnia    +10%  strata>=80%   2%  >=+100%   8%  BTC    +3%  nadwyżka nad BTC (średnia)     +1%  t=  0.2
+  kubełek: spadek >=50%              h= 90  n=244  mediana    -19%  średnia     +6%  strata>=80%   2%  >=+100%   8%  BTC    -1%  nadwyżka nad BTC (średnia)     +2%  t=  0.3
+  kubełek: trzymał                   h= 90  n=270  mediana     -7%  średnia    +10%  strata>=80%   1%  >=+100%   8%  BTC    +9%  nadwyżka nad BTC (średnia)     -5%  t= -0.9
+  kubełek: wzrost >=10%              h= 90  n=149  mediana    -21%  średnia    +16%  strata>=80%   3%  >=+100%   9%  BTC    +2%  nadwyżka nad BTC (średnia)    +10%  t=  0.5
+  FILTR: żywy obrót                  h= 90  n=473  mediana    -15%  średnia     +3%  strata>=80%   2%  >=+100%   7%  BTC    +5%  nadwyżka nad BTC (średnia)     -8%  t= -1.8
+  FILTR: żywy + nie spadł >=50%      h= 90  n=337  mediana    -14%  średnia     +4%  strata>=80%   2%  >=+100%   7%  BTC    +8%  nadwyżka nad BTC (średnia)    -10%  t= -2.0
+  FILTR: żywy + wzrost >=10%         h= 90  n=125  mediana    -27%  średnia     -8%  strata>=80%   4%  >=+100%   7%  BTC    +2%  nadwyżka nad BTC (średnia)    -13%  t= -1.6
+  odrzucone: martwy obrót            h= 90  n=190  mediana    -20%  średnia    +28%  strata>=80%   1%  >=+100%  12%  BTC    -5%  nadwyżka nad BTC (średnia)    +25%  t=  1.6
+-- horyzont +180 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h=180  n=638  mediana    -32%  średnia    +16%  strata>=80%   7%  >=+100%   8%  BTC    +7%  nadwyżka nad BTC (średnia)     +7%  t=  0.5
+  kubełek: spadek >=50%              h=180  n=232  mediana    -34%  średnia    +17%  strata>=80%   7%  >=+100%  10%  BTC    -4%  nadwyżka nad BTC (średnia)    +14%  t=  0.8
+  kubełek: trzymał                   h=180  n=258  mediana    -25%  średnia     -3%  strata>=80%   5%  >=+100%   7%  BTC   +20%  nadwyżka nad BTC (średnia)    -21%  t= -3.0
+  kubełek: wzrost >=10%              h=180  n=148  mediana    -44%  średnia    +47%  strata>=80%   8%  >=+100%   4%  BTC    -3%  nadwyżka nad BTC (średnia)    +48%  t=  0.7
+  FILTR: żywy obrót                  h=180  n=461  mediana    -33%  średnia     -5%  strata>=80%   6%  >=+100%   6%  BTC   +14%  nadwyżka nad BTC (średnia)    -17%  t= -1.8
+  FILTR: żywy + nie spadł >=50%      h=180  n=330  mediana    -33%  średnia    -15%  strata>=80%   6%  >=+100%   5%  BTC   +15%  nadwyżka nad BTC (średnia)    -30%  t= -4.5
+  FILTR: żywy + wzrost >=10%         h=180  n=124  mediana    -48%  średnia    -28%  strata>=80%   9%  >=+100%   2%  BTC    -1%  nadwyżka nad BTC (średnia)    -32%  t= -2.6
+  odrzucone: martwy obrót            h=180  n=177  mediana    -29%  średnia    +71%  strata>=80%   8%  >=+100%  12%  BTC    -9%  nadwyżka nad BTC (średnia)    +74%  t=  1.4
+-- horyzont +365 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h=365  n=569  mediana    -58%  średnia    +27%  strata>=80%  27%  >=+100%   8%  BTC    -4%  nadwyżka nad BTC (średnia)     +1%  t=  0.0
+  kubełek: spadek >=50%              h=365  n=195  mediana    -67%  średnia    +49%  strata>=80%  29%  >=+100%   8%  BTC   -11%  nadwyżka nad BTC (średnia)    +42%  t=  0.9
+  kubełek: trzymał                   h=365  n=240  mediana    -39%  średnia     +5%  strata>=80%  21%  >=+100%  10%  BTC   +42%  nadwyżka nad BTC (średnia)    -40%  t= -2.8
+  kubełek: wzrost >=10%              h=365  n=134  mediana    -70%  średnia    +36%  strata>=80%  34%  >=+100%   6%  BTC    -8%  nadwyżka nad BTC (średnia)    +19%  t=  0.2
+  FILTR: żywy obrót                  h=365  n=439  mediana    -56%  średnia     +5%  strata>=80%  25%  >=+100%   8%  BTC   +25%  nadwyżka nad BTC (średnia)    -28%  t= -1.7
+  FILTR: żywy + nie spadł >=50%      h=365  n=314  mediana    -53%  średnia     -6%  strata>=80%  25%  >=+100%   9%  BTC   +33%  nadwyżka nad BTC (średnia)    -46%  t= -3.3
+  FILTR: żywy + wzrost >=10%         h=365  n=116  mediana    -71%  średnia    -36%  strata>=80%  35%  >=+100%   6%  BTC    -8%  nadwyżka nad BTC (średnia)    -57%  t= -3.6
+  odrzucone: martwy obrót            h=365  n=130  mediana    -69%  średnia   +101%  strata>=80%  33%  >=+100%   9%  BTC   -23%  nadwyżka nad BTC (średnia)   +110%  t=  1.1
+
+==================================================================================================================================
+B. TYLKO OCALAŁE (aktualnie notowane) - obciążone przeżywalnością
+==================================================================================================================================
+Zbiór: n=464; kubełki dnia 90: 1 spadek >=50%: 164, 2 trzymał (-50%..+10%): 191, 3 wzrost >=10%: 109
+-- horyzont +30 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h= 30  n=454  mediana     -5%  średnia     +7%  strata>=80%   0%  >=+100%   4%  BTC    +1%  nadwyżka nad BTC (średnia)     +4%  t=  1.3
+  kubełek: spadek >=50%              h= 30  n=157  mediana     -6%  średnia     +5%  strata>=80%   0%  >=+100%   4%  BTC    +1%  nadwyżka nad BTC (średnia)     +3%  t=  0.9
+  kubełek: trzymał                   h= 30  n=190  mediana     -4%  średnia     +6%  strata>=80%   1%  >=+100%   2%  BTC    +2%  nadwyżka nad BTC (średnia)     +3%  t=  0.4
+  kubełek: wzrost >=10%              h= 30  n=107  mediana     -6%  średnia     +9%  strata>=80%   0%  >=+100%   6%  BTC    +1%  nadwyżka nad BTC (średnia)     +7%  t=  0.8
+  FILTR: żywy obrót                  h= 30  n=309  mediana     -4%  średnia     +6%  strata>=80%   0%  >=+100%   4%  BTC    +2%  nadwyżka nad BTC (średnia)     +1%  t=  0.4
+  FILTR: żywy + nie spadł >=50%      h= 30  n=231  mediana     -4%  średnia     +5%  strata>=80%   0%  >=+100%   3%  BTC    +2%  nadwyżka nad BTC (średnia)     +1%  t=  0.3
+  FILTR: żywy + wzrost >=10%         h= 30  n= 91  mediana     -6%  średnia     +8%  strata>=80%   0%  >=+100%   5%  BTC    +1%  nadwyżka nad BTC (średnia)     +5%  t=  0.6
+  odrzucone: martwy obrót            h= 30  n=145  mediana     -9%  średnia     +9%  strata>=80%   0%  >=+100%   4%  BTC    +0%  nadwyżka nad BTC (średnia)     +9%  t=  1.3
+-- horyzont +90 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h= 90  n=439  mediana    -16%  średnia    +14%  strata>=80%   1%  >=+100%   9%  BTC    +0%  nadwyżka nad BTC (średnia)     +7%  t=  0.9
+  kubełek: spadek >=50%              h= 90  n=153  mediana    -19%  średnia     +6%  strata>=80%   1%  >=+100%   7%  BTC    -1%  nadwyżka nad BTC (średnia)     +2%  t=  0.3
+  kubełek: trzymał                   h= 90  n=180  mediana     -7%  średnia    +13%  strata>=80%   1%  >=+100%   9%  BTC    +4%  nadwyżka nad BTC (średnia)     +1%  t=  0.2
+  kubełek: wzrost >=10%              h= 90  n=106  mediana    -22%  średnia    +30%  strata>=80%   2%  >=+100%  11%  BTC    -2%  nadwyżka nad BTC (średnia)    +26%  t=  0.9
+  FILTR: żywy obrót                  h= 90  n=303  mediana    -14%  średnia     +8%  strata>=80%   2%  >=+100%   8%  BTC    +4%  nadwyżka nad BTC (średnia)     -1%  t= -0.2
+  FILTR: żywy + nie spadł >=50%      h= 90  n=227  mediana    -13%  średnia     +8%  strata>=80%   2%  >=+100%   9%  BTC    +4%  nadwyżka nad BTC (średnia)     -3%  t= -0.4
+  FILTR: żywy + wzrost >=10%         h= 90  n= 91  mediana    -23%  średnia     +0%  strata>=80%   2%  >=+100%  10%  BTC    +0%  nadwyżka nad BTC (średnia)     -4%  t= -0.4
+  odrzucone: martwy obrót            h= 90  n=136  mediana    -22%  średnia    +28%  strata>=80%   0%  >=+100%  10%  BTC    -8%  nadwyżka nad BTC (średnia)    +27%  t=  1.1
+-- horyzont +180 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h=180  n=414  mediana    -32%  średnia    +32%  strata>=80%   5%  >=+100%   9%  BTC    +4%  nadwyżka nad BTC (średnia)    +25%  t=  1.1
+  kubełek: spadek >=50%              h=180  n=141  mediana    -32%  średnia    +32%  strata>=80%   4%  >=+100%  12%  BTC    -5%  nadwyżka nad BTC (średnia)    +28%  t=  1.0
+  kubełek: trzymał                   h=180  n=168  mediana    -25%  średnia     +2%  strata>=80%   4%  >=+100%   9%  BTC   +14%  nadwyżka nad BTC (średnia)    -11%  t= -1.5
+  kubełek: wzrost >=10%              h=180  n=105  mediana    -45%  średnia    +79%  strata>=80%  10%  >=+100%   6%  BTC    -6%  nadwyżka nad BTC (średnia)    +78%  t=  0.9
+  FILTR: żywy obrót                  h=180  n=291  mediana    -35%  średnia     +4%  strata>=80%   5%  >=+100%   8%  BTC   +10%  nadwyżka nad BTC (średnia)     -5%  t= -0.4
+  FILTR: żywy + nie spadł >=50%      h=180  n=220  mediana    -35%  średnia    -10%  strata>=80%   6%  >=+100%   6%  BTC   +12%  nadwyżka nad BTC (średnia)    -21%  t= -2.3
+  FILTR: żywy + wzrost >=10%         h=180  n= 90  mediana    -47%  średnia    -23%  strata>=80%  10%  >=+100%   3%  BTC    -3%  nadwyżka nad BTC (średnia)    -25%  t= -1.5
+  odrzucone: martwy obrót            h=180  n=123  mediana    -30%  średnia    +97%  strata>=80%   6%  >=+100%  13%  BTC   -13%  nadwyżka nad BTC (średnia)    +97%  t=  1.3
+-- horyzont +365 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h=365  n=345  mediana    -60%  średnia    +40%  strata>=80%  27%  >=+100%  10%  BTC   -10%  nadwyżka nad BTC (średnia)    +18%  t=  0.5
+  kubełek: spadek >=50%              h=365  n=104  mediana    -68%  średnia    +46%  strata>=80%  29%  >=+100%   9%  BTC   -12%  nadwyżka nad BTC (średnia)    +34%  t=  0.6
+  kubełek: trzymał                   h=365  n=150  mediana    -43%  średnia    +15%  strata>=80%  20%  >=+100%  12%  BTC   +21%  nadwyżka nad BTC (średnia)    -20%  t= -0.9
+  kubełek: wzrost >=10%              h=365  n= 91  mediana    -71%  średnia    +75%  strata>=80%  36%  >=+100%   8%  BTC   -19%  nadwyżka nad BTC (średnia)    +62%  t=  0.6
+  FILTR: żywy obrót                  h=365  n=269  mediana    -56%  średnia    +24%  strata>=80%  25%  >=+100%  10%  BTC    -8%  nadwyżka nad BTC (średnia)     -1%  t= -0.1
+  FILTR: żywy + nie spadł >=50%      h=365  n=204  mediana    -55%  średnia     +4%  strata>=80%  25%  >=+100%  11%  BTC    -5%  nadwyżka nad BTC (średnia)    -25%  t= -1.3
+  FILTR: żywy + wzrost >=10%         h=365  n= 82  mediana    -71%  średnia    -29%  strata>=80%  37%  >=+100%   7%  BTC   -18%  nadwyżka nad BTC (średnia)    -42%  t= -2.2
+  odrzucone: martwy obrót            h=365  n= 76  mediana    -72%  średnia    +95%  strata>=80%  36%  >=+100%   9%  BTC   -18%  nadwyżka nad BTC (średnia)    +87%  t=  0.7
+
+==================================================================================================================================
+C. TYLKO WYCOFANE Z HISTORIĄ (próba mała i też niepełna)
+==================================================================================================================================
+Zbiór: n=224; kubełki dnia 90: 1 spadek >=50%: 91, 2 trzymał (-50%..+10%): 90, 3 wzrost >=10%: 43
+-- horyzont +30 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h= 30  n=224  mediana     -7%  średnia     -4%  strata>=80%   1%  >=+100%   1%  BTC    +2%  nadwyżka nad BTC (średnia)     -8%  t= -3.3
+  kubełek: spadek >=50%              h= 30  n= 91  mediana    -11%  średnia     -6%  strata>=80%   2%  >=+100%   1%  BTC    +1%  nadwyżka nad BTC (średnia)     -8%  t= -1.9
+  kubełek: trzymał                   h= 30  n= 90  mediana     -3%  średnia     -1%  strata>=80%   0%  >=+100%   1%  BTC    +3%  nadwyżka nad BTC (średnia)     -8%  t= -2.2
+  kubełek: wzrost >=10%              h= 30  n= 43  mediana     -7%  średnia     -4%  strata>=80%   0%  >=+100%   0%  BTC    -2%  nadwyżka nad BTC (średnia)     -8%  t= -1.9
+  FILTR: żywy obrót                  h= 30  n=170  mediana     -7%  średnia     -3%  strata>=80%   1%  >=+100%   1%  BTC    +2%  nadwyżka nad BTC (średnia)     -9%  t= -3.1
+  FILTR: żywy + nie spadł >=50%      h= 30  n=110  mediana     -6%  średnia     -2%  strata>=80%   0%  >=+100%   1%  BTC    +3%  nadwyżka nad BTC (średnia)     -9%  t= -2.7
+  FILTR: żywy + wzrost >=10%         h= 30  n= 34  mediana    -13%  średnia     -7%  strata>=80%   0%  >=+100%   0%  BTC    +1%  nadwyżka nad BTC (średnia)    -11%  t= -3.1
+  odrzucone: martwy obrót            h= 30  n= 54  mediana     -5%  średnia     -6%  strata>=80%   2%  >=+100%   0%  BTC    -3%  nadwyżka nad BTC (średnia)     -6%  t= -1.6
+-- horyzont +90 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h= 90  n=224  mediana    -14%  średnia     +2%  strata>=80%   3%  >=+100%   7%  BTC    +9%  nadwyżka nad BTC (średnia)    -11%  t= -1.8
+  kubełek: spadek >=50%              h= 90  n= 91  mediana    -20%  średnia     +7%  strata>=80%   4%  >=+100%  10%  BTC    +0%  nadwyżka nad BTC (średnia)     +3%  t=  0.2
+  kubełek: trzymał                   h= 90  n= 90  mediana     -5%  średnia     +6%  strata>=80%   0%  >=+100%   6%  BTC   +16%  nadwyżka nad BTC (średnia)    -16%  t= -2.1
+  kubełek: wzrost >=10%              h= 90  n= 43  mediana    -14%  średnia    -17%  strata>=80%   7%  >=+100%   5%  BTC   +13%  nadwyżka nad BTC (średnia)    -28%  t= -4.0
+  FILTR: żywy obrót                  h= 90  n=170  mediana    -16%  średnia     -6%  strata>=80%   4%  >=+100%   5%  BTC   +10%  nadwyżka nad BTC (średnia)    -21%  t= -4.8
+  FILTR: żywy + nie spadł >=50%      h= 90  n=110  mediana    -14%  średnia     -6%  strata>=80%   3%  >=+100%   4%  BTC   +16%  nadwyżka nad BTC (średnia)    -26%  t= -5.1
+  FILTR: żywy + wzrost >=10%         h= 90  n= 34  mediana    -34%  średnia    -29%  strata>=80%   9%  >=+100%   0%  BTC    +6%  nadwyżka nad BTC (średnia)    -38%  t= -6.7
+  odrzucone: martwy obrót            h= 90  n= 54  mediana     -9%  średnia    +28%  strata>=80%   2%  >=+100%  15%  BTC    +2%  nadwyżka nad BTC (średnia)    +22%  t=  1.1
+-- horyzont +180 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h=180  n=224  mediana    -29%  średnia    -13%  strata>=80%   9%  >=+100%   4%  BTC   +15%  nadwyżka nad BTC (średnia)    -28%  t= -3.7
+  kubełek: spadek >=50%              h=180  n= 91  mediana    -37%  średnia     -5%  strata>=80%  12%  >=+100%   7%  BTC    -3%  nadwyżka nad BTC (średnia)     -9%  t= -0.8
+  kubełek: trzymał                   h=180  n= 90  mediana    -22%  średnia    -13%  strata>=80%   9%  >=+100%   4%  BTC   +34%  nadwyżka nad BTC (średnia)    -40%  t= -3.9
+  kubełek: wzrost >=10%              h=180  n= 43  mediana    -42%  średnia    -32%  strata>=80%   5%  >=+100%   0%  BTC   +11%  nadwyżka nad BTC (średnia)    -49%  t= -6.3
+  FILTR: żywy obrót                  h=180  n=170  mediana    -31%  średnia    -21%  strata>=80%   8%  >=+100%   3%  BTC   +22%  nadwyżka nad BTC (średnia)    -39%  t= -5.8
+  FILTR: żywy + nie spadł >=50%      h=180  n=110  mediana    -28%  średnia    -26%  strata>=80%   7%  >=+100%   2%  BTC   +28%  nadwyżka nad BTC (średnia)    -51%  t= -9.5
+  FILTR: żywy + wzrost >=10%         h=180  n= 34  mediana    -49%  średnia    -41%  strata>=80%   6%  >=+100%   0%  BTC   +10%  nadwyżka nad BTC (średnia)    -54%  t= -9.1
+  odrzucone: martwy obrót            h=180  n= 54  mediana    -13%  średnia    +10%  strata>=80%  15%  >=+100%   9%  BTC    -3%  nadwyżka nad BTC (średnia)    +12%  t=  0.6
+-- horyzont +365 dni od wejścia (dzień 91) --
+  WSZYSTKIE, które dożyły dnia 90    h=365  n=224  mediana    -54%  średnia     +8%  strata>=80%  26%  >=+100%   6%  BTC   +34%  nadwyżka nad BTC (średnia)    -31%  t= -1.1
+  kubełek: spadek >=50%              h=365  n= 91  mediana    -64%  średnia    +52%  strata>=80%  29%  >=+100%   7%  BTC    -9%  nadwyżka nad BTC (średnia)    +53%  t=  0.7
+  kubełek: trzymał                   h=365  n= 90  mediana    -29%  średnia    -11%  strata>=80%  22%  >=+100%   7%  BTC   +81%  nadwyżka nad BTC (średnia)    -77%  t= -7.1
+  kubełek: wzrost >=10%              h=365  n= 43  mediana    -66%  średnia    -47%  strata>=80%  28%  >=+100%   2%  BTC   +30%  nadwyżka nad BTC (średnia)   -101%  t= -7.2
+  FILTR: żywy obrót                  h=365  n=170  mediana    -56%  średnia    -25%  strata>=80%  25%  >=+100%   5%  BTC   +47%  nadwyżka nad BTC (średnia)    -73%  t= -6.5
+  FILTR: żywy + nie spadł >=50%      h=365  n=110  mediana    -43%  średnia    -24%  strata>=80%  25%  >=+100%   5%  BTC   +72%  nadwyżka nad BTC (średnia)    -89%  t= -9.6
+  FILTR: żywy + wzrost >=10%         h=365  n= 34  mediana    -71%  średnia    -55%  strata>=80%  32%  >=+100%   3%  BTC   +26%  nadwyżka nad BTC (średnia)   -101%  t= -6.6
+  odrzucone: martwy obrót            h=365  n= 54  mediana    -48%  średnia   +109%  strata>=80%  30%  >=+100%   9%  BTC   -24%  nadwyżka nad BTC (średnia)   +160%  t=  1.1
+
+==================================================================================================================================
+D. Kupno NA STARCIE (otwarcie dnia 1, bez filtra) i trzymanie do dnia 91+h  (wszystkie monety startujące >= h+1 dni temu)
+==================================================================================================================================
+  dzień  90: n=696 mediana   -36%  średnia     -8%  strata>=80%  11%  strata>=50%  38%  >=+100%   6%  BTC mediana    -8%  t(nadwyżka)=-1.1
+  dzień 180: n=670 mediana   -46%  średnia     +0%  strata>=80%  20%  strata>=50%  47%  >=+100%   8%  BTC mediana    +7%  t(nadwyżka)=-0.9
+  dzień 365: n=617 mediana   -65%  średnia     +6%  strata>=80%  35%  strata>=50%  60%  >=+100%   6%  BTC mediana   -10%  t(nadwyżka)=-0.3
+  dzień 455: n=576 mediana   -72%  średnia    +20%  strata>=80%  39%  strata>=50%  63%  >=+100%   6%  BTC mediana   -19%  t(nadwyżka)=-0.2
+
+==================================================================================================================================
+E. Rozkład wyniku +180 dni po wejściu, filtr "żywy + nie spadł >=50%" (po kosztach), kwantyle
+==================================================================================================================================
+  + 30 dni n=341: p5=-49%  p10=-41%  p25=-25%  p50=-5%  p75=+18%  p90=+54%  p95=+79%
+  + 90 dni n=337: p5=-69%  p10=-61%  p25=-41%  p50=-14%  p75=+22%  p90=+69%  p95=+148%
+  +180 dni n=330: p5=-82%  p10=-76%  p25=-60%  p50=-33%  p75=-4%  p90=+54%  p95=+89%
+  +365 dni n=314: p5=-92%  p10=-90%  p25=-79%  p50=-53%  p75=+4%  p90=+89%  p95=+166%
+
+==================================================================================================================================
+F. Wg okresu startu (rok), filtr "żywy + nie spadł >=50%", horyzont +180 dni
+==================================================================================================================================
+  start 2021 (filtr)                 h=180  n= 46  mediana    -59%  średnia    -46%  strata>=80%  13%  >=+100%   2%  BTC   -23%  nadwyżka nad BTC (średnia)    -24%  t= -4.3   [wszystkie z roku: n=67, mediana -53%]
+  start 2022 (filtr)                 h=180  n= 73  mediana     -7%  średnia     +3%  strata>=80%   1%  >=+100%   4%  BTC   +52%  nadwyżka nad BTC (średnia)    -38%  t= -3.5   [wszystkie z roku: n=111, mediana -18%]
+  start 2023 (filtr)                 h=180  n= 59  mediana    -26%  średnia     -1%  strata>=80%   0%  >=+100%   7%  BTC   +36%  nadwyżka nad BTC (średnia)    -37%  t= -2.6   [wszystkie z roku: n=80, mediana -21%]
+  start 2024 (filtr)                 h=180  n= 73  mediana    -37%  średnia    -24%  strata>=80%   3%  >=+100%   4%  BTC   +24%  nadwyżka nad BTC (średnia)    -50%  t= -6.9   [wszystkie z roku: n=144, mediana -27%]
+  start 2025 (filtr)                 h=180  n= 67  mediana    -55%  średnia    -19%  strata>=80%  15%  >=+100%   4%  BTC   -22%  nadwyżka nad BTC (średnia)     -1%  t= -0.1   [wszystkie z roku: n=194, mediana -47%]
+  start 2026 (filtr)                 h=180  n= 12  mediana     -7%  średnia     -6%  strata>=80%  17%  >=+100%   8%  BTC    +5%  nadwyżka nad BTC (średnia)     -5%  t= -0.1   [wszystkie z roku: n=92, mediana -8%]
+
+==================================================================================================================================
+G. Czułość na koszt (filtr "żywy + nie spadł >=50%", +180 dni, mediana/średnia po koszcie)
+==================================================================================================================================
+  koszt 0.0%: mediana -32%  średnia -14%
+  koszt 0.5%: mediana -32%  średnia -15%
+  koszt 1.2%: mediana -33%  średnia -15%
+  koszt 3.0%: mediana -34%  średnia -17%
+  koszt 6.0%: mediana -36%  średnia -20%
