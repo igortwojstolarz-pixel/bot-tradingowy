@@ -16,6 +16,7 @@ Wykrywanie patternów jest w jednym pliku `docs/patterns.js`, używanym przez st
 | `events.js` | bateria zdarzeń w obie strony (ruch > 2 ATR, skok wolumenu, RSI, Bollinger, seria 4 świec, wybicie 20) × 6 interwałów × 4 horyzonty, korekta dryfu, próg Bonferroniego, potwierdzenie na innych parach |
 | `sekwencje.js`, `pullback.js` | sekwencje 1–3 świec (zielone/czerwone) z filtrami wielkości, wolumenu i trendu w obie strony; cofnięcie w trendzie (long po czerwonych nad EMA, short po zielonych pod EMA) z odjęciem dryfu, t odporne na klastry |
 | `calendar.js`, `xsmom.js` | godzina doby, sesje, dzień tygodnia; siła względna między parami (momentum i odwrotnie) |
+| `ryzyko.js` | ryzykowna strategia z asymetrią (stały limit straty, zysk bez limitu): rozkład wyników w R na majors / memach / metalach / akcjach, kontrola losowych wejść, symulacja małego konta z bootstrapem i dopłatami, likwidacje wewnątrz świecy |
 | `funding_test.js`, `fetch_funding.py` | funding jako sygnał kontrariański (Bitget daje tylko ok. 90 dni historii funding) |
 | `bias_check.js` | kontrola silnika na danych losowych bez dryfu; pokazuje, że przewaga longów rośnie z wahaniami ceny (wypukłość), nie jest błędem |
 | `fetch_all.sh` | pobiera 1m/5m/15m/30m/1H/12H dla jednej pary (API Bitget daje maks. ok. 80 000 świec na interwał, bez świec sekundowych) |

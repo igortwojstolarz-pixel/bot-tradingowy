@@ -1,0 +1,259 @@
+RYZYKOWNA STRATEGIA Z ASYMETRIĄ: wybicie kanału N świec, wyjście trailing 3 ATR od ekstremum lub kanał N/2; R = ryzyko = początkowy stop 3 ATR
+opłata 0,12% w obie strony, funding longów 0,01%/8 h (shorty bez), wejście na otwarciu następnej świecy; dane Bitget perpy USDT; błąd przeżywalności: tylko kontrakty dziś notowane
+
+=== CZĘŚĆ A: rozkład wyników na transakcję (w R) ===
+
+--- 1D, N=20 ---
+MAJ (8 par) wybicia            n= 492 (10.0/parę/rok) trafność  42% śr.zysk 1.52R śr.strata -0.61R | oczekiwanie 0.294R (t 2.5) | ≥3R 5.3% ≥5R 2.0% ≥10R 0.2% | maks 12.3R, min -2.0R | top10% daje 134% sumy
+  tylko long                   n= 259 (5.3/parę/rok) trafność  44% śr.zysk 1.96R śr.strata -0.62R | oczekiwanie 0.512R (t 2.6) | ≥3R 8.9% ≥5R 3.9% ≥10R 0.4% | maks 12.3R, min -1.5R | top10% daje 101% sumy
+  tylko short                  n= 233 (4.7/parę/rok) trafność  41% śr.zysk 1.00R śr.strata -0.60R | oczekiwanie 0.052R (t 0.4) | ≥3R 1.3% ≥5R 0.0% ≥10R 0.0% | maks 4.0R, min -2.0R | top10% daje 433% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=358) oczekiwanie 0.096R ± 0.050
+MEME (19 par) wybicia          n= 520 (9.9/parę/rok) trafność  41% śr.zysk 1.40R śr.strata -0.60R | oczekiwanie 0.222R (t 1.3) | ≥3R 2.5% ≥5R 1.5% ≥10R 0.8% | maks 21.1R, min -1.6R | top10% daje 171% sumy
+  tylko long                   n= 235 (4.5/parę/rok) trafność  35% śr.zysk 2.29R śr.strata -0.66R | oczekiwanie 0.384R (t 1.1) | ≥3R 5.5% ≥5R 3.4% ≥10R 1.7% | maks 21.1R, min -1.4R | top10% daje 163% sumy
+  tylko short                  n= 285 (5.4/parę/rok) trafność  46% śr.zysk 0.83R śr.strata -0.54R | oczekiwanie 0.089R (t 0.7) | ≥3R 0.0% ≥5R 0.0% ≥10R 0.0% | maks 2.2R, min -1.6R | top10% daje 198% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=354) oczekiwanie 0.053R ± 0.062
+METAL (5 par) wybicia          n=  57 (9.6/parę/rok) trafność  44% śr.zysk 1.22R śr.strata -0.68R | oczekiwanie 0.150R (t 0.7) | ≥3R 3.5% ≥5R 1.8% ≥10R 0.0% | maks 9.0R, min -1.3R | top10% daje 238% sumy
+  tylko long                   n=  26 (4.4/parę/rok) trafność  38% śr.zysk 1.98R śr.strata -0.62R | oczekiwanie 0.383R (t 0.9) | ≥3R 3.8% ≥5R 3.8% ≥10R 0.0% | maks 9.0R, min -1.2R | top10% daje 140% sumy
+  tylko short                  n=  31 (5.2/parę/rok) trafność  48% śr.zysk 0.71R śr.strata -0.75R | oczekiwanie -0.045R (t -0.2) | ≥3R 3.2% ≥5R 0.0% ≥10R 0.0% | maks 3.1R, min -1.3R | top10% daje – sumy
+  kontrola: losowe wejścia (8 prób, śr. n=41) oczekiwanie 0.070R ± 0.203
+AKCJE (7 par) wybicia          n= 101 (12.0/parę/rok) trafność  30% śr.zysk 1.08R śr.strata -0.73R | oczekiwanie -0.191R (t -1.6) | ≥3R 3.0% ≥5R 0.0% ≥10R 0.0% | maks 3.2R, min -1.6R | top10% daje – sumy
+  tylko long                   n=  53 (6.3/parę/rok) trafność  26% śr.zysk 0.94R śr.strata -0.74R | oczekiwanie -0.298R (t -1.7) | ≥3R 1.9% ≥5R 0.0% ≥10R 0.0% | maks 3.1R, min -1.6R | top10% daje – sumy
+  tylko short                  n=  48 (5.7/parę/rok) trafność  33% śr.zysk 1.21R śr.strata -0.72R | oczekiwanie -0.073R (t -0.3) | ≥3R 4.2% ≥5R 0.0% ≥10R 0.0% | maks 3.2R, min -1.4R | top10% daje – sumy
+  kontrola: losowe wejścia (8 prób, śr. n=59) oczekiwanie -0.091R ± 0.099
+
+--- 1D, N=55 ---
+MAJ (8 par) wybicia            n= 254 (5.2/parę/rok) trafność  46% śr.zysk 1.62R śr.strata -0.74R | oczekiwanie 0.358R (t 2.2) | ≥3R 7.9% ≥5R 2.4% ≥10R 0.0% | maks 7.4R, min -2.0R | top10% daje 116% sumy
+  tylko long                   n= 146 (3.0/parę/rok) trafność  47% śr.zysk 2.02R śr.strata -0.81R | oczekiwanie 0.526R (t 2.1) | ≥3R 12.3% ≥5R 4.1% ≥10R 0.0% | maks 7.4R, min -1.8R | top10% daje 99% sumy
+  tylko short                  n= 108 (2.2/parę/rok) trafność  45% śr.zysk 1.06R śr.strata -0.64R | oczekiwanie 0.130R (t 0.8) | ≥3R 1.9% ≥5R 0.0% ≥10R 0.0% | maks 3.3R, min -2.0R | top10% daje 188% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=264) oczekiwanie 0.191R ± 0.065
+MEME (19 par) wybicia          n= 222 (4.2/parę/rok) trafność  50% śr.zysk 1.64R śr.strata -0.75R | oczekiwanie 0.452R (t 1.8) | ≥3R 5.0% ≥5R 3.2% ≥10R 1.8% | maks 15.7R, min -2.5R | top10% daje 107% sumy
+  tylko long                   n= 105 (2.0/parę/rok) trafność  41% śr.zysk 2.47R śr.strata -0.77R | oczekiwanie 0.555R (t 1.1) | ≥3R 9.5% ≥5R 6.7% ≥10R 3.8% | maks 15.7R, min -1.4R | top10% daje 139% sumy
+  tylko short                  n= 117 (2.2/parę/rok) trafność  59% śr.zysk 1.12R śr.strata -0.73R | oczekiwanie 0.360R (t 1.6) | ≥3R 0.9% ≥5R 0.0% ≥10R 0.0% | maks 3.0R, min -2.5R | top10% daje 65% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=246) oczekiwanie 0.073R ± 0.113
+METAL (5 par) wybicia          n=  30 (5.0/parę/rok) trafność  50% śr.zysk 1.48R śr.strata -0.70R | oczekiwanie 0.389R (t 1.0) | ≥3R 6.7% ≥5R 3.3% ≥10R 0.0% | maks 7.9R, min -1.3R | top10% daje 114% sumy
+  tylko long                   n=  15 (2.5/parę/rok) trafność  40% śr.zysk 2.03R śr.strata -0.71R | oczekiwanie 0.387R (t 0.6) | ≥3R 6.7% ≥5R 6.7% ≥10R 0.0% | maks 7.9R, min -1.3R | top10% daje 174% sumy
+  tylko short                  n=  15 (2.5/parę/rok) trafność  60% śr.zysk 1.11R śr.strata -0.69R | oczekiwanie 0.392R (t 0.9) | ≥3R 6.7% ≥5R 0.0% ≥10R 0.0% | maks 3.0R, min -1.1R | top10% daje 93% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=32) oczekiwanie 0.003R ± 0.147
+AKCJE (7 par) wybicia          n=  44 (5.2/parę/rok) trafność  39% śr.zysk 1.01R śr.strata -0.89R | oczekiwanie -0.156R (t -1.1) | ≥3R 0.0% ≥5R 0.0% ≥10R 0.0% | maks 2.3R, min -1.6R | top10% daje – sumy
+  tylko long                   n=  23 (2.7/parę/rok) trafność  22% śr.zysk 1.07R śr.strata -0.86R | oczekiwanie -0.442R (t -1.9) | ≥3R 0.0% ≥5R 0.0% ≥10R 0.0% | maks 2.2R, min -1.6R | top10% daje – sumy
+  tylko short                  n=  21 (2.5/parę/rok) trafność  57% śr.zysk 0.98R śr.strata -0.94R | oczekiwanie 0.157R (t 0.6) | ≥3R 0.0% ≥5R 0.0% ≥10R 0.0% | maks 2.3R, min -1.3R | top10% daje 140% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=45) oczekiwanie -0.191R ± 0.213
+
+--- 12H, N=20 ---
+MAJ (8 par) wybicia            n= 948 (20.5/parę/rok) trafność  38% śr.zysk 1.29R śr.strata -0.58R | oczekiwanie 0.137R (t 1.8) | ≥3R 4.5% ≥5R 0.9% ≥10R 0.1% | maks 12.3R, min -2.4R | top10% daje 241% sumy
+  tylko long                   n= 495 (10.7/parę/rok) trafność  39% śr.zysk 1.54R śr.strata -0.64R | oczekiwanie 0.217R (t 1.7) | ≥3R 6.9% ≥5R 1.8% ≥10R 0.2% | maks 12.3R, min -2.4R | top10% daje 187% sumy
+  tylko short                  n= 453 (9.8/parę/rok) trafność  38% śr.zysk 1.01R śr.strata -0.52R | oczekiwanie 0.050R (t 0.5) | ≥3R 2.0% ≥5R 0.0% ≥10R 0.0% | maks 4.2R, min -1.7R | top10% daje 473% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=389) oczekiwanie 0.085R ± 0.060
+MEME (19 par) wybicia          n=1074 (20.4/parę/rok) trafność  41% śr.zysk 1.17R śr.strata -0.62R | oczekiwanie 0.102R (t 1.3) | ≥3R 3.6% ≥5R 1.0% ≥10R 0.1% | maks 12.8R, min -2.5R | top10% daje 297% sumy
+  tylko long                   n= 506 (9.6/parę/rok) trafność  36% śr.zysk 1.67R śr.strata -0.71R | oczekiwanie 0.140R (t 0.9) | ≥3R 6.9% ≥5R 2.2% ≥10R 0.2% | maks 12.8R, min -2.1R | top10% daje 289% sumy
+  tylko short                  n= 568 (10.8/parę/rok) trafność  45% śr.zysk 0.81R śr.strata -0.54R | oczekiwanie 0.068R (t 0.7) | ≥3R 0.7% ≥5R 0.0% ≥10R 0.0% | maks 4.1R, min -2.5R | top10% daje 307% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=451) oczekiwanie 0.034R ± 0.071
+METAL (5 par) wybicia          n= 128 (21.4/parę/rok) trafność  32% śr.zysk 1.43R śr.strata -0.63R | oczekiwanie 0.030R (t 0.2) | ≥3R 3.1% ≥5R 1.6% ≥10R 0.0% | maks 5.4R, min -1.4R | top10% daje 1061% sumy
+  tylko long                   n=  64 (10.7/parę/rok) trafność  33% śr.zysk 1.56R śr.strata -0.63R | oczekiwanie 0.089R (t 0.4) | ≥3R 4.7% ≥5R 3.1% ≥10R 0.0% | maks 5.4R, min -1.4R | top10% daje 415% sumy
+  tylko short                  n=  64 (10.7/parę/rok) trafność  31% śr.zysk 1.28R śr.strata -0.62R | oczekiwanie -0.029R (t -0.2) | ≥3R 1.6% ≥5R 0.0% ≥10R 0.0% | maks 3.6R, min -1.1R | top10% daje – sumy
+  kontrola: losowe wejścia (8 prób, śr. n=51) oczekiwanie 0.021R ± 0.123
+AKCJE (7 par) wybicia          n= 201 (23.9/parę/rok) trafność  28% śr.zysk 1.12R śr.strata -0.67R | oczekiwanie -0.162R (t -2.3) | ≥3R 2.5% ≥5R 0.0% ≥10R 0.0% | maks 4.8R, min -1.8R | top10% daje – sumy
+  tylko long                   n=  96 (11.4/parę/rok) trafność  30% śr.zysk 1.10R śr.strata -0.70R | oczekiwanie -0.158R (t -1.2) | ≥3R 1.0% ≥5R 0.0% ≥10R 0.0% | maks 3.6R, min -1.8R | top10% daje – sumy
+  tylko short                  n= 105 (12.5/parę/rok) trafność  27% śr.zysk 1.15R śr.strata -0.64R | oczekiwanie -0.165R (t -1.6) | ≥3R 3.8% ≥5R 0.0% ≥10R 0.0% | maks 4.8R, min -1.5R | top10% daje – sumy
+  kontrola: losowe wejścia (8 prób, śr. n=73) oczekiwanie -0.140R ± 0.125
+
+--- 12H, N=55 ---
+MAJ (8 par) wybicia            n= 462 (10.0/parę/rok) trafność  44% śr.zysk 1.58R śr.strata -0.79R | oczekiwanie 0.244R (t 2.1) | ≥3R 6.9% ≥5R 1.3% ≥10R 0.0% | maks 8.4R, min -1.7R | top10% daje 154% sumy
+  tylko long                   n= 261 (5.6/parę/rok) trafność  44% śr.zysk 1.71R śr.strata -0.80R | oczekiwanie 0.314R (t 2.0) | ≥3R 8.8% ≥5R 1.9% ≥10R 0.0% | maks 8.4R, min -1.6R | top10% daje 134% sumy
+  tylko short                  n= 201 (4.3/parę/rok) trafność  43% śr.zysk 1.40R śr.strata -0.78R | oczekiwanie 0.154R (t 0.8) | ≥3R 4.5% ≥5R 0.5% ≥10R 0.0% | maks 5.9R, min -1.7R | top10% daje 203% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=331) oczekiwanie 0.073R ± 0.054
+MEME (19 par) wybicia          n= 466 (8.9/parę/rok) trafność  45% śr.zysk 1.56R śr.strata -0.78R | oczekiwanie 0.269R (t 2.2) | ≥3R 4.7% ≥5R 1.1% ≥10R 0.2% | maks 12.8R, min -1.9R | top10% daje 134% sumy
+  tylko long                   n= 236 (4.5/parę/rok) trafność  42% śr.zysk 1.74R śr.strata -0.82R | oczekiwanie 0.255R (t 1.4) | ≥3R 6.4% ≥5R 2.1% ≥10R 0.4% | maks 12.8R, min -1.7R | top10% daje 172% sumy
+  tylko short                  n= 230 (4.4/parę/rok) trafność  47% śr.zysk 1.40R śr.strata -0.72R | oczekiwanie 0.283R (t 1.4) | ≥3R 3.0% ≥5R 0.0% ≥10R 0.0% | maks 3.8R, min -1.9R | top10% daje 99% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=356) oczekiwanie 0.096R ± 0.076
+METAL (5 par) wybicia          n=  61 (10.2/parę/rok) trafność  46% śr.zysk 1.54R śr.strata -0.88R | oczekiwanie 0.233R (t 0.8) | ≥3R 4.9% ≥5R 1.6% ≥10R 0.0% | maks 5.3R, min -1.5R | top10% daje 156% sumy
+  tylko long                   n=  30 (5.0/parę/rok) trafność  47% śr.zysk 1.76R śr.strata -1.01R | oczekiwanie 0.283R (t 0.6) | ≥3R 10.0% ≥5R 3.3% ≥10R 0.0% | maks 5.3R, min -1.5R | top10% daje 167% sumy
+  tylko short                  n=  31 (5.2/parę/rok) trafność  45% śr.zysk 1.33R śr.strata -0.76R | oczekiwanie 0.186R (t 0.6) | ≥3R 0.0% ≥5R 0.0% ≥10R 0.0% | maks 2.7R, min -1.1R | top10% daje 136% sumy
+  kontrola: losowe wejścia (8 prób, śr. n=44) oczekiwanie -0.085R ± 0.205
+AKCJE (7 par) wybicia          n= 100 (11.9/parę/rok) trafność  28% śr.zysk 1.31R śr.strata -0.84R | oczekiwanie -0.241R (t -1.7) | ≥3R 5.0% ≥5R 0.0% ≥10R 0.0% | maks 4.5R, min -1.8R | top10% daje – sumy
+  tylko long                   n=  51 (6.1/parę/rok) trafność  29% śr.zysk 1.09R śr.strata -0.95R | oczekiwanie -0.349R (t -1.4) | ≥3R 3.9% ≥5R 0.0% ≥10R 0.0% | maks 4.5R, min -1.8R | top10% daje – sumy
+  tylko short                  n=  49 (5.8/parę/rok) trafność  27% śr.zysk 1.56R śr.strata -0.74R | oczekiwanie -0.128R (t -0.6) | ≥3R 6.1% ≥5R 0.0% ≥10R 0.0% | maks 3.5R, min -1.2R | top10% daje – sumy
+  kontrola: losowe wejścia (8 prób, śr. n=64) oczekiwanie -0.118R ± 0.192
+
+=== CZĘŚĆ B: małe konto, portfel wielu par, bootstrap blokowy (blok 30 dni, 4000 ścieżek), cel 10 000 USD ===
+„dotyka”: kiedykolwiek w horyzoncie ≥ 10 000; „na końcu”: kapitał ≥ 10 000 na końcu; „poniżej wpłat”: koniec niższy niż suma wpłat; „likw.”: ścieżka z dniem likwidacji (najgorszy kurs wewnątrz świecy ≤ −100% kapitału)
+
+--- 1D, N=20, uniwersum MAJ+MEME (27 par), limit ekspozycji 5× kapitał ---
+ryzyko 2% na transakcję: dzienna śr. 0.17%, dni z likwidacją 0/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   4.1% na końcu   3.0% poniżej wpłat  21% mediana 587 [p10 108 .. p90 3851] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  40% mediana 213
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka   4.8% na końcu   2.9% poniżej wpłat  31% mediana 3331 [p10 1948 .. p90 6732] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  45% mediana 2732
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  85.2% na końcu  70.1% poniżej wpłat  21% mediana 15695 [p10 5662 .. p90 59501] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  40.8% na końcu  32.1% poniżej wpłat  40% mediana 8211
+ryzyko 5% na transakcję: dzienna śr. 0.31%, dni z likwidacją 0/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka  16.0% na końcu   8.3% poniżej wpłat  54% mediana 139 [p10 2 .. p90 7592] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.7% na końcu   0.6% poniżej wpłat  53% mediana 167
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  22.6% na końcu  13.7% poniżej wpłat  45% mediana 3087 [p10 990 .. p90 12647] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   1.5% na końcu   1.2% poniżej wpłat  49% mediana 2674
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  83.5% na końcu  51.4% poniżej wpłat  43% mediana 10787 [p10 1731 .. p90 152249] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  59.6% na końcu  39.1% poniżej wpłat  49% mediana 7596
+ryzyko 10% na transakcję: dzienna śr. 0.09%, dni z likwidacją 3/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   6.3% na końcu   0.9% poniżej wpłat  95% mediana 0 [p10 0 .. p90 13] likw. 79%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   3.1% na końcu   1.6% poniżej wpłat  78% mediana 17
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  21.5% na końcu   9.1% poniżej wpłat  67% mediana 1516 [p10 319 .. p90 9279] likw. 41%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   8.2% na końcu   4.9% poniżej wpłat  59% mediana 2222
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  68.3% na końcu  18.3% poniżej wpłat  79% mediana 1856 [p10 346 .. p90 22975] likw. 79%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  61.0% na końcu  27.5% poniżej wpłat  67% mediana 4208
+ryzyko 20% na transakcję: dzienna śr. 0.32%, dni z likwidacją 6/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   5.4% na końcu   0.2% poniżej wpłat  99% mediana 0 [p10 0 .. p90 0] likw. 96%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   3.7% na końcu   0.7% poniżej wpłat  94% mediana 0
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  25.7% na końcu   8.9% poniżej wpłat  74% mediana 1061 [p10 207 .. p90 8905] likw. 66%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka  14.0% na końcu   6.3% poniżej wpłat  70% mediana 1497
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  69.7% na końcu  12.3% poniżej wpłat  85% mediana 1111 [p10 198 .. p90 13657] likw. 96%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  59.7% na końcu  15.4% poniżej wpłat  82% mediana 1806
+
+--- 1D, N=20, uniwersum MEME (19 par), limit ekspozycji 5× kapitał ---
+ryzyko 2% na transakcję: dzienna śr. 0.09%, dni z likwidacją 0/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   0.4% na końcu   0.4% poniżej wpłat  26% mediana 369 [p10 112 .. p90 1425] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  52% mediana 190
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka   1.1% na końcu   0.9% poniżej wpłat  36% mediana 2977 [p10 2103 .. p90 5034] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  51% mediana 2665
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  71.3% na końcu  58.4% poniżej wpłat  26% mediana 11317 [p10 5793 .. p90 29004] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  21.7% na końcu  18.7% poniżej wpłat  50% mediana 7708
+ryzyko 5% na transakcję: dzienna śr. 0.20%, dni z likwidacją 0/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   8.6% na końcu   5.1% poniżej wpłat  48% mediana 228 [p10 9 .. p90 4431] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.2% na końcu   0.1% poniżej wpłat  59% mediana 143
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  13.1% na końcu   8.3% poniżej wpłat  43% mediana 3000 [p10 1244 .. p90 8996] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.3% na końcu   0.2% poniżej wpłat  54% mediana 2559
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  79.5% na końcu  51.9% poniżej wpłat  41% mediana 10704 [p10 2537 .. p90 81774] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  40.6% na końcu  29.4% poniżej wpłat  56% mediana 6829
+ryzyko 10% na transakcję: dzienna śr. 0.17%, dni z likwidacją 4/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   7.5% na końcu   1.4% poniżej wpłat  95% mediana 0 [p10 0 .. p90 1] likw. 90%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   1.9% na końcu   0.9% poniżej wpłat  78% mediana 40
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  19.4% na końcu   9.3% poniżej wpłat  64% mediana 1744 [p10 328 .. p90 9409] likw. 54%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   3.8% na końcu   2.4% poniżej wpłat  60% mediana 2270
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  68.8% na końcu  20.8% poniżej wpłat  77% mediana 2154 [p10 331 .. p90 31709] likw. 90%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  48.0% na końcu  24.3% poniżej wpłat  68% mediana 4885
+ryzyko 20% na transakcję: dzienna śr. 0.13%, dni z likwidacją 7/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   2.6% na końcu   0.0% poniżej wpłat 100% mediana 0 [p10 0 .. p90 0] likw. 99%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   2.4% na końcu   0.5% poniżej wpłat  94% mediana 0
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  15.4% na końcu   4.6% poniżej wpłat  82% mediana 867 [p10 198 .. p90 4910] likw. 74%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   9.4% na końcu   4.3% poniżej wpłat  72% mediana 1599
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  50.3% na końcu   6.5% poniżej wpłat  92% mediana 917 [p10 191 .. p90 6190] likw. 99%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  47.1% na końcu  13.1% poniżej wpłat  83% mediana 2061
+
+--- 1D, N=20, uniwersum MAJ (8 par), limit ekspozycji 5× kapitał ---
+ryzyko 2% na transakcję: dzienna śr. 0.10%, dni z likwidacją 0/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  15% mediana 427 [p10 172 .. p90 1228] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  35% mediana 226
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  29% mediana 3084 [p10 2290 .. p90 4513] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  44% mediana 2738
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  77.3% na końcu  66.4% poniżej wpłat  16% mediana 12277 [p10 7055 .. p90 24961] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  26.6% na końcu  22.7% poniżej wpłat  36% mediana 8442
+ryzyko 5% na transakcję: dzienna śr. 0.22%, dni z likwidacją 0/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   8.8% na końcu   5.9% poniżej wpłat  27% mediana 595 [p10 74 .. p90 6119] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  44% mediana 222
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka   9.1% na końcu   6.1% poniżej wpłat  34% mediana 3385 [p10 1719 .. p90 8153] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.1% na końcu   0.1% poniżej wpłat  48% mediana 2735
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  85.9% na końcu  68.0% poniżej wpłat  24% mediana 16747 [p10 4766 .. p90 90811] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  51.6% na końcu  38.3% poniżej wpłat  42% mediana 8527
+ryzyko 10% na transakcję: dzienna śr. 0.36%, dni z likwidacją 0/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka  20.7% na końcu  12.0% poniżej wpłat  49% mediana 225 [p10 4 .. p90 14111] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   1.0% na końcu   0.5% poniżej wpłat  57% mediana 145
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  27.2% na końcu  17.3% poniżej wpłat  43% mediana 3205 [p10 1009 .. p90 15571] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   2.9% na końcu   1.9% poniżej wpłat  53% mediana 2599
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  86.6% na końcu  55.9% poniżej wpłat  39% mediana 13111 [p10 1967 .. p90 242300] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  60.3% na końcu  37.7% poniżej wpłat  52% mediana 7374
+ryzyko 20% na transakcję: dzienna śr. 0.46%, dni z likwidacją 0/2168
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka  18.3% na końcu   6.6% poniżej wpłat  76% mediana 7 [p10 0 .. p90 3173] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   4.1% na końcu   1.5% poniżej wpłat  80% mediana 16
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  34.9% na końcu  17.9% poniżej wpłat  55% mediana 2249 [p10 527 .. p90 21302] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   9.9% na końcu   5.5% poniżej wpłat  62% mediana 1952
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  85.3% na końcu  38.3% poniżej wpłat  59% mediana 4710 [p10 682 .. p90 178385] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  61.0% na końcu  25.8% poniżej wpłat  69% mediana 3785
+
+--- 12H, N=20, uniwersum MAJ+MEME (27 par), limit ekspozycji 5× kapitał ---
+ryzyko 2% na transakcję: dzienna śr. 0.22%, dni z likwidacją 0/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   5.5% na końcu   3.2% poniżej wpłat  36% mediana 390 [p10 45 .. p90 3677] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  31% mediana 238
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka   6.9% na końcu   3.5% poniżej wpłat  40% mediana 3163 [p10 1576 .. p90 7344] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  41% mediana 2779
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  84.0% na końcu  59.8% poniżej wpłat  31% mediana 13101 [p10 3742 .. p90 62111] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  48.4% na końcu  38.9% poniżej wpłat  32% mediana 8702
+ryzyko 5% na transakcję: dzienna śr. 0.28%, dni z likwidacją 0/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   6.1% na końcu   2.0% poniżej wpłat  84% mediana 6 [p10 0 .. p90 569] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.7% na końcu   0.4% poniżej wpłat  44% mediana 208
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  17.3% na końcu   7.5% poniżej wpłat  62% mediana 1981 [p10 646 .. p90 8358] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   1.5% na końcu   1.0% poniżej wpłat  46% mediana 2752
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  69.8% na końcu  26.1% poniżej wpłat  70% mediana 3620 [p10 816 .. p90 32744] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  66.9% na końcu  46.0% poniżej wpłat  41% mediana 8500
+ryzyko 10% na transakcję: dzienna śr. 0.39%, dni z likwidacją 2/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   6.3% na końcu   0.8% poniżej wpłat  95% mediana 0 [p10 0 .. p90 13] likw. 65%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   2.4% na końcu   0.8% poniżej wpłat  72% mediana 66
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  24.8% na końcu   8.8% poniżej wpłat  69% mediana 1376 [p10 327 .. p90 8824] likw. 29%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   7.1% na końcu   3.8% poniżej wpłat  57% mediana 2417
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  73.3% na końcu  16.7% poniżej wpłat  81% mediana 1803 [p10 364 .. p90 20646] likw. 65%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  64.7% na końcu  30.8% poniżej wpłat  62% mediana 5697
+ryzyko 20% na transakcję: dzienna śr. 0.44%, dni z likwidacją 5/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   3.6% na końcu   0.1% poniżej wpłat  99% mediana 0 [p10 0 .. p90 0] likw. 89%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   2.4% na końcu   0.3% poniżej wpłat  94% mediana 1
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  22.9% na końcu   6.1% poniżej wpłat  79% mediana 876 [p10 210 .. p90 6104] likw. 51%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka  11.3% na końcu   4.8% poniżej wpłat  72% mediana 1512
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  67.3% na końcu   8.2% poniżej wpłat  90% mediana 973 [p10 215 .. p90 7886] likw. 89%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  55.5% na końcu  13.5% poniżej wpłat  83% mediana 2056
+
+--- 12H, N=20, uniwersum MEME (19 par), limit ekspozycji 5× kapitał ---
+ryzyko 2% na transakcję: dzienna śr. 0.12%, dni z likwidacją 0/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   0.3% na końcu   0.1% poniżej wpłat  31% mediana 344 [p10 86 .. p90 1448] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  22% mediana 243
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka   0.9% na końcu   0.5% poniżej wpłat  39% mediana 2983 [p10 1952 .. p90 5092] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  35% mediana 2775
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  76.8% na końcu  57.0% poniżej wpłat  30% mediana 11235 [p10 5062 .. p90 28818] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  45.4% na końcu  38.7% poniżej wpłat  25% mediana 8739
+ryzyko 5% na transakcję: dzienna śr. 0.26%, dni z likwidacją 0/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   5.6% na końcu   2.5% poniżej wpłat  68% mediana 68 [p10 2 .. p90 1624] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.3% na końcu   0.1% poniżej wpłat  30% mediana 262
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  13.1% na końcu   6.6% poniżej wpłat  54% mediana 2481 [p10 999 .. p90 7650] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.5% na końcu   0.3% poniżej wpłat  39% mediana 2813
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  74.7% na końcu  37.5% poniżej wpłat  56% mediana 6416 [p10 1584 .. p90 45445] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  68.9% na końcu  53.8% poniżej wpłat  31% mediana 9350
+ryzyko 10% na transakcję: dzienna śr. 0.16%, dni z likwidacją 3/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   2.2% na końcu   0.1% poniżej wpłat  99% mediana 0 [p10 0 .. p90 0] likw. 82%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   4.8% na końcu   3.0% poniżej wpłat  46% mediana 199
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  14.1% na końcu   4.6% poniżej wpłat  76% mediana 1157 [p10 301 .. p90 5535] likw. 43%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   6.7% na końcu   3.7% poniżej wpłat  45% mediana 2734
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  56.8% na końcu   9.5% poniżej wpłat  88% mediana 1346 [p10 301 .. p90 9402] likw. 82%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  75.0% na końcu  49.7% poniżej wpłat  41% mediana 8694
+ryzyko 20% na transakcję: dzienna śr. 0.13%, dni z likwidacją 5/2029
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   2.5% na końcu   0.0% poniżej wpłat 100% mediana 0 [p10 0 .. p90 0] likw. 89%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   6.8% na końcu   2.6% poniżej wpłat  80% mediana 7
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  18.9% na końcu   4.7% poniżej wpłat  83% mediana 782 [p10 203 .. p90 4702] likw. 52%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka  15.6% na końcu   8.1% poniżej wpłat  59% mediana 2165
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  58.7% na końcu   5.9% poniżej wpłat  92% mediana 840 [p10 186 .. p90 6216] likw. 89%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  69.4% na końcu  29.1% poniżej wpłat  66% mediana 4488
+
+--- 12H, N=20, uniwersum MAJ (8 par), limit ekspozycji 5× kapitał ---
+ryzyko 2% na transakcję: dzienna śr. 0.12%, dni z likwidacją 0/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   0.1% na końcu   0.1% poniżej wpłat  22% mediana 413 [p10 129 .. p90 1477] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  53% mediana 195
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka   0.1% na końcu   0.1% poniżej wpłat  34% mediana 3100 [p10 2094 .. p90 4863] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  52% mediana 2684
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  78.1% na końcu  63.5% poniżej wpłat  22% mediana 12247 [p10 6041 .. p90 29347] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  12.5% na końcu   9.5% poniżej wpłat  52% mediana 7825
+ryzyko 5% na transakcję: dzienna śr. 0.26%, dni z likwidacją 0/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   8.2% na końcu   4.7% poniżej wpłat  45% mediana 254 [p10 18 .. p90 4159] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.0% na końcu   0.0% poniżej wpłat  61% mediana 161
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  12.3% na końcu   6.7% poniżej wpłat  44% mediana 3050 [p10 1314 .. p90 8353] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   0.0% na końcu   0.0% poniżej wpłat  55% mediana 2607
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  82.6% na końcu  54.2% poniżej wpłat  38% mediana 11402 [p10 2753 .. p90 76455] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  37.6% na końcu  24.4% poniżej wpłat  57% mediana 7284
+ryzyko 10% na transakcję: dzienna śr. 0.36%, dni z likwidacją 0/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   7.0% na końcu   2.3% poniżej wpłat  78% mediana 16 [p10 0 .. p90 1004] likw. 0%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   0.1% na końcu   0.0% poniżej wpłat  72% mediana 88
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  18.4% na końcu   8.5% poniżej wpłat  60% mediana 2173 [p10 737 .. p90 8784] likw. 0%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   1.3% na końcu   0.7% poniżej wpłat  59% mediana 2400
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  74.5% na końcu  30.6% poniżej wpłat  64% mediana 4629 [p10 1007 .. p90 41913] likw. 0%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  49.8% na końcu  26.2% poniżej wpłat  64% mediana 5804
+ryzyko 20% na transakcję: dzienna śr. 0.60%, dni z likwidacją 2/2169
+   wybicia    X=200 wpłata 0/tydz 3l: dotyka   8.4% na końcu   1.4% poniżej wpłat  92% mediana 0 [p10 0 .. p90 112] likw. 64%
+   losowo    X=200 wpłata 0/tydz 3l: dotyka   1.2% na końcu   0.3% poniżej wpłat  86% mediana 10
+   wybicia    X=100 wpłata 50/tydz 1l: dotyka  26.3% na końcu  10.5% poniżej wpłat  64% mediana 1715 [p10 418 .. p90 10667] likw. 28%
+   losowo    X=100 wpłata 50/tydz 1l: dotyka   6.2% na końcu   2.8% poniżej wpłat  66% mediana 1854
+   wybicia    X=100 wpłata 50/tydz 3l: dotyka  78.7% na końcu  23.0% poniżej wpłat  74% mediana 2593 [p10 454 .. p90 34065] likw. 64%
+   losowo    X=100 wpłata 50/tydz 3l: dotyka  53.1% na końcu  19.2% poniżej wpłat  75% mediana 3132
