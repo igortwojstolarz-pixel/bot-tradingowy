@@ -1,0 +1,233 @@
+LOTERIA Z WYSOKIM R: wąski stały stop (% ceny), cel 10R i 20R, wejście na otwarciu następnej świecy, opłata 0,12% (w R = 0,12% / stop), stop pierwszy przy remisie, luki wypełniane po cenie otwarcia
+dźwignia: majors i metale 50× (stop musi być przed likwidacją ≈ 1/L − 0,5% ≈ 1,5%), memy 10× (stop do ok. 9,5%); nierozstrzygnięte po 1000 świecach liczone po cenie rynkowej
+
+  MAJ 15m BTCUSDT: 70113 świec
+  MAJ 15m ETHUSDT: 70113 świec
+  MAJ 15m SOLUSDT: 70113 świec
+  MAJ 1H BTCUSDT: 52368 świec
+  MAJ 1H ETHUSDT: 52567 świec
+  MAJ 1H SOLUSDT: 47190 świec
+  MAJ 4H BTCUSDT: 13016 świec
+  MAJ 4H ETHUSDT: 13016 świec
+  MAJ 4H SOLUSDT: 11798 świec
+  MAJ2 15m XRPUSDT: 70114 świec
+  MAJ2 15m ADAUSDT: 70112 świec
+  MAJ2 15m LINKUSDT: 70114 świec
+  MAJ2 15m DOGEUSDT: 70114 świec
+  MAJ2 1H XRPUSDT: 52568 świec
+  MAJ2 1H ADAUSDT: 52568 świec
+  MAJ2 1H LINKUSDT: 52568 świec
+  MAJ2 1H DOGEUSDT: 48499 świec
+  MAJ2 4H XRPUSDT: 13016 świec
+  MAJ2 4H ADAUSDT: 13016 świec
+  MAJ2 4H LINKUSDT: 13016 świec
+  MAJ2 4H DOGEUSDT: 12175 świec
+  METAL 15m PAXGUSDT: 77812 świec
+  METAL 15m XAUUSDT: 34687 świec
+  METAL 15m XAGUSDT: 32127 świec
+  METAL 1H PAXGUSDT: 21390 świec
+  METAL 1H XAUUSDT: 8692 świec
+  METAL 1H XAGUSDT: 8088 świec
+  METAL 4H PAXGUSDT: 5364 świec
+  METAL 4H XAUUSDT: 2173 świec
+  METAL 4H XAGUSDT: 2022 świec
+  MEME 1H PEPEUSDT: 31555 świec
+  MEME 1H WIFUSDT: 24151 świec
+  MEME 1H 1000BONKUSDT: 24146 świec
+  MEME 1H FARTCOINUSDT: 17259 świec
+  MEME 1H SHIBUSDT: 44139 świec
+  MEME 1H FLOKIUSDT: 31584 świec
+
+=== 1. WYNIK LOSOWEGO WEJŚCIA (obie strony, każda świeca): trafność celu vs próg zwrotu po opłacie ===
+p_zero = 1/(k+1) to trafność, przy której wynik = 0 bez opłat; p_próg = (1+opłata_R)/(k+1); średnie R po opłacie
+MAJ   15m stop  0.3% cel 10R (ruch   3%): n= 419352 trafność  9.61% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.343 (t -14.6)
+MAJ   15m stop  0.3% cel 20R (ruch   6%): n= 419352 trafność  5.23% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R  -0.288 (t -4.8)
+MAJ   15m stop  0.6% cel 10R (ruch   6%): n= 419352 trafność  9.64% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R  -0.119 (t -2.1)
+MAJ   15m stop  0.6% cel 20R (ruch  12%): n= 419352 trafność  4.64% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R  -0.008 (t -0.1)
+MAJ   15m stop  1.0% cel 10R (ruch  10%): n= 419352 trafność  8.95% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R   0.025 (t 0.3)
+MAJ   15m stop  1.0% cel 20R (ruch  20%): n= 419352 trafność  2.95% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.100 (t 0.8)
+MAJ   15m stop  1.5% cel 10R (ruch  15%): n= 419352 trafność  6.80% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.064 (t 0.7)
+MAJ   15m stop  1.5% cel 20R (ruch  30%): n= 419352 trafność  1.09% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.103 (t 0.8)
+MAJ   1H  stop  0.3% cel 10R (ruch   3%): n= 302924 trafność  9.45% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.361 (t -26.7)
+MAJ   1H  stop  0.3% cel 20R (ruch   6%): n= 302924 trafność  5.26% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R  -0.296 (t -9.6)
+MAJ   1H  stop  0.6% cel 10R (ruch   6%): n= 302924 trafność  9.80% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R  -0.123 (t -4.6)
+MAJ   1H  stop  0.6% cel 20R (ruch  12%): n= 302924 trafność  5.56% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R  -0.030 (t -0.5)
+MAJ   1H  stop  1.0% cel 10R (ruch  10%): n= 302924 trafność 10.19% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R   0.003 (t 0.1)
+MAJ   1H  stop  1.0% cel 20R (ruch  20%): n= 302924 trafność  5.66% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.120 (t 1.3)
+MAJ   1H  stop  1.5% cel 10R (ruch  15%): n= 302924 trafność 10.26% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.063 (t 1.0)
+MAJ   1H  stop  1.5% cel 20R (ruch  30%): n= 302924 trafność  4.94% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.220 (t 1.9)
+MAJ   4H  stop  0.3% cel 10R (ruch   3%): n=  74334 trafność  8.70% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.443 (t -26.6)
+MAJ   4H  stop  0.3% cel 20R (ruch   6%): n=  74334 trafność  4.93% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R  -0.363 (t -11.1)
+MAJ   4H  stop  0.6% cel 10R (ruch   6%): n=  74334 trafność  9.48% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R  -0.157 (t -6.0)
+MAJ   4H  stop  0.6% cel 20R (ruch  12%): n=  74334 trafność  5.36% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R  -0.072 (t -1.3)
+MAJ   4H  stop  1.0% cel 10R (ruch  10%): n=  74334 trafność 10.09% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R  -0.009 (t -0.2)
+MAJ   4H  stop  1.0% cel 20R (ruch  20%): n=  74334 trafność  5.75% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.089 (t 1.0)
+MAJ   4H  stop  1.5% cel 10R (ruch  15%): n=  74334 trafność 10.30% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.055 (t 0.9)
+MAJ   4H  stop  1.5% cel 20R (ruch  30%): n=  74334 trafność  5.79% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.144 (t 1.2)
+MAJ2  15m stop  0.3% cel 10R (ruch   3%): n= 559140 trafność  9.46% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.359 (t -27.7)
+MAJ2  15m stop  0.3% cel 20R (ruch   6%): n= 559140 trafność  5.21% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R  -0.304 (t -10.5)
+MAJ2  15m stop  0.6% cel 10R (ruch   6%): n= 559140 trafność  9.72% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R  -0.129 (t -4.7)
+MAJ2  15m stop  0.6% cel 20R (ruch  12%): n= 559140 trafność  5.21% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R  -0.026 (t -0.4)
+MAJ2  15m stop  1.0% cel 10R (ruch  10%): n= 559140 trafność  9.87% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R   0.014 (t 0.3)
+MAJ2  15m stop  1.0% cel 20R (ruch  20%): n= 559140 trafność  3.87% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.094 (t 0.9)
+MAJ2  15m stop  1.5% cel 10R (ruch  15%): n= 559140 trafność  8.63% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.084 (t 1.2)
+MAJ2  15m stop  1.5% cel 20R (ruch  30%): n= 559140 trafność  2.26% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.112 (t 0.9)
+MAJ2  1H  stop  0.3% cel 10R (ruch   3%): n= 410638 trafność  9.41% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.365 (t -38.0)
+MAJ2  1H  stop  0.3% cel 20R (ruch   6%): n= 410638 trafność  5.20% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R  -0.308 (t -18.3)
+MAJ2  1H  stop  0.6% cel 10R (ruch   6%): n= 410638 trafność  9.69% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R  -0.135 (t -9.4)
+MAJ2  1H  stop  0.6% cel 20R (ruch  12%): n= 410638 trafność  5.36% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R  -0.074 (t -2.2)
+MAJ2  1H  stop  1.0% cel 10R (ruch  10%): n= 410638 trafność  9.94% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R  -0.027 (t -1.1)
+MAJ2  1H  stop  1.0% cel 20R (ruch  20%): n= 410638 trafność  5.61% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.075 (t 1.3)
+MAJ2  1H  stop  1.5% cel 10R (ruch  15%): n= 410638 trafność 10.23% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.048 (t 1.2)
+MAJ2  1H  stop  1.5% cel 20R (ruch  30%): n= 410638 trafność  5.14% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.119 (t 1.5)
+MAJ2  4H  stop  0.3% cel 10R (ruch   3%): n= 100678 trafność  8.51% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.464 (t -31.1)
+MAJ2  4H  stop  0.3% cel 20R (ruch   6%): n= 100678 trafność  4.85% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R  -0.381 (t -16.8)
+MAJ2  4H  stop  0.6% cel 10R (ruch   6%): n= 100678 trafność  9.28% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R  -0.179 (t -11.1)
+MAJ2  4H  stop  0.6% cel 20R (ruch  12%): n= 100678 trafność  5.15% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R  -0.118 (t -3.4)
+MAJ2  4H  stop  1.0% cel 10R (ruch  10%): n= 100678 trafność  9.73% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R  -0.048 (t -1.8)
+MAJ2  4H  stop  1.0% cel 20R (ruch  20%): n= 100678 trafność  5.51% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.039 (t 0.7)
+MAJ2  4H  stop  1.5% cel 10R (ruch  15%): n= 100678 trafność 10.13% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.036 (t 0.9)
+MAJ2  4H  stop  1.5% cel 20R (ruch  30%): n= 100678 trafność  5.35% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.053 (t 0.7)
+METAL 15m stop  0.3% cel 10R (ruch   3%): n= 287926 trafność 11.23% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.130 (t -1.9)
+METAL 15m stop  0.3% cel 20R (ruch   6%): n= 287926 trafność  4.50% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R  -0.042 (t -0.3)
+METAL 15m stop  0.6% cel 10R (ruch   6%): n= 287926 trafność  7.16% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R   0.016 (t 0.2)
+METAL 15m stop  0.6% cel 20R (ruch  12%): n= 287926 trafność  2.20% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R   0.090 (t 0.6)
+METAL 15m stop  1.0% cel 10R (ruch  10%): n= 287926 trafność  4.01% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R   0.044 (t 0.5)
+METAL 15m stop  1.0% cel 20R (ruch  20%): n= 287926 trafność  0.64% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.019 (t 0.2)
+METAL 15m stop  1.5% cel 10R (ruch  15%): n= 287926 trafność  2.14% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.042 (t 0.5)
+METAL 15m stop  1.5% cel 20R (ruch  30%): n= 287926 trafność  0.12% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R  -0.015 (t -0.2)
+METAL 1H  stop  0.3% cel 10R (ruch   3%): n=  75014 trafność 11.41% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.143 (t -2.2)
+METAL 1H  stop  0.3% cel 20R (ruch   6%): n=  75014 trafność  6.73% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R   0.026 (t 0.2)
+METAL 1H  stop  0.6% cel 10R (ruch   6%): n=  75014 trafność 11.59% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R   0.090 (t 0.8)
+METAL 1H  stop  0.6% cel 20R (ruch  12%): n=  75014 trafność  5.49% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R   0.436 (t 2.2)
+METAL 1H  stop  1.0% cel 10R (ruch  10%): n=  75014 trafność 11.01% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R   0.376 (t 2.6)
+METAL 1H  stop  1.0% cel 20R (ruch  20%): n=  75014 trafność  2.51% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.432 (t 2.1)
+METAL 1H  stop  1.5% cel 10R (ruch  15%): n=  75014 trafność  7.86% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.466 (t 2.8)
+METAL 1H  stop  1.5% cel 20R (ruch  30%): n=  75014 trafność  0.50% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.274 (t 1.5)
+METAL 4H  stop  0.3% cel 10R (ruch   3%): n=  17792 trafność 11.47% (zero 9.09%, próg 12.73%) opłata 0.40R, średnie R  -0.137 (t -2.0)
+METAL 4H  stop  0.3% cel 20R (ruch   6%): n=  17792 trafność  6.89% (zero 4.76%, próg 6.67%) opłata 0.40R, średnie R   0.051 (t 0.4)
+METAL 4H  stop  0.6% cel 10R (ruch   6%): n=  17792 trafność 11.66% (zero 9.09%, próg 10.91%) opłata 0.20R, średnie R   0.086 (t 0.8)
+METAL 4H  stop  0.6% cel 20R (ruch  12%): n=  17792 trafność  8.28% (zero 4.76%, próg 5.71%) opłata 0.20R, średnie R   0.563 (t 2.6)
+METAL 4H  stop  1.0% cel 10R (ruch  10%): n=  17792 trafność 14.05% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R   0.438 (t 2.7)
+METAL 4H  stop  1.0% cel 20R (ruch  20%): n=  17792 trafność  7.16% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.813 (t 2.7)
+METAL 4H  stop  1.5% cel 10R (ruch  15%): n=  17792 trafność 15.96% (zero 9.09%, próg 9.82%) opłata 0.08R, średnie R   0.728 (t 3.4)
+METAL 4H  stop  1.5% cel 20R (ruch  30%): n=  17792 trafność  3.46% (zero 4.76%, próg 5.14%) opłata 0.08R, średnie R   0.517 (t 1.7)
+MEME  1H  stop  1.0% cel 10R (ruch  10%): n= 343016 trafność  9.80% (zero 9.09%, próg 10.18%) opłata 0.12R, średnie R  -0.041 (t -1.7)
+MEME  1H  stop  1.0% cel 20R (ruch  20%): n= 343016 trafność  5.50% (zero 4.76%, próg 5.33%) opłata 0.12R, średnie R   0.045 (t 0.8)
+MEME  1H  stop  2.0% cel 10R (ruch  20%): n= 343016 trafność 10.14% (zero 9.09%, próg 9.64%) opłata 0.06R, średnie R   0.069 (t 1.4)
+MEME  1H  stop  2.0% cel 20R (ruch  40%): n= 343016 trafność  4.80% (zero 4.76%, próg 5.05%) opłata 0.06R, średnie R   0.174 (t 1.7)
+MEME  1H  stop  4.0% cel 10R (ruch  40%): n= 343016 trafność  8.59% (zero 9.09%, próg 9.36%) opłata 0.03R, średnie R   0.162 (t 1.9)
+MEME  1H  stop  4.0% cel 20R (ruch  80%): n= 343016 trafność  1.98% (zero 4.76%, próg 4.90%) opłata 0.03R, średnie R   0.104 (t 1.0)
+MEME  1H  stop  8.0% cel 10R (ruch  80%): n= 343016 trafność  3.32% (zero 9.09%, próg 9.23%) opłata 0.01R, średnie R   0.061 (t 0.7)
+MEME  1H  stop  8.0% cel 20R (ruch 160%): n= 343016 trafność  1.15% (zero 4.76%, próg 4.83%) opłata 0.01R, średnie R   0.097 (t 0.8)
+
+=== 2. SYGNAŁY vs LOSOWE WEJŚCIE (to samo uniwersum, interwał, stop, cel): różnica średniego R, t odporne na klastry (miesiące) ===
+testów: 720; |t|≥3: 21 (przypadkiem ok. 1.9), |t|≥4: 5 (przypadkiem ok. 0.04); próg Bonferroniego ok. |t| 4,3
+  MAJ   4H  VOL_FADE stop  0.3% cel 10R: n=   479 trafność 3.76% vs losowo 8.70%; średnie R -0.987, różnica -0.544R (t -5.7)
+  MAJ   1H  BIG_FADE stop  0.3% cel 20R: n=  1965 trafność 3.05% vs losowo 5.26%; średnie R -0.759, różnica -0.463R (t -4.9)
+  MAJ   1H  BIG_FADE stop  0.3% cel 10R: n=  1965 trafność 6.46% vs losowo 9.45%; średnie R -0.689, różnica -0.328R (t -4.7)
+  MAJ   4H  BIG_FADE stop  1.5% cel 20R: n=   440 trafność 2.05% vs losowo 5.79%; średnie R -0.650, różnica -0.795R (t -4.4)
+  MAJ   1H  BIG_FADE stop  0.6% cel 10R: n=  1965 trafność 7.02% vs losowo 9.80%; średnie R -0.427, różnica -0.305R (t -4.4)
+  MAJ   1H  BIG      stop  0.3% cel 20R: n=  1965 trafność 7.74% vs losowo 5.26%; średnie R 0.224, różnica 0.520R (t 4.0)
+  MAJ   4H  BIG_FADE stop  0.3% cel 10R: n=   440 trafność 4.55% vs losowo 8.70%; średnie R -0.900, różnica -0.457R (t -3.9)
+  METAL 1H  BRK_INV  stop  0.3% cel 10R: n=  3782 trafność 8.70% vs losowo 11.41%; średnie R -0.439, różnica -0.295R (t -3.8)
+  MAJ   4H  BIG_FADE stop  1.5% cel 10R: n=   440 trafność 5.91% vs losowo 10.30%; średnie R -0.430, różnica -0.485R (t -3.6)
+  MAJ   4H  VOL_FADE stop  0.6% cel 10R: n=   479 trafność 5.22% vs losowo 9.48%; średnie R -0.626, różnica -0.469R (t -3.6)
+  MAJ   4H  BIG_FADE stop  0.3% cel 20R: n=   440 trafność 2.27% vs losowo 4.93%; średnie R -0.923, różnica -0.559R (t -3.6)
+  MAJ   1H  BIG      stop  0.6% cel 10R: n=  1965 trafność 13.13% vs losowo 9.80%; średnie R 0.244, różnica 0.367R (t 3.6)
+  MAJ   1H  BIG      stop  0.3% cel 10R: n=  1965 trafność 12.16% vs losowo 9.45%; średnie R -0.062, różnica 0.299R (t 3.5)
+  MAJ   4H  VOL_FADE stop  0.3% cel 20R: n=   479 trafność 2.30% vs losowo 4.93%; średnie R -0.918, różnica -0.554R (t -3.4)
+  MAJ2  15m VOL_FADE stop  0.6% cel 10R: n= 11719 trafność 8.57% vs losowo 9.72%; średnie R -0.255, różnica -0.126R (t -3.3)
+  MAJ2  1H  BRK      stop  0.3% cel 10R: n= 17600 trafność 8.39% vs losowo 9.41%; średnie R -0.477, różnica -0.112R (t -3.3)
+  MAJ   4H  BIG_FADE stop  0.6% cel 10R: n=   440 trafność 5.45% vs losowo 9.48%; średnie R -0.600, różnica -0.443R (t -3.3)
+  MAJ2  15m SQZ_INV  stop  1.5% cel 20R: n=   409 trafność 0.00% vs losowo 2.26%; średnie R -0.528, różnica -0.640R (t -3.2)
+  MAJ   1H  VOL      stop  0.3% cel 10R: n=  3703 trafność 11.26% vs losowo 9.45%; średnie R -0.161, różnica 0.200R (t 3.1)
+  MAJ2  15m BIG      stop  0.3% cel 10R: n=  2658 trafność 11.29% vs losowo 9.46%; średnie R -0.158, różnica 0.201R (t 3.1)
+  METAL 1H  SQZ_INV  stop  0.6% cel 10R: n=   606 trafność 6.60% vs losowo 11.59%; średnie R -0.464, różnica -0.554R (t -3.1)
+
+Najlepsze po netto średnim R (z każdej klasy, n ≥ 500), z t względem losowego wejścia:
+  MAJ   1H  BIG      stop  1.5% cel 20R: n=1965 trafność 7.43% śr. R 0.870 (t vs los 2.1)
+  MAJ   1H  BIG      stop  1.0% cel 20R: n=1965 trafność 8.45% śr. R 0.702 (t vs los 2.2)
+  MAJ   15m SQZ_BRK  stop  1.0% cel 20R: n=681 trafność 4.26% śr. R 0.622 (t vs los 1.1)
+  MAJ   1H  VOL      stop  1.5% cel 20R: n=3703 trafność 6.27% śr. R 0.613 (t vs los 1.4)
+  MAJ2  4H  VOL      stop  1.5% cel 20R: n=1057 trafność 6.24% śr. R 0.238 (t vs los 0.9)
+  MAJ2  15m VOL      stop  1.5% cel 20R: n=11719 trafność 2.70% śr. R 0.238 (t vs los 0.6)
+  MAJ2  1H  BIG      stop  1.5% cel 20R: n=2179 trafność 5.74% śr. R 0.228 (t vs los 0.6)
+  MAJ2  15m BIG      stop  1.5% cel 20R: n=2658 trafność 3.01% śr. R 0.217 (t vs los 0.5)
+  METAL 4H  BRK      stop  0.6% cel 20R: n=970 trafność 12.47% śr. R 1.420 (t vs los 1.6)
+  METAL 4H  TREND    stop  1.0% cel 20R: n=8896 trafność 8.13% śr. R 1.221 (t vs los 0.7)
+  METAL 1H  SQZ_BRK  stop  1.0% cel 20R: n=606 trafność 5.61% śr. R 1.096 (t vs los 0.7)
+  METAL 4H  TREND    stop  0.6% cel 20R: n=8896 trafność 10.70% śr. R 1.066 (t vs los 1.1)
+  MEME  1H  VOL      stop  4.0% cel 20R: n=6547 trafność 2.73% śr. R 0.324 (t vs los 1.1)
+  MEME  1H  VOL      stop  4.0% cel 10R: n=6547 trafność 9.49% śr. R 0.318 (t vs los 1.0)
+  MEME  1H  VOL      stop  2.0% cel 20R: n=6547 trafność 5.28% śr. R 0.301 (t vs los 0.8)
+  MEME  1H  TREND    stop  2.0% cel 20R: n=171508 trafność 4.98% śr. R 0.274 (t vs los 0.5)
+
+=== 3. POTWIERDZENIE: ta sama konfiguracja na innych parach (MAJ → MAJ2) ===
+  4H VOL_FADE stop 0.3% cel 10R: odkrycie różnica -0.544R (t -5.7) → potwierdzenie -0.124R (t -1.3, n=1057)
+  1H BIG_FADE stop 0.3% cel 20R: odkrycie różnica -0.463R (t -4.9) → potwierdzenie 0.045R (t 0.4, n=2179)
+  1H BIG_FADE stop 0.3% cel 10R: odkrycie różnica -0.328R (t -4.7) → potwierdzenie -0.091R (t -1.2, n=2179)
+  4H BIG_FADE stop 1.5% cel 20R: odkrycie różnica -0.795R (t -4.4) → potwierdzenie -0.170R (t -0.7, n=502)
+  1H BIG_FADE stop 0.6% cel 10R: odkrycie różnica -0.305R (t -4.4) → potwierdzenie -0.013R (t -0.1, n=2179)
+  1H BIG stop 0.3% cel 20R: odkrycie różnica 0.520R (t 4.0) → potwierdzenie -0.051R (t -0.5, n=2179)
+  4H BIG_FADE stop 0.3% cel 10R: odkrycie różnica -0.457R (t -3.9) → potwierdzenie -0.104R (t -0.6, n=502)
+  4H BIG_FADE stop 1.5% cel 10R: odkrycie różnica -0.485R (t -3.6) → potwierdzenie -0.349R (t -2.4, n=502)
+  4H VOL_FADE stop 0.6% cel 10R: odkrycie różnica -0.469R (t -3.6) → potwierdzenie 0.009R (t 0.1, n=1057)
+  4H BIG_FADE stop 0.3% cel 20R: odkrycie różnica -0.559R (t -3.6) → potwierdzenie 0.111R (t 0.5, n=502)
+  1H BIG stop 0.6% cel 10R: odkrycie różnica 0.367R (t 3.6) → potwierdzenie -0.035R (t -0.4, n=2179)
+  1H BIG stop 0.3% cel 10R: odkrycie różnica 0.299R (t 3.5) → potwierdzenie 0.041R (t 0.5, n=2179)
+  4H VOL_FADE stop 0.3% cel 20R: odkrycie różnica -0.554R (t -3.4) → potwierdzenie -0.025R (t -0.2, n=1057)
+  4H BIG_FADE stop 0.6% cel 10R: odkrycie różnica -0.443R (t -3.3) → potwierdzenie -0.144R (t -0.9, n=502)
+  1H VOL stop 0.3% cel 10R: odkrycie różnica 0.200R (t 3.1) → potwierdzenie -0.019R (t -0.4, n=6043)
+
+=== 4. KONTO 200 USD, 3 LATA, 1 TRANSAKCJA DZIENNIE, wejścia losowe (wyniki R z danych) ===
+„dotyka 10 tys.” = kiedykolwiek ≥ 10 000; „zniszczone” = kapitał < 5 USD (minimalne zlecenie); „poniżej startu” na końcu; granica teoretyczna dla gry bez przewagi: 200/10000 = 2%
+
+MAJ 1H, stop 1.0%, cel 20R, dźwignia 50×, trafność 6.22%, średnie R 0.116, próbka 43274
+   stała marża 5 USD (ryzyko = 5·L·stop)    dotyka 10 tys.   0.0% | zniszczone  36% | poniżej startu  39% | mediana końcowa 419 (ryzyko 2.50 USD na transakcję)
+   stałe ryzyko 5 USD                       dotyka 10 tys.   0.0% | zniszczone  61% | poniżej startu  62% | mediana końcowa 4
+   ryzyko 2,5% kapitału                     dotyka 10 tys.   7.2% | zniszczone  59% | poniżej startu  82% | mediana końcowa 5
+   ryzyko 10% kapitału                      dotyka 10 tys.   2.4% | zniszczone  98% | poniżej startu  98% | mediana końcowa 5
+   ryzyko 25% kapitału                      dotyka 10 tys.   1.2% | zniszczone  99% | poniżej startu  99% | mediana końcowa 4
+
+MAJ 1H, stop 1.5%, cel 20R, dźwignia 50×, trafność 7.60%, średnie R 0.204, próbka 43274
+   stała marża 5 USD (ryzyko = 5·L·stop)    dotyka 10 tys.   0.0% | zniszczone  33% | poniżej startu  34% | mediana końcowa 862 (ryzyko 3.75 USD na transakcję)
+   stałe ryzyko 5 USD                       dotyka 10 tys.   0.0% | zniszczone  44% | poniżej startu  45% | mediana końcowa 776
+   ryzyko 2,5% kapitału                     dotyka 10 tys.  19.7% | zniszczone  30% | poniżej startu  57% | mediana końcowa 113
+   ryzyko 10% kapitału                      dotyka 10 tys.   4.8% | zniszczone  95% | poniżej startu  95% | mediana końcowa 5
+   ryzyko 25% kapitału                      dotyka 10 tys.   2.1% | zniszczone  98% | poniżej startu  98% | mediana końcowa 5
+
+MAJ 4H, stop 1.5%, cel 20R, dźwignia 50×, trafność 5.69%, średnie R 0.096, próbka 10620
+   stała marża 5 USD (ryzyko = 5·L·stop)    dotyka 10 tys.   0.0% | zniszczone  56% | poniżej startu  57% | mediana końcowa 5 (ryzyko 3.75 USD na transakcję)
+   stałe ryzyko 5 USD                       dotyka 10 tys.   0.0% | zniszczone  64% | poniżej startu  65% | mediana końcowa 4
+   ryzyko 2,5% kapitału                     dotyka 10 tys.   5.6% | zniszczone  64% | poniżej startu  86% | mediana końcowa 5
+   ryzyko 10% kapitału                      dotyka 10 tys.   2.3% | zniszczone  98% | poniżej startu  98% | mediana końcowa 5
+   ryzyko 25% kapitału                      dotyka 10 tys.   1.3% | zniszczone  99% | poniżej startu  99% | mediana końcowa 5
+
+METAL 1H, stop 1.0%, cel 20R, dźwignia 50×, trafność 13.60%, średnie R 0.441, próbka 10716
+   stała marża 5 USD (ryzyko = 5·L·stop)    dotyka 10 tys.   0.0% | zniszczone   1% | poniżej startu   1% | mediana końcowa 1403 (ryzyko 2.50 USD na transakcję)
+   stałe ryzyko 5 USD                       dotyka 10 tys.   0.0% | zniszczone  10% | poniżej startu  10% | mediana końcowa 2540
+   ryzyko 2,5% kapitału                     dotyka 10 tys.  86.4% | zniszczone   0% | poniżej startu   2% | mediana końcowa 10798
+   ryzyko 10% kapitału                      dotyka 10 tys.  24.1% | zniszczone  76% | poniżej startu  76% | mediana końcowa 5
+   ryzyko 25% kapitału                      dotyka 10 tys.   5.7% | zniszczone  94% | poniżej startu  94% | mediana końcowa 4
+
+MEME 1H, stop 4.0%, cel 20R, dźwignia 10×, trafność 11.20%, średnie R 0.110, próbka 49000
+   stała marża 5 USD (ryzyko = 5·L·stop)    dotyka 10 tys.   0.0% | zniszczone  14% | poniżej startu  21% | mediana końcowa 426 (ryzyko 2.00 USD na transakcję)
+   stałe ryzyko 5 USD                       dotyka 10 tys.   0.0% | zniszczone  48% | poniżej startu  49% | mediana końcowa 322
+   ryzyko 2,5% kapitału                     dotyka 10 tys.   8.3% | zniszczone  26% | poniżej startu  64% | mediana końcowa 70
+   ryzyko 10% kapitału                      dotyka 10 tys.   3.7% | zniszczone  96% | poniżej startu  96% | mediana końcowa 5
+   ryzyko 25% kapitału                      dotyka 10 tys.   2.0% | zniszczone  98% | poniżej startu  98% | mediana końcowa 4
+
+MEME 1H, stop 8.0%, cel 10R, dźwignia 10×, trafność 19.98%, średnie R 0.064, próbka 49000
+   stała marża 5 USD (ryzyko = 5·L·stop)    dotyka 10 tys.   0.0% | zniszczone  28% | poniżej startu  32% | mediana końcowa 442 (ryzyko 4.00 USD na transakcję)
+   stałe ryzyko 5 USD                       dotyka 10 tys.   0.0% | zniszczone  37% | poniżej startu  39% | mediana końcowa 434
+   ryzyko 2,5% kapitału                     dotyka 10 tys.   3.5% | zniszczone   6% | poniżej startu  55% | mediana końcowa 159
+   ryzyko 10% kapitału                      dotyka 10 tys.   4.7% | zniszczone  95% | poniżej startu  95% | mediana końcowa 5
+   ryzyko 25% kapitału                      dotyka 10 tys.   2.3% | zniszczone  98% | poniżej startu  98% | mediana końcowa 4
+
+MAJ 1H, stop 1.0%, cel 10R, dźwignia 50×, trafność 10.21%, średnie R -0.001, próbka 43274
+   stała marża 5 USD (ryzyko = 5·L·stop)    dotyka 10 tys.   0.0% | zniszczone  46% | poniżej startu  57% | mediana końcowa 104 (ryzyko 2.50 USD na transakcję)
+   stałe ryzyko 5 USD                       dotyka 10 tys.   0.0% | zniszczone  72% | poniżej startu  74% | mediana końcowa 4
+   ryzyko 2,5% kapitału                     dotyka 10 tys.   1.3% | zniszczone  56% | poniżej startu  90% | mediana końcowa 5
+   ryzyko 10% kapitału                      dotyka 10 tys.   1.7% | zniszczone  98% | poniżej startu  98% | mediana końcowa 5
+   ryzyko 25% kapitału                      dotyka 10 tys.   1.3% | zniszczone  99% | poniżej startu  99% | mediana końcowa 4
