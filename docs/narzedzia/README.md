@@ -18,6 +18,7 @@ Wykrywanie patternów jest w jednym pliku `docs/patterns.js`, używanym przez st
 | `calendar.js`, `xsmom.js` | godzina doby, sesje, dzień tygodnia; siła względna między parami (momentum i odwrotnie) |
 | `ryzyko.js` | ryzykowna strategia z asymetrią (stały limit straty, zysk bez limitu): rozkład wyników w R na majors / memach / metalach / akcjach, kontrola losowych wejść, symulacja małego konta z bootstrapem i dopłatami, likwidacje wewnątrz świecy |
 | `hit20.js`, `metal_split.js` | loteria z wysokim R (wąski stop, cel 10R/20R, dźwignia 50× majors i metale, 10× memy): trafność celu vs losowe wejście po opłacie, 11 warunków sygnałowych, potwierdzenie na innych parach, symulacja konta 200 USD, podział metali na półrocza |
+| `gold.js`, `goldtrail.js`, `fetch_spot.py` | złoto dokładniej (4H, PAXG spot od 2022-04 jako nowa próba, perpy PAXG/XAUT/XAU/XAG, kontrola BTC/ETH/SOL): sygnały trendowe (EMA, momentum, wybicie) i losowy kierunek ze stałym stopem i celem, poślizg, long/short osobno, czyszczenie błędnych knotów, symulacja konta 200 USD; `goldtrail.js` = wybicie ze stopem kroczącym ATR, transakcje po kolei, jedna pozycja naraz |
 | `funding_test.js`, `fetch_funding.py` | funding jako sygnał kontrariański (Bitget daje tylko ok. 90 dni historii funding) |
 | `bias_check.js` | kontrola silnika na danych losowych bez dryfu; pokazuje, że przewaga longów rośnie z wahaniami ceny (wypukłość), nie jest błędem |
 | `fetch_all.sh` | pobiera 1m/5m/15m/30m/1H/12H dla jednej pary (API Bitget daje maks. ok. 80 000 świec na interwał, bez świec sekundowych) |

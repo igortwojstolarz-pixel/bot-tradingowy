@@ -1,0 +1,176 @@
+# Złoto: trend z kroczącym stopem, transakcje po kolei — 2026-12-10
+
+### PAXG spot: 10244 świec 4H, 2022-04-08 .. 2026-12-10
+  wybicie 20, stop kroczący 3 ATR (1R = 3 ATR):
+    NOWA (long+short)          n 144  R/trans -0.11 (t -1.2)  wygr 29%  śr.wygr +1.2 śr.strata -0.6  maks +4.9  ≥5R 0%  10% najlepszych = – zysku  czas 3.4 dnia  stop 1.33%
+    NOWA tylko long            n  77  R/trans -0.05 (t -0.4)  wygr 31%  śr.wygr +1.2 śr.strata -0.6  maks +4.4  ≥5R 0%  10% najlepszych = – zysku  czas 3.5 dnia  stop 1.35%
+    NOWA tylko short           n  72  R/trans -0.16 (t -1.3)  wygr 28%  śr.wygr +1.2 śr.strata -0.7  maks +4.9  ≥5R 0%  10% najlepszych = – zysku  czas 3.4 dnia  stop 1.31%
+    STARA (long+short)         n 174  R/trans +0.06 (t +0.8)  wygr 41%  śr.wygr +1.1 śr.strata -0.6  maks +4.5  ≥5R 0%  10% najlepszych = 372% zysku  czas 2.9 dnia  stop 1.84%
+    STARA tylko long           n  99  R/trans +0.21 (t +1.8)  wygr 46%  śr.wygr +1.2 śr.strata -0.7  maks +4.5  ≥5R 0%  10% najlepszych = 132% zysku  czas 3.1 dnia  stop 1.75%
+    STARA tylko short          n  79  R/trans -0.12 (t -1.3)  wygr 35%  śr.wygr +0.8 śr.strata -0.6  maks +2.4  ≥5R 0%  10% najlepszych = – zysku  czas 2.7 dnia  stop 1.95%
+    WSZYSTKO (long+short)      n 318  R/trans -0.02 (t -0.3)  wygr 36%  śr.wygr +1.1 śr.strata -0.6  maks +4.9  ≥5R 0%  10% najlepszych = – zysku  czas 3.1 dnia  stop 1.61%
+    WSZYSTKO tylko long        n 176  R/trans +0.10 (t +1.1)  wygr 40%  śr.wygr +1.2 śr.strata -0.6  maks +4.5  ≥5R 0%  10% najlepszych = 287% zysku  czas 3.3 dnia  stop 1.57%
+    WSZYSTKO tylko short       n 151  R/trans -0.14 (t -1.8)  wygr 32%  śr.wygr +1.0 śr.strata -0.7  maks +4.9  ≥5R 0%  10% najlepszych = – zysku  czas 3.0 dnia  stop 1.64%
+  wybicie 55, stop kroczący 3 ATR (1R = 3 ATR):
+    NOWA (long+short)          n  93  R/trans -0.06 (t -0.6)  wygr 31%  śr.wygr +1.1 śr.strata -0.6  maks +4.1  ≥5R 0%  10% najlepszych = – zysku  czas 3.3 dnia  stop 1.35%
+    NOWA tylko long            n  45  R/trans +0.06 (t +0.4)  wygr 36%  śr.wygr +1.1 śr.strata -0.5  maks +3.4  ≥5R 0%  10% najlepszych = 444% zysku  czas 3.6 dnia  stop 1.38%
+    NOWA tylko short           n  48  R/trans -0.18 (t -1.2)  wygr 27%  śr.wygr +1.0 śr.strata -0.6  maks +4.1  ≥5R 0%  10% najlepszych = – zysku  czas 2.9 dnia  stop 1.32%
+    STARA (long+short)         n 103  R/trans +0.14 (t +1.3)  wygr 46%  śr.wygr +1.0 śr.strata -0.6  maks +4.1  ≥5R 0%  10% najlepszych = 180% zysku  czas 2.8 dnia  stop 1.83%
+    STARA tylko long           n  69  R/trans +0.20 (t +1.4)  wygr 45%  śr.wygr +1.2 śr.strata -0.6  maks +4.1  ≥5R 0%  10% najlepszych = 141% zysku  czas 2.9 dnia  stop 1.71%
+    STARA tylko short          n  34  R/trans +0.02 (t +0.1)  wygr 47%  śr.wygr +0.7 śr.strata -0.6  maks +2.3  ≥5R 0%  10% najlepszych = 777% zysku  czas 2.6 dnia  stop 2.08%
+    WSZYSTKO (long+short)      n 196  R/trans +0.04 (t +0.6)  wygr 39%  śr.wygr +1.0 śr.strata -0.6  maks +4.1  ≥5R 0%  10% najlepszych = 584% zysku  czas 3.0 dnia  stop 1.60%
+    WSZYSTKO tylko long        n 114  R/trans +0.14 (t +1.4)  wygr 41%  śr.wygr +1.2 śr.strata -0.6  maks +4.1  ≥5R 0%  10% najlepszych = 179% zysku  czas 3.2 dnia  stop 1.58%
+    WSZYSTKO tylko short       n  82  R/trans -0.09 (t -1.0)  wygr 35%  śr.wygr +0.8 śr.strata -0.6  maks +4.1  ≥5R 0%  10% najlepszych = – zysku  czas 2.8 dnia  stop 1.64%
+  wybicie 100, stop kroczący 3 ATR (1R = 3 ATR):
+    NOWA (long+short)          n  75  R/trans -0.13 (t -1.2)  wygr 29%  śr.wygr +1.1 śr.strata -0.6  maks +3.4  ≥5R 0%  10% najlepszych = – zysku  czas 3.0 dnia  stop 1.37%
+    NOWA tylko long            n  36  R/trans +0.03 (t +0.2)  wygr 39%  śr.wygr +1.0 śr.strata -0.6  maks +3.4  ≥5R 0%  10% najlepszych = 828% zysku  czas 3.4 dnia  stop 1.42%
+    NOWA tylko short           n  39  R/trans -0.29 (t -1.9)  wygr 21%  śr.wygr +1.2 śr.strata -0.7  maks +3.0  ≥5R 0%  10% najlepszych = – zysku  czas 2.5 dnia  stop 1.31%
+    STARA (long+short)         n  78  R/trans +0.11 (t +0.9)  wygr 45%  śr.wygr +1.1 śr.strata -0.7  maks +3.8  ≥5R 0%  10% najlepszych = 225% zysku  czas 2.6 dnia  stop 1.75%
+    STARA tylko long           n  54  R/trans +0.16 (t +1.0)  wygr 46%  śr.wygr +1.1 śr.strata -0.7  maks +3.8  ≥5R 0%  10% najlepszych = 160% zysku  czas 2.7 dnia  stop 1.62%
+    STARA tylko short          n  24  R/trans +0.02 (t +0.1)  wygr 42%  śr.wygr +0.9 śr.strata -0.6  maks +2.3  ≥5R 0%  10% najlepszych = 921% zysku  czas 2.3 dnia  stop 2.02%
+    WSZYSTKO (long+short)      n 153  R/trans -0.01 (t -0.1)  wygr 37%  śr.wygr +1.1 śr.strata -0.6  maks +3.8  ≥5R 0%  10% najlepszych = – zysku  czas 2.8 dnia  stop 1.56%
+    WSZYSTKO tylko long        n  90  R/trans +0.11 (t +0.9)  wygr 43%  śr.wygr +1.1 śr.strata -0.6  maks +3.8  ≥5R 0%  10% najlepszych = 243% zysku  czas 3.0 dnia  stop 1.54%
+    WSZYSTKO tylko short       n  63  R/trans -0.17 (t -1.4)  wygr 29%  śr.wygr +1.0 śr.strata -0.6  maks +3.0  ≥5R 0%  10% najlepszych = – zysku  czas 2.4 dnia  stop 1.58%
+  wybicie 20, stop kroczący 5 ATR (1R = 5 ATR):
+    NOWA (long+short)          n  82  R/trans -0.01 (t -0.1)  wygr 33%  śr.wygr +1.1 śr.strata -0.6  maks +3.7  ≥5R 0%  10% najlepszych = – zysku  czas 8.0 dnia  stop 2.31%
+    NOWA tylko long            n  48  R/trans +0.12 (t +0.7)  wygr 35%  śr.wygr +1.3 śr.strata -0.5  maks +3.9  ≥5R 0%  10% najlepszych = 266% zysku  czas 8.6 dnia  stop 2.30%
+    NOWA tylko short           n  54  R/trans -0.21 (t -1.9)  wygr 28%  śr.wygr +0.9 śr.strata -0.6  maks +2.7  ≥5R 0%  10% najlepszych = – zysku  czas 7.2 dnia  stop 2.23%
+    STARA (long+short)         n 102  R/trans +0.16 (t +1.2)  wygr 42%  śr.wygr +1.1 śr.strata -0.6  maks +7.7  ≥5R 2%  10% najlepszych = 201% zysku  czas 6.9 dnia  stop 3.19%
+    STARA tylko long           n  60  R/trans +0.40 (t +2.0)  wygr 53%  śr.wygr +1.3 śr.strata -0.6  maks +7.7  ≥5R 2%  10% najlepszych = 105% zysku  czas 8.0 dnia  stop 3.02%
+    STARA tylko short          n  61  R/trans -0.13 (t -1.3)  wygr 31%  śr.wygr +0.8 śr.strata -0.6  maks +2.7  ≥5R 0%  10% najlepszych = – zysku  czas 6.2 dnia  stop 3.27%
+    WSZYSTKO (long+short)      n 184  R/trans +0.09 (t +1.0)  wygr 38%  śr.wygr +1.1 śr.strata -0.6  maks +7.7  ≥5R 1%  10% najlepszych = 348% zysku  czas 7.4 dnia  stop 2.80%
+    WSZYSTKO tylko long        n 108  R/trans +0.28 (t +2.0)  wygr 45%  śr.wygr +1.3 śr.strata -0.6  maks +7.7  ≥5R 1%  10% najlepszych = 137% zysku  czas 8.3 dnia  stop 2.70%
+    WSZYSTKO tylko short       n 115  R/trans -0.17 (t -2.2)  wygr 30%  śr.wygr +0.8 śr.strata -0.6  maks +2.7  ≥5R 0%  10% najlepszych = – zysku  czas 6.6 dnia  stop 2.79%
+  wybicie 55, stop kroczący 5 ATR (1R = 5 ATR):
+    NOWA (long+short)          n  63  R/trans +0.03 (t +0.2)  wygr 32%  śr.wygr +1.1 śr.strata -0.5  maks +3.1  ≥5R 0%  10% najlepszych = 935% zysku  czas 8.0 dnia  stop 2.26%
+    NOWA tylko long            n  30  R/trans +0.19 (t +0.9)  wygr 33%  śr.wygr +1.4 śr.strata -0.4  maks +3.1  ≥5R 0%  10% najlepszych = 143% zysku  czas 8.5 dnia  stop 2.29%
+    NOWA tylko short           n  35  R/trans -0.15 (t -1.1)  wygr 29%  śr.wygr +0.8 śr.strata -0.5  maks +2.7  ≥5R 0%  10% najlepszych = – zysku  czas 7.3 dnia  stop 2.22%
+    STARA (long+short)         n  70  R/trans +0.26 (t +1.5)  wygr 44%  śr.wygr +1.3 śr.strata -0.5  maks +7.6  ≥5R 3%  10% najlepszych = 139% zysku  czas 7.0 dnia  stop 3.05%
+    STARA tylko long           n  42  R/trans +0.50 (t +1.9)  wygr 50%  śr.wygr +1.5 śr.strata -0.5  maks +7.6  ≥5R 5%  10% najlepszych = 89% zysku  czas 8.0 dnia  stop 2.81%
+    STARA tylko short          n  29  R/trans -0.12 (t -0.8)  wygr 34%  śr.wygr +0.7 śr.strata -0.5  maks +2.2  ≥5R 0%  10% najlepszych = – zysku  czas 5.4 dnia  stop 3.40%
+    WSZYSTKO (long+short)      n 133  R/trans +0.15 (t +1.4)  wygr 38%  śr.wygr +1.2 śr.strata -0.5  maks +7.6  ≥5R 2%  10% najlepszych = 204% zysku  czas 7.5 dnia  stop 2.68%
+    WSZYSTKO tylko long        n  72  R/trans +0.37 (t +2.1)  wygr 43%  śr.wygr +1.5 śr.strata -0.5  maks +7.6  ≥5R 3%  10% najlepszych = 101% zysku  czas 8.2 dnia  stop 2.59%
+    WSZYSTKO tylko short       n  64  R/trans -0.13 (t -1.3)  wygr 31%  śr.wygr +0.8 śr.strata -0.5  maks +2.7  ≥5R 0%  10% najlepszych = – zysku  czas 6.5 dnia  stop 2.75%
+  wybicie 100, stop kroczący 5 ATR (1R = 5 ATR):
+    NOWA (long+short)          n  52  R/trans -0.03 (t -0.2)  wygr 27%  śr.wygr +1.2 śr.strata -0.5  maks +3.5  ≥5R 0%  10% najlepszych = – zysku  czas 7.6 dnia  stop 2.27%
+    NOWA tylko long            n  24  R/trans +0.19 (t +0.8)  wygr 29%  śr.wygr +1.6 śr.strata -0.4  maks +3.5  ≥5R 0%  10% najlepszych = 122% zysku  czas 8.3 dnia  stop 2.37%
+    NOWA tylko short           n  28  R/trans -0.21 (t -1.4)  wygr 25%  śr.wygr +0.8 śr.strata -0.6  maks +2.3  ≥5R 0%  10% najlepszych = – zysku  czas 7.0 dnia  stop 2.19%
+    STARA (long+short)         n  52  R/trans +0.25 (t +1.3)  wygr 42%  śr.wygr +1.4 śr.strata -0.6  maks +5.5  ≥5R 2%  10% najlepszych = 145% zysku  czas 7.1 dnia  stop 2.88%
+    STARA tylko long           n  32  R/trans +0.46 (t +1.6)  wygr 47%  śr.wygr +1.7 śr.strata -0.6  maks +5.5  ≥5R 3%  10% najlepszych = 98% zysku  czas 8.1 dnia  stop 2.64%
+    STARA tylko short          n  20  R/trans -0.09 (t -0.4)  wygr 35%  śr.wygr +0.9 śr.strata -0.6  maks +2.2  ≥5R 0%  10% najlepszych = – zysku  czas 5.4 dnia  stop 3.27%
+    WSZYSTKO (long+short)      n 104  R/trans +0.11 (t +0.9)  wygr 35%  śr.wygr +1.3 śr.strata -0.5  maks +5.5  ≥5R 1%  10% najlepszych = 259% zysku  czas 7.3 dnia  stop 2.58%
+    WSZYSTKO tylko long        n  56  R/trans +0.34 (t +1.8)  wygr 39%  śr.wygr +1.6 śr.strata -0.5  maks +5.5  ≥5R 2%  10% najlepszych = 114% zysku  czas 8.2 dnia  stop 2.52%
+    WSZYSTKO tylko short       n  48  R/trans -0.16 (t -1.3)  wygr 29%  śr.wygr +0.9 śr.strata -0.6  maks +2.3  ≥5R 0%  10% najlepszych = – zysku  czas 6.3 dnia  stop 2.64%
+  KONTROLA losowe wejścia, stop 3 ATR (średnia z 20 ziaren): n 254  R/trans -0.04  wygr 34%  maks +5.4
+
+### XAUT spot: 8365 świec 4H, 2023-02-15 .. 2026-12-10
+  wybicie 20, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 238  R/trans +0.07 (t +1.1)  wygr 42%  śr.wygr +1.0 śr.strata -0.6  maks +4.7  ≥5R 0%  10% najlepszych = 327% zysku  czas 3.4 dnia  stop 1.71%
+  wybicie 55, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 147  R/trans +0.13 (t +1.5)  wygr 46%  śr.wygr +1.0 śr.strata -0.6  maks +4.7  ≥5R 0%  10% najlepszych = 200% zysku  czas 3.3 dnia  stop 1.70%
+  wybicie 100, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 111  R/trans +0.15 (t +1.5)  wygr 46%  śr.wygr +1.0 śr.strata -0.6  maks +4.7  ≥5R 0%  10% najlepszych = 170% zysku  czas 3.3 dnia  stop 1.69%
+  wybicie 20, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 149  R/trans +0.12 (t +1.1)  wygr 40%  śr.wygr +1.2 śr.strata -0.6  maks +7.8  ≥5R 1%  10% najlepszych = 272% zysku  czas 7.3 dnia  stop 2.80%
+  wybicie 55, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 102  R/trans +0.19 (t +1.6)  wygr 43%  śr.wygr +1.1 śr.strata -0.5  maks +5.7  ≥5R 1%  10% najlepszych = 168% zysku  czas 7.7 dnia  stop 2.77%
+  wybicie 100, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  76  R/trans +0.25 (t +1.6)  wygr 42%  śr.wygr +1.4 śr.strata -0.6  maks +6.7  ≥5R 1%  10% najlepszych = 143% zysku  czas 7.6 dnia  stop 2.73%
+  KONTROLA losowe wejścia, stop 3 ATR (średnia z 20 ziaren): n 204  R/trans -0.04  wygr 35%  maks +4.5
+
+### XAU perp: 2173 świec 4H, 2025-12-13 .. 2026-12-10
+  wybicie 20, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n  75  R/trans -0.05 (t -0.4)  wygr 40%  śr.wygr +0.9 śr.strata -0.7  maks +4.1  ≥5R 0%  10% najlepszych = – zysku  czas 2.5 dnia  stop 2.34%
+  wybicie 55, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n  39  R/trans +0.15 (t +0.8)  wygr 51%  śr.wygr +0.9 śr.strata -0.7  maks +4.0  ≥5R 0%  10% najlepszych = 185% zysku  czas 2.6 dnia  stop 2.41%
+  wybicie 100, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n  27  R/trans +0.30 (t +1.3)  wygr 59%  śr.wygr +1.0 śr.strata -0.8  maks +4.0  ≥5R 0%  10% najlepszych = 100% zysku  czas 2.7 dnia  stop 2.26%
+  wybicie 20, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  46  R/trans +0.11 (t +0.5)  wygr 37%  śr.wygr +1.3 śr.strata -0.6  maks +7.2  ≥5R 2%  10% najlepszych = 333% zysku  czas 5.6 dnia  stop 3.86%
+  wybicie 55, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  29  R/trans +0.16 (t +0.6)  wygr 45%  śr.wygr +1.1 śr.strata -0.6  maks +5.5  ≥5R 3%  10% najlepszych = 253% zysku  czas 5.7 dnia  stop 3.84%
+  wybicie 100, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  19  R/trans +0.52 (t +1.1)  wygr 53%  śr.wygr +1.5 śr.strata -0.6  maks +6.9  ≥5R 5%  10% najlepszych = 114% zysku  czas 6.4 dnia  stop 3.47%
+  KONTROLA losowe wejścia, stop 3 ATR (średnia z 20 ziaren): n 57  R/trans -0.06  wygr 36%  maks +3.5
+
+### XAG perp: 2022 świec 4H, 2026-01-07 .. 2026-12-10
+  wybicie 20, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n  74  R/trans -0.13 (t -1.4)  wygr 38%  śr.wygr +0.7 śr.strata -0.6  maks +2.1  ≥5R 0%  10% najlepszych = – zysku  czas 2.3 dnia  stop 4.88%
+  wybicie 55, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n  45  R/trans -0.25 (t -2.4)  wygr 27%  śr.wygr +0.7 śr.strata -0.6  maks +1.7  ≥5R 0%  10% najlepszych = – zysku  czas 2.2 dnia  stop 5.31%
+  wybicie 100, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n  35  R/trans -0.25 (t -2.1)  wygr 31%  śr.wygr +0.6 śr.strata -0.6  maks +1.7  ≥5R 0%  10% najlepszych = – zysku  czas 2.2 dnia  stop 5.31%
+  wybicie 20, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  47  R/trans -0.07 (t -0.6)  wygr 45%  śr.wygr +0.6 śr.strata -0.6  maks +2.1  ≥5R 0%  10% najlepszych = – zysku  czas 5.2 dnia  stop 8.47%
+  wybicie 55, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  31  R/trans -0.09 (t -0.7)  wygr 35%  śr.wygr +0.7 śr.strata -0.5  maks +1.5  ≥5R 0%  10% najlepszych = – zysku  czas 5.4 dnia  stop 9.41%
+  wybicie 100, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  23  R/trans -0.01 (t -0.1)  wygr 48%  śr.wygr +0.5 śr.strata -0.5  maks +1.5  ≥5R 0%  10% najlepszych = – zysku  czas 5.7 dnia  stop 9.57%
+  KONTROLA losowe wejścia, stop 3 ATR (średnia z 20 ziaren): n 54  R/trans -0.08  wygr 33%  maks +2.6
+
+### BTC (kontrola): 10244 świec 4H, 2022-04-08 .. 2026-12-10
+  wybicie 20, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 302  R/trans +0.15 (t +1.7)  wygr 37%  śr.wygr +1.4 śr.strata -0.6  maks +13.9  ≥5R 1%  10% najlepszych = 243% zysku  czas 3.1 dnia  stop 4.07%
+  wybicie 55, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 179  R/trans +0.19 (t +1.5)  wygr 32%  śr.wygr +1.8 śr.strata -0.6  maks +13.9  ≥5R 2%  10% najlepszych = 220% zysku  czas 3.1 dnia  stop 4.12%
+  wybicie 100, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 134  R/trans +0.25 (t +1.6)  wygr 34%  śr.wygr +2.0 śr.strata -0.6  maks +13.9  ≥5R 1%  10% najlepszych = 180% zysku  czas 3.0 dnia  stop 4.17%
+  wybicie 20, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 180  R/trans +0.17 (t +1.6)  wygr 35%  śr.wygr +1.4 śr.strata -0.5  maks +12.3  ≥5R 2%  10% najlepszych = 199% zysku  czas 7.3 dnia  stop 6.76%
+  wybicie 55, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 132  R/trans +0.18 (t +1.3)  wygr 33%  śr.wygr +1.6 śr.strata -0.5  maks +12.9  ≥5R 2%  10% najlepszych = 202% zysku  czas 7.3 dnia  stop 6.88%
+  wybicie 100, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 105  R/trans +0.18 (t +1.1)  wygr 30%  śr.wygr +1.8 śr.strata -0.5  maks +12.9  ≥5R 2%  10% najlepszych = 221% zysku  czas 7.1 dnia  stop 7.00%
+  KONTROLA losowe wejścia, stop 3 ATR (średnia z 20 ziaren): n 261  R/trans +0.07  wygr 35%  maks +10.9
+
+### ETH (kontrola): 10244 świec 4H, 2022-04-08 .. 2026-12-10
+  wybicie 20, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 312  R/trans +0.11 (t +1.3)  wygr 35%  śr.wygr +1.4 śr.strata -0.6  maks +12.6  ≥5R 1%  10% najlepszych = 315% zysku  czas 3.1 dnia  stop 5.70%
+  wybicie 55, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 171  R/trans +0.22 (t +2.1)  wygr 41%  śr.wygr +1.4 śr.strata -0.6  maks +8.3  ≥5R 1%  10% najlepszych = 159% zysku  czas 3.3 dnia  stop 5.74%
+  wybicie 100, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 124  R/trans +0.28 (t +2.1)  wygr 40%  śr.wygr +1.6 śr.strata -0.6  maks +8.3  ≥5R 2%  10% najlepszych = 136% zysku  czas 3.3 dnia  stop 5.91%
+  wybicie 20, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 185  R/trans +0.10 (t +1.1)  wygr 36%  śr.wygr +1.3 śr.strata -0.5  maks +7.6  ≥5R 2%  10% najlepszych = 322% zysku  czas 7.2 dnia  stop 9.36%
+  wybicie 55, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 131  R/trans +0.15 (t +1.3)  wygr 39%  śr.wygr +1.2 śr.strata -0.5  maks +7.2  ≥5R 2%  10% najlepszych = 229% zysku  czas 7.5 dnia  stop 9.39%
+  wybicie 100, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  93  R/trans +0.25 (t +1.7)  wygr 43%  śr.wygr +1.3 śr.strata -0.5  maks +7.1  ≥5R 2%  10% najlepszych = 147% zysku  czas 7.9 dnia  stop 9.67%
+  KONTROLA losowe wejścia, stop 3 ATR (średnia z 20 ziaren): n 253  R/trans +0.11  wygr 37%  maks +9.2
+
+### SOL (kontrola): 10244 świec 4H, 2022-04-08 .. 2026-12-10
+  wybicie 20, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 313  R/trans +0.14 (t +1.9)  wygr 41%  śr.wygr +1.1 śr.strata -0.5  maks +11.4  ≥5R 1%  10% najlepszych = 223% zysku  czas 3.3 dnia  stop 7.64%
+  wybicie 55, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 190  R/trans +0.20 (t +2.1)  wygr 44%  śr.wygr +1.1 śr.strata -0.5  maks +11.4  ≥5R 1%  10% najlepszych = 153% zysku  czas 3.3 dnia  stop 7.59%
+  wybicie 100, stop kroczący 3 ATR (1R = 3 ATR):
+    WSZYSTKO (long+short)      n 138  R/trans +0.22 (t +1.9)  wygr 43%  śr.wygr +1.2 śr.strata -0.6  maks +11.4  ≥5R 1%  10% najlepszych = 140% zysku  czas 3.3 dnia  stop 7.86%
+  wybicie 20, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 172  R/trans +0.17 (t +1.8)  wygr 41%  śr.wygr +1.1 śr.strata -0.5  maks +9.2  ≥5R 2%  10% najlepszych = 172% zysku  czas 8.0 dnia  stop 12.59%
+  wybicie 55, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n 132  R/trans +0.21 (t +1.8)  wygr 40%  śr.wygr +1.2 śr.strata -0.5  maks +7.2  ≥5R 2%  10% najlepszych = 153% zysku  czas 8.0 dnia  stop 12.38%
+  wybicie 100, stop kroczący 5 ATR (1R = 5 ATR):
+    WSZYSTKO (long+short)      n  94  R/trans +0.26 (t +2.1)  wygr 49%  śr.wygr +1.1 śr.strata -0.5  maks +5.7  ≥5R 1%  10% najlepszych = 115% zysku  czas 8.4 dnia  stop 12.69%
+  KONTROLA losowe wejścia, stop 3 ATR (średnia z 20 ziaren): n 253  R/trans +0.08  wygr 38%  maks +8.6
+
+### Konto 200 USD (PAXG spot), okna 1-roczne co 14 dni, ułamek kapitału ryzykowany na transakcję (1R = odległość stopu); transakcje wg czasu wejścia
+  wybicie 20, 3 ATR: n 318 (68/rok) R/trans -0.02  śr. stop 1.61% → dźwignia potrzebna przy ryzyku 2,5/5/10/20% = 1.6×/3.1×/6.2×/12.4×
+     ryz 2.5%: mediana 208 [10%:142 90%:254] dotyk10k 0% poniżej200 43% spalone 0%
+     ryz 5.0%: mediana 205 [10%:97 90%:308] dotyk10k 0% poniżej200 49% spalone 0%
+     ryz 10.0%: mediana 171 [10%:40 90%:399] dotyk10k 0% poniżej200 62% spalone 0%
+     ryz 20.0%: mediana 73 [10%:4 90%:426] dotyk10k 0% poniżej200 77% spalone 14%
+  wybicie 55, 3 ATR: n 196 (42/rok) R/trans +0.04  śr. stop 1.60% → dźwignia potrzebna przy ryzyku 2,5/5/10/20% = 1.6×/3.1×/6.2×/12.5×
+     ryz 2.5%: mediana 209 [10%:181 90%:276] dotyk10k 0% poniżej200 45% spalone 0%
+     ryz 5.0%: mediana 213 [10%:161 90%:369] dotyk10k 0% poniżej200 46% spalone 0%
+     ryz 10.0%: mediana 206 [10%:121 90%:601] dotyk10k 0% poniżej200 49% spalone 0%
+     ryz 20.0%: mediana 152 [10%:53 90%:1187] dotyk10k 0% poniżej200 56% spalone 0%
+  wybicie 100, 3 ATR: n 153 (33/rok) R/trans -0.01  śr. stop 1.56% → dźwignia potrzebna przy ryzyku 2,5/5/10/20% = 1.6×/3.2×/6.4×/12.8×
+     ryz 2.5%: mediana 190 [10%:177 90%:244] dotyk10k 0% poniżej200 60% spalone 0%
+     ryz 5.0%: mediana 177 [10%:155 90%:288] dotyk10k 0% poniżej200 64% spalone 0%
+     ryz 10.0%: mediana 145 [10%:112 90%:372] dotyk10k 0% poniżej200 71% spalone 0%
+     ryz 20.0%: mediana 83 [10%:49 90%:489] dotyk10k 0% poniżej200 78% spalone 0%
+  wybicie 55, 5 ATR: n 133 (28/rok) R/trans +0.15  śr. stop 2.68% → dźwignia potrzebna przy ryzyku 2,5/5/10/20% = 0.9×/1.9×/3.7×/7.5×
+     ryz 2.5%: mediana 222 [10%:195 90%:286] dotyk10k 0% poniżej200 19% spalone 0%
+     ryz 5.0%: mediana 243 [10%:189 90%:388] dotyk10k 0% poniżej200 22% spalone 0%
+     ryz 10.0%: mediana 275 [10%:170 90%:630] dotyk10k 0% poniżej200 23% spalone 0%
+     ryz 20.0%: mediana 285 [10%:119 90%:1173] dotyk10k 0% poniżej200 29% spalone 0%
