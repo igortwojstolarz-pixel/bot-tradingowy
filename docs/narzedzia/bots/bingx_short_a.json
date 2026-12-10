@@ -1,0 +1,6 @@
+{
+  "name": "bingx_short_a",
+  "exchange": "bingx",
+  "enabled": false,
+  "opis": "WYŁĄCZONY: adapter BingX to szkielet, host open-api.bingx.com niedodany i nietestowany."
+}

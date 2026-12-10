@@ -1,0 +1,6 @@
+{
+  "name": "bitget_short_tp1_be",
+  "exchange": "bitget",
+  "opis": "50% zamknięte przy spadku ceny o 10%, reszta do celu 20%, stop po TP1 na wejście (wariant J z testu).",
+  "tp1": 0.10, "f1": 0.5, "tp2": 0.20, "after": "be"
+}
