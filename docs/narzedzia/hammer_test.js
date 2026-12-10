@@ -33,8 +33,10 @@ function collect(c, tfHours, m, rng) {
     const sl = long ? b.l - m * wick : b.h + m * wick, dist = long ? entry - sl : sl - entry;
     if (!(dist >= 0.3 * a) || dist > 6 * a) continue;
     const trendOk = long ? bias[s.i] > 0 : bias[s.i] < 0;
-    const rec = { zone: s.atZone, trend: trendOk, feeR: FEE * entry / dist, distPct: dist / entry, k: {}, plc: {} };
+    const rec = { i: s.i, t: c[e].t, zone: s.atZone, trend: trendOk, feeR: FEE * entry / dist, distPct: dist / entry, k: {}, inv: {}, plc: {} };
     for (const k of KS) rec.k[k] = outcome(c, e, long, entry, dist, k);
+    // ODWRÓCENIE: wejście w przeciwną stronę, stop po przeciwnej stronie w tym samym dystansie, cele kR tak samo
+    for (const k of KS) rec.inv[k] = outcome(c, e, !long, entry, dist, k);
     // placebo: 20 losowych kierunków, ten sam dystans
     for (const k of KS) { let h = 0, r = 0; for (let q = 0; q < 20; q++) { const o = outcome(c, e, rng() < 0.5, entry, dist, k); h += o.hit ? 1 : 0; r += o.R; } rec.plc[k] = { hit: h / 20, R: r / 20 }; }
     out.push(rec);
@@ -48,11 +50,16 @@ function table(recs, title) {
   console.log(`${title}: n=${n}, śr. stop ${(dp * 100).toFixed(1)}% ceny, opłata ${feeR.toFixed(3)}R`);
   for (const k of KS) {
     const hit = recs.filter(r => r.k[k].hit).length / n, se = Math.sqrt(hit * (1 - hit) / n);
+    const ih = recs.filter(r => r.inv[k].hit).length / n, ise = Math.sqrt(ih * (1 - ih) / n);
     const plc = recs.reduce((x, r) => x + r.plc[k].hit, 0) / n, theory = 1 / (k + 1);
     const net = recs.reduce((x, r) => x + r.k[k].R - r.feeR, 0) / n, plcNet = recs.reduce((x, r) => x + r.plc[k].R - r.feeR, 0) / n;
-    console.log(`  ${k}R: dochodzi ${(hit * 100).toFixed(1).padStart(5)}% ±${(1.96 * se * 100).toFixed(1)} | placebo ${(plc * 100).toFixed(1).padStart(5)}% | teoria ${(theory * 100).toFixed(1)}% | śr. R netto: młot ${net.toFixed(3).padStart(6)}  placebo ${plcNet.toFixed(3).padStart(6)}`);
+    const inet = recs.reduce((x, r) => x + r.inv[k].R - r.feeR, 0) / n;
+    const sd = Math.sqrt(recs.reduce((x, r) => x + (r.inv[k].R - r.feeR - inet) ** 2, 0) / (n - 1)), t = inet / (sd / Math.sqrt(n));
+    console.log(`  ${k}R: zgodnie z młotem ${(hit * 100).toFixed(1).padStart(5)}% | ODWROTNIE ${(ih * 100).toFixed(1).padStart(5)}% ±${(1.96 * ise * 100).toFixed(1)} | placebo ${(plc * 100).toFixed(1).padStart(5)}% | teoria ${(theory * 100).toFixed(1)}% | netto R: zgodnie ${net.toFixed(3).padStart(6)}  odwrotnie ${inet.toFixed(3).padStart(6)} (t=${t.toFixed(1)})  placebo ${plcNet.toFixed(3).padStart(6)}`);
   }
 }
+
+module.exports = { collect, table, outcome, mulberry32, KS };
 
 if (require.main === module) {
   const files = process.argv.slice(2).map(x => { const [f, h] = x.split(':'); return { f, h: +h || 4, c: B.loadCsv(f) }; });
