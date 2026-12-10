@@ -49,14 +49,14 @@ function collect(c, sig, h, tfMs) { // zdarzenia rozrzedzone: [{x: surowy d*r, d
   }
   return ev;
 }
-function stat(ev, h, tfMs) { // t po kubełkach czasu
+function stat(ev, h, tfMs) { // t odporne na klastry: średnia zdarzeń, błąd z sum reszt po kubełkach czasu
   if (ev.length < 12) return null;
   const bucket = Math.max(h * tfMs, 216e5), m = new Map();
-  for (const e of ev) { const k = Math.floor(e.t / bucket); const a = m.get(k) || [0, 0, 0]; a[0] += e.adj; a[1] += e.raw; a[2]++; m.set(k, a); }
-  const cl = [...m.values()].map(a => a[0] / a[2]);
-  const mean = cl.reduce((a, b) => a + b, 0) / cl.length, sd = Math.sqrt(cl.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, cl.length - 1));
   const adjMean = ev.reduce((a, e) => a + e.adj, 0) / ev.length, rawMean = ev.reduce((a, e) => a + e.raw, 0) / ev.length;
-  return { n: ev.length, clusters: cl.length, adj: adjMean, net: rawMean - FEE, t: sd > 0 ? mean / (sd / Math.sqrt(cl.length)) : 0 };
+  for (const e of ev) { const k = Math.floor(e.t / bucket); m.set(k, (m.get(k) || 0) + (e.adj - adjMean)); }
+  let ssq = 0; for (const v of m.values()) ssq += v * v;
+  const se = Math.sqrt(ssq) / ev.length;
+  return { n: ev.length, clusters: m.size, adj: adjMean, net: rawMean - FEE, t: se > 0 ? adjMean / se : 0 };
 }
 function main(outFile) {
   const lines = []; const log = x => { lines.push(x); console.log(x); };

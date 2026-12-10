@@ -14,6 +14,7 @@ Wykrywanie patternów jest w jednym pliku `docs/patterns.js`, używanym przez st
 | `trend.js`, `trend_check.js` | podążanie za trendem bez patternów (kanał Donchiana 20/55/100/200 świec, trailing 3 ATR, long i short), netto po opłatach; `trend_check.js` rozbija na longi/shorty i liczy obsunięcie |
 | `portfolio.js`, `robust.js` | portfel trendowy (Donchian + trailing 3 ATR) na 9 parach: ryzyko 1% na transakcję od stopu, limit ekspozycji, wycena co świecę, opłata 0,12%, funding, porównanie z kup-i-trzymaj; `robust.js` sprawdza gładkość względem N, okres 2019–2020 i samego BTC |
 | `events.js` | bateria zdarzeń w obie strony (ruch > 2 ATR, skok wolumenu, RSI, Bollinger, seria 4 świec, wybicie 20) × 6 interwałów × 4 horyzonty, korekta dryfu, próg Bonferroniego, potwierdzenie na innych parach |
+| `sekwencje.js`, `pullback.js` | sekwencje 1–3 świec (zielone/czerwone) z filtrami wielkości, wolumenu i trendu w obie strony; cofnięcie w trendzie (long po czerwonych nad EMA, short po zielonych pod EMA) z odjęciem dryfu, t odporne na klastry |
 | `calendar.js`, `xsmom.js` | godzina doby, sesje, dzień tygodnia; siła względna między parami (momentum i odwrotnie) |
 | `funding_test.js`, `fetch_funding.py` | funding jako sygnał kontrariański (Bitget daje tylko ok. 90 dni historii funding) |
 | `bias_check.js` | kontrola silnika na danych losowych bez dryfu; pokazuje, że przewaga longów rośnie z wahaniami ceny (wypukłość), nie jest błędem |

@@ -1,37 +1,37 @@
 ZDARZENIA (w obie strony) – 144 testów (6 zdarzeń × 6 interwałów × 4 horyzonty, h w świecach); odkrycie: BTC/ETH/SOL, potwierdzenie: inne pary
-|t| ≥ 3: 13 (przypadkiem oczekiwane ~0.4); |t| ≥ 3,6 (próg Bonferroniego): 9 (oczekiwane ~0.04)
+|t| ≥ 3: 3 (przypadkiem oczekiwane ~0.4); |t| ≥ 3,6 (próg Bonferroniego): 1 (oczekiwane ~0.04)
 t > 0: kierunek "po zdarzeniu" (RSI<20 = long, ruch w górę = long itd.) działa; t < 0: działa ODWROTNIE.
 kolumny: zdarzenie interwał h | odkrycie: n, korekta dryfu %/transakcję, t, netto surowe % (po opłacie 0,1%) | połowy t | potwierdzenie: n, korekta %, t, netto %
-seria4       30m h= 1 | 10973   0.02 t=  8.0  -0.08 | poł. 6.3/4.9 | potw. 14341   0.03 t=  9.1  -0.07
-seria4       15m h= 1 | 14412   0.01 t=  6.9  -0.09 | poł. 4.7/5.1 | potw. 18196   0.02 t=  6.7  -0.08
-wybicie20    1H  h= 1 | 10233  -0.01 t= -6.8  -0.11 | poł. -4.5/-5.3 | potw. 13878  -0.01 t= -6.4  -0.11
-seria4       1H  h= 1 | 10001   0.02 t=  6.6  -0.08 | poł. 5.1/4.3 | potw. 13505   0.03 t=  8.3  -0.07
-wybicie20    30m h= 1 | 10844  -0.01 t= -6.6  -0.11 | poł. -5.6/-3.6 | potw. 14997  -0.02 t= -7.1  -0.12
-wybicie20    30m h= 4 |  8411  -0.02 t= -6.4  -0.12 | poł. -5.5/-3.5 | potw. 11387  -0.04 t= -7.6  -0.14
-wybicie20    1H  h= 4 |  8013  -0.02 t= -4.8  -0.11 | poł. -3.5/-3.5 | potw. 10946  -0.02 t= -4.9  -0.12
-wybicie20    15m h= 1 | 15129  -0.01 t= -4.7  -0.11 | poł. -4.0/-2.7 | potw. 20672  -0.01 t= -6.8  -0.11
-wybicie20    15m h= 4 | 11477  -0.01 t= -4.2  -0.11 | poł. -2.5/-3.3 | potw. 15576  -0.01 t= -5.5  -0.11
-Boll20_2     30m h= 4 |  8003   0.01 t=  3.5  -0.09 | poł. 3.4/1.4 | potw. 10726  -0.01 t=  3.6  -0.11
-wol3x        15m h= 1 |  7690  -0.00 t= -3.3  -0.10 | poł. -1.7/-3.1 | potw.  9665   0.00 t= -2.7  -0.10
-wol3x        4H  h= 4 |   513   0.83 t=  3.3   0.72 | poł. 3.0/1.4 | potw.  1348   0.02 t=  0.2  -0.08
-wol3x        4H  h=24 |   374   1.53 t=  3.1   1.38 | poł. 3.2/0.7 | potw.   967  -0.10 t= -1.6  -0.19
-wybicie20    1D  h=12 |   283   3.43 t=  2.8   3.59 | poł. 2.2/1.6 | potw.   447   2.98 t=  0.7   3.11
-wybicie20    30m h=12 |  5958  -0.02 t= -2.8  -0.12 | poł. -2.3/-1.6 | potw.  8134  -0.03 t= -3.3  -0.13
-seria4       12H h=12 |   498  -1.27 t= -2.7  -1.39 | poł. -2.2/-1.6 | potw.   974  -0.28 t=  0.3  -0.41
-RSI14_20_80  1D  h= 1 |    74  -1.88 t= -2.6  -2.04 | poł. -1.9/-2.0 | potw.    77  -0.09 t=  0.3  -0.26
-RSI14_20_80  15m h= 4 |   867  -0.02 t=  2.6  -0.12 | poł. 1.4/2.5 | potw.   984   0.01 t=  3.1  -0.09
-wol3x        4H  h=12 |   421   0.96 t=  2.6   0.84 | poł. 2.4/1.1 | potw.  1116   0.01 t= -0.6  -0.09
-Boll20_2     1H  h= 4 |  7711  -0.02 t=  2.5  -0.12 | poł. 1.8/1.8 | potw. 10476  -0.00 t=  3.9  -0.10
-Boll20_2     30m h=12 |  5965   0.02 t=  2.4  -0.08 | poł. 2.0/1.4 | potw.  8012   0.03 t=  2.8  -0.07
-wybicie20    1D  h=24 |   200   5.94 t=  2.4   6.51 | poł. 1.8/1.6 | potw.   326   3.37 t=  1.1   3.67
-ruch2ATR     1H  h=12 |  1661   0.34 t=  2.4   0.24 | poł. 1.8/1.5 | potw.  1866   0.18 t=  1.3   0.08
-wybicie20    15m h=12 |  8062  -0.00 t= -2.4  -0.10 | poł. -1.5/-1.8 | potw. 10857  -0.01 t= -3.0  -0.11
-ruch2ATR     4H  h= 4 |   414   0.50 t=  2.4   0.40 | poł. 2.5/0.7 | potw.   728  -0.07 t=  1.0  -0.18
+wol3x        4H  h= 4 |   513   0.83 t=  4.0   0.72 | poł. 3.6/1.8 | potw.  1348   0.02 t=  0.1  -0.08
+ruch2ATR     1H  h=12 |  1661   0.34 t=  3.5   0.24 | poł. 2.8/2.1 | potw.  1866   0.18 t=  1.3   0.08
+seria4       15m h= 1 | 14412   0.01 t=  3.3  -0.09 | poł. 1.9/2.9 | potw. 18196   0.02 t=  2.8  -0.08
+seria4       30m h= 1 | 10973   0.02 t=  3.0  -0.08 | poł. 2.9/1.1 | potw. 14341   0.03 t=  3.1  -0.07
+wybicie20    1D  h=12 |   283   3.43 t=  3.0   3.59 | poł. 2.0/2.3 | potw.   447   2.98 t=  2.5   3.11
+wybicie20    1D  h=24 |   200   5.94 t=  3.0   6.51 | poł. 2.0/2.3 | potw.   326   3.37 t=  1.7   3.67
+wol3x        4H  h=24 |   374   1.53 t=  2.8   1.38 | poł. 2.8/1.1 | potw.   967  -0.10 t= -0.2  -0.19
+Boll20_2     12H h= 4 |   616  -0.90 t= -2.8  -1.02 | poł. -2.0/-1.9 | potw.  1236  -0.75 t= -2.5  -0.88
+Boll20_2     4H  h= 4 |  1922  -0.27 t= -2.7  -0.37 | poł. -2.9/-0.7 | potw.  3732  -0.23 t= -2.2  -0.33
+ruch2ATR     1D  h=12 |    53   5.04 t=  2.5   5.35 | poł. 1.4/2.2 | potw.    69  10.35 t=  2.3  11.57
+RSI14_20_80  1D  h= 1 |    74  -1.88 t= -2.5  -2.04 | poł. -1.8/-2.2 | potw.    77  -0.09 t= -0.1  -0.26
+wol3x        4H  h=12 |   421   0.96 t=  2.5   0.84 | poł. 2.4/1.0 | potw.  1116   0.01 t=  0.0  -0.09
+RSI14_20_80  4H  h=12 |   184  -1.34 t= -2.5  -1.47 | poł. -3.4/-0.2 | potw.   327   0.33 t=  0.4   0.18
+seria4       12H h=12 |   498  -1.27 t= -2.5  -1.39 | poł. -2.0/-1.5 | potw.   974  -0.28 t= -0.6  -0.41
+ruch2ATR     1H  h=24 |  1475   0.34 t=  2.3   0.24 | poł. 1.8/1.4 | potw.  1675   0.02 t=  0.1  -0.07
+Boll20_2     1D  h=24 |   196  -4.43 t= -2.3  -4.91 | poł. -1.4/-2.1 | potw.   334  -4.52 t= -2.4  -4.39
+RSI14_20_80  1H  h=12 |   624  -0.40 t= -2.3  -0.50 | poł. -3.0/-0.2 | potw.   726   0.19 t=  0.8   0.08
+ruch2ATR     4H  h= 4 |   414   0.50 t=  2.2   0.40 | poł. 2.9/0.3 | potw.   728  -0.07 t= -0.2  -0.18
+RSI14_20_80  1D  h=24 |    48  -6.78 t= -2.2  -8.34 | poł. -1.6/-1.6 | potw.    54 -13.55 t= -2.1 -15.24
+RSI14_20_80  1D  h= 4 |    70  -2.73 t= -2.2  -3.10 | poł. -1.9/-1.1 | potw.    67  -4.74 t= -2.3  -5.12
+Boll20_2     1D  h=12 |   266  -2.46 t= -2.1  -2.72 | poł. -0.8/-2.8 | potw.   457  -2.56 t= -2.2  -2.74
+ruch2ATR     12H h=12 |    87   3.44 t=  2.1   3.41 | poł. 1.9/0.9 | potw.   181   2.07 t=  1.3   2.23
+RSI14_20_80  1D  h=12 |    55  -5.35 t= -2.1  -6.20 | poł. -1.9/-1.1 | potw.    61  -5.57 t= -1.7  -6.44
+Boll20_2     1H  h= 1 |  9353  -0.03 t= -2.1  -0.13 | poł. -1.8/-1.1 | potw. 12737  -0.01 t= -0.8  -0.11
+ruch2ATR     12H h= 4 |    96   2.00 t=  2.1   1.93 | poł. 2.4/0.4 | potw.   201  -0.50 t= -0.5  -0.51
 
 Podsumowanie wg zdarzenia (średnia t po wszystkich interwałach i horyzontach; kierunek stały?):
-ruch2ATR     średnie t   1.16, dodatnie t w 22/24 testach, najlepsze netto surowe   5.35%
-wol3x        średnie t   0.38, dodatnie t w 15/24 testach, najlepsze netto surowe   4.76%
-RSI14_20_80  średnie t  -0.26, dodatnie t w 9/24 testach, najlepsze netto surowe  -0.07%
-Boll20_2     średnie t   0.17, dodatnie t w 13/24 testach, najlepsze netto surowe   0.04%
-seria4       średnie t   0.83, dodatnie t w 12/24 testach, najlepsze netto surowe   0.03%
-wybicie20    średnie t  -1.52, dodatnie t w 8/24 testach, najlepsze netto surowe   6.51%
+ruch2ATR     średnie t   1.50, dodatnie t w 24/24 testach, najlepsze netto surowe   5.35%
+wol3x        średnie t   1.15, dodatnie t w 20/24 testach, najlepsze netto surowe   4.76%
+RSI14_20_80  średnie t  -1.20, dodatnie t w 1/24 testach, najlepsze netto surowe  -0.07%
+Boll20_2     średnie t  -0.94, dodatnie t w 7/24 testach, najlepsze netto surowe   0.04%
+seria4       średnie t   0.22, dodatnie t w 12/24 testach, najlepsze netto surowe   0.03%
+wybicie20    średnie t   0.49, dodatnie t w 13/24 testach, najlepsze netto surowe   6.51%
