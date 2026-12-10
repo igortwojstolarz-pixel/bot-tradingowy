@@ -75,7 +75,8 @@ function stats(tr, t0, t1) {
     const part = tr.filter(x => x.t >= t0 + (t1 - t0) * q / 4 && x.t < t0 + (t1 - t0) * (q + 1) / 4 + 1);
     if (part.length >= 3) { usedQ++; if (sum(part, x => x.net) > 0) posQ++; }
   }
-  return { n, win: tr.filter(x => x.net > 0).length / n, avgNet: sum(tr, x => x.net) / n, avgGross: sum(tr, x => x.gross) / n,
+  const mu = sum(tr, x => x.net) / n, sd = Math.sqrt(sum(tr, x => (x.net - mu) ** 2) / Math.max(1, n - 1));
+  return { n, t: sd > 0 ? mu / (sd / Math.sqrt(n)) : 0, win: tr.filter(x => x.net > 0).length / n, avgNet: sum(tr, x => x.net) / n, avgGross: sum(tr, x => x.gross) / n,
     sumNet: sum(tr, x => x.net), avgFee: sum(tr, x => x.feeR) / n, avgDist: sum(tr, x => x.distPct) / n,
     oosN: oos.length, oosAvg: oos.length ? sum(oos, x => x.net) / oos.length : NaN, posQ, usedQ };
 }
@@ -128,14 +129,51 @@ function report(res, title) {
   }
 }
 
-module.exports = { synthetic, loadCsv, run, stats, evaluate, report, FILTERS };
+// Baseline: wejścia bez żadnego patternu (co świecę, gdy nie ma pozycji): w kierunku trendu HTF albo losowo.
+function baseline(c, bias, mode, seed) {
+  const r = mulberry32(seed || 5), out = [];
+  for (let i = 60; i < c.length - 2; i++) {
+    const dir = mode === 'random' ? (r() < 0.5 ? 'long' : 'short') : bias[i] > 0 ? 'long' : bias[i] < 0 ? 'short' : null;
+    if (dir) out.push({ i, t: c[i].t, dir, lo: c[i].l, hi: c[i].h, atZone: true, volx: 1, type: 'base' });
+  }
+  return out;
+}
+
+// Raport "bez wybierania najlepszych": stałe ustawienia (stop 2,5 ATR, cel 2R i 3R, bez potwierdzenia),
+// każdy pattern w czterech filtrach + baseline (sam trend / losowo) + młot osobno long / short.
+function focus(c, tfHours) {
+  const det = P.detect(c), A = det.atr, bias = P.htfBias(c, Math.round(24 / tfHours), 50);
+  const t0 = c[0].t, t1 = c[c.length - 1].t, line = [];
+  const cell = (sigs, rr, stop) => { const s = stats(run(c, A, sigs, { stop: stop || 2.5, rr, confirm: false }), t0, t1); return s.n ? `${String(s.n).padStart(4)} ${s.avgNet.toFixed(2).padStart(5)} t=${s.t.toFixed(1).padStart(4)}` : '   -'; };
+  const hdr = rr => `rr=${rr}: ` + ['all', 'zone', 'trend', 'zone_trend'].map(x => x.padStart(18)).join(' ');
+  console.log(`== FOCUS (stop 2,5 ATR, bez potwierdzenia) – komórka: n, śr.R netto, t`);
+  for (const rr of [2, 3]) {
+    console.log('\n' + hdr(rr));
+    for (const g of ['sweep', 'rejection', 'bos', 'choch', 'engulf', 'hammer', 'fakey', 'double']) {
+      const base = det.signals.filter(s => group(s.type) === g);
+      console.log(g.padEnd(12) + ['all', 'zone', 'trend', 'zone_trend'].map(f => cell(base.filter(s => FILTERS[f](s, bias)), rr).padStart(18)).join(' '));
+    }
+    const tb = baseline(c, bias, 'trend'), rb = baseline(c, bias, 'random');
+    console.log('BASE trend  ' + cell(tb, rr).padStart(18) + '   (wejścia bez patternu, kierunek trendu HTF)');
+    console.log('BASE losowo ' + cell(rb, rr).padStart(18) + '   (wejścia bez patternu, losowy kierunek)');
+  }
+  console.log('\nMłot osobno (rr=2 | rr=3), stop 2,5 ATR:');
+  const h = det.signals.filter(s => s.type === 'hammer');
+  for (const [nm, f] of [['long, wszędzie', s => s.dir === 'long'], ['short, wszędzie', s => s.dir === 'short'],
+    ['long, przy strefie', s => s.dir === 'long' && s.atZone], ['short, przy strefie', s => s.dir === 'short' && s.atZone],
+    ['long, z trendem', s => s.dir === 'long' && FILTERS.trend(s, bias)], ['short, z trendem', s => s.dir === 'short' && FILTERS.trend(s, bias)]])
+    console.log(nm.padEnd(22) + cell(h.filter(f), 2).padStart(18) + ' |' + cell(h.filter(f), 3).padStart(18));
+}
+
+module.exports = { synthetic, loadCsv, run, stats, evaluate, report, focus, baseline, FILTERS };
 
 if (require.main === module) {
   const [a, b, d] = process.argv.slice(2);
   if (a === 'synthetic') {
     const seed = +b || 1, n = +d || 6000;
-    report(evaluate(synthetic(n, seed, 0.012, 4 * 3600e3), 4), `DANE LOSOWE (ziarno ${seed}, H4)`);
+    const c = synthetic(n, seed, 0.012, 4 * 3600e3);
+    if (process.argv[5] === 'focus') focus(c, 4); else report(evaluate(c, 4), `DANE LOSOWE (ziarno ${seed}, H4)`);
   } else if (a) {
-    report(evaluate(loadCsv(a), +b || 4), a);
-  } else console.log('Użycie: node backtest.js synthetic [ziarno] [świec] | node backtest.js plik.csv godziny');
+    if (d === 'focus') focus(loadCsv(a), +b || 4); else report(evaluate(loadCsv(a), +b || 4), a);
+  } else console.log('Użycie: node backtest.js synthetic [ziarno] [świec] [focus] | node backtest.js plik.csv godziny [focus]');
 }
