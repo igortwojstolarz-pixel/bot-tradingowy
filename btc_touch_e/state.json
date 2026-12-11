@@ -1,0 +1,14 @@
+{
+ "created_at": 1797550556490,
+ "epoch": 3,
+ "equity": 1000.0,
+ "position": null,
+ "last_trig_t": 1797662700000,
+ "paused_until": 0,
+ "applied": [],
+ "n_trades": 0,
+ "last_run": 1797683363901,
+ "last_advice_t": 0,
+ "warm_logged": false,
+ "initialized": true
+}

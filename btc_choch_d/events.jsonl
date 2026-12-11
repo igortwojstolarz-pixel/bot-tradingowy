@@ -1,0 +1,7 @@
+{"ts": "2026-12-11 22:46", "bot": "btc_choch_d", "type": "start", "stref_w_oknie": 170, "wyzwolen_historycznych": 89, "ostatnie": "2026-12-03 12:15"}
+{"ts": "2026-12-13 07:00", "bot": "btc_choch_d", "type": "pominięte_miejsce", "t": "2026-12-13 07:00", "kierunek": -1, "room_r": 1.7, "powod": "cel od strefy do strefy: brak przeciwnej strefy w zasięgu albo mniej niż 2.0R"}
+{"ts": "2026-12-13 13:45", "bot": "btc_choch_d", "type": "pominięte_trend", "t": "2026-12-13 13:45", "kierunek": 1, "powod": "przeciw trendowi EMA50 H4"}
+{"ts": "2026-12-15 18:15", "bot": "btc_choch_d", "type": "pominięte_trend", "t": "2026-12-15 18:15", "kierunek": 1, "powod": "przeciw trendowi EMA50 H4"}
+{"ts": "2026-12-15 22:46", "bot": "btc_choch_d", "type": "pominięte_miejsce", "t": "2026-12-15 22:45", "kierunek": -1, "room_r": 0.2, "powod": "cel od strefy do strefy: brak przeciwnej strefy w zasięgu albo mniej niż 2.0R"}
+{"ts": "2026-12-16 02:45", "bot": "btc_choch_d", "type": "pominięte_trend", "t": "2026-12-16 02:45", "kierunek": 1, "powod": "przeciw trendowi EMA50 H4"}
+{"ts": "2026-12-17 09:01", "bot": "btc_choch_d", "type": "pominięte_miejsce", "t": "2026-12-17 09:00", "kierunek": -1, "room_r": 10.0, "powod": "cel od strefy do strefy: brak przeciwnej strefy w zasięgu albo mniej niż 2.0R"}

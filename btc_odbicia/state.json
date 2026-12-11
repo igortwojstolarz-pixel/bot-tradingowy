@@ -1,0 +1,14 @@
+{
+ "created_at": 1797400670379,
+ "epoch": 1,
+ "equity": 1000.0,
+ "position": null,
+ "last_trig_t": 0,
+ "paused_until": 0,
+ "applied": [],
+ "n_trades": 0,
+ "last_run": 1797683363900,
+ "last_advice_t": 0,
+ "odbicia_od": 1797279524567,
+ "odbicia_bar": 1797681600000
+}
