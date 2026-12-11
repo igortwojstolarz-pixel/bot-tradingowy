@@ -46,6 +46,31 @@ def bot_panel(out, cfg, price, now):
     b['errors_1h'] = sum(1 for e in ev if e['type'] == 'błąd' and _ts(e['ts']) and now - _ts(e['ts']) < 3600000)
     return b
 
+def active_zones(out, price, now, thr=700.0, group=5, life_days=60, tfset=('h1', 'h4'), max_n=10, band=0.12):
+    """Strefy swingu, które bot dziś uważa za ważne (tak jak engine.triggers: G wygasa po zamknięciu M15 poniżej dołu, R po zamknięciu powyżej góry, albo po 60 dniach).
+    Zwraca najbliższe cenie, w pasie +-12%: [typ, dół, góra, interwał, czas powstania (ms), absorpcja BTC]."""
+    from swingbot import engine as E
+    sh = os.path.join(out, '_shared')
+    try:
+        h1 = json.load(open(os.path.join(sh, 'h1.json'))); m15 = json.load(open(os.path.join(sh, 'm15.json'))); ab = json.load(open(os.path.join(sh, 'absorb.json')))
+    except Exception: return []
+    s1 = E.arrays(h1); s4 = E.resample(s1, 4); m = E.arrays(m15)
+    def absorb(t0, k, low, up):
+        r = ab.get(f'{k}:{t0}'); return tuple(r) if r else None
+    ev = E.build_marks(s1, 1, absorb, thr, group) + E.build_marks(s4, 4, absorb, thr, group)
+    T, C = m['t'], m['c']; t_start = int(T[0]); res = []
+    for e in ev:
+        if e[0] < t_start or e[4] not in tfset: continue
+        j0 = int((T >= e[0]).argmax()) if (T >= e[0]).any() else None
+        if j0 is None or now - e[0] > life_days * 86400000: continue
+        after = C[j0:]
+        if (e[1] == 'G' and (after < e[2]).any()) or (e[1] == 'R' and (after > e[3]).any()): continue
+        mid = (e[2] + e[3]) / 2
+        if price and abs(mid - price) / price > band: continue
+        res.append([e[1], float(e[2]), float(e[3]), e[4], int(e[0]), round(float(e[5].get('ab', 0)))])
+    res.sort(key=lambda z: abs((z[1] + z[2]) / 2 - price) if price else 0)
+    return res[:max_n]
+
 def build(out, cfg_dir, now=None):
     now = int(now or dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
     sh = os.path.join(out, '_shared'); stp = os.path.join(sh, 'status.json'); mp = os.path.join(sh, 'm15.json')
@@ -53,7 +78,9 @@ def build(out, cfg_dir, now=None):
     m15 = json.load(open(mp)) if os.path.exists(mp) else []
     price = m15[-1][4] if m15 else None
     cfgs = [load_config(os.path.join(cfg_dir, f)) for f in sorted(os.listdir(cfg_dir)) if f.endswith('.json')] if os.path.isdir(cfg_dir) else []
-    return dict(generated_at=now, price=price, status=status, candles=[r[:5] for r in m15[-192:]], bots=[bot_panel(out, c, price, now) for c in cfgs])
+    try: zones = active_zones(out, price, now)
+    except Exception as e: zones = []; status = dict(status, zones_error=repr(e)[:120])
+    return dict(generated_at=now, price=price, status=status, zones=zones, candles=[r[:5] for r in m15[-192:]], bots=[bot_panel(out, c, price, now) for c in cfgs])
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--configs', default='swingbot/configs'); ap.add_argument('--dest', required=True)
