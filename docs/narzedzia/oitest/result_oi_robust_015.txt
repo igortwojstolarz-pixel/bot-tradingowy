@@ -1,0 +1,55 @@
+
+POMPY + wysoki OI: próg OI ≥ +33.0% (tercyl z 1. połowy), wybranych 381 z 1525
+ wyjście po 12h, stop brak:
+  całość     N= 381 śr  +2.30% (t +2.5) mediana  +5.75% przycięta5%  +3.59% wygr   69%  x5:  +11.5% marginu  symboli 218
+  1. połowa  N= 254 śr  +2.21% (t +2.0) mediana  +5.43% przycięta5%  +3.20% wygr   68%  x5:  +11.1% marginu  symboli 165
+  2. połowa  N= 127 śr  +2.47% (t +1.5) mediana  +7.71% przycięta5%  +4.27% wygr   72%  x5:  +12.3% marginu  symboli 101
+ wyjście po 24h, stop brak:
+  całość     N= 381 śr  +2.34% (t +1.3) mediana  +9.04% przycięta5%  +5.61% wygr   71%  x5:  +11.7% marginu  symboli 218
+  1. połowa  N= 254 śr  +3.03% (t +2.1) mediana  +7.99% przycięta5%  +4.76% wygr   69%  x5:  +15.1% marginu  symboli 165
+  2. połowa  N= 127 śr  +0.96% (t +0.2) mediana +11.51% przycięta5%  +7.11% wygr   76%  x5:   +4.8% marginu  symboli 101
+ wyjście po 48h, stop brak:
+  całość     N= 381 śr  +5.08% (t +3.1) mediana +11.37% przycięta5%  +8.09% wygr   76%  x5:  +25.4% marginu  symboli 218
+  1. połowa  N= 254 śr  +3.75% (t +1.8) mediana +10.77% przycięta5%  +6.66% wygr   73%  x5:  +18.7% marginu  symboli 165
+  2. połowa  N= 127 śr  +7.73% (t +2.8) mediana +14.52% przycięta5% +10.82% wygr   81%  x5:  +38.7% marginu  symboli 101
+ wyjście po 12h, stop 10%:
+  całość     N= 381 śr  +1.36% (t +2.2) mediana  +2.63% przycięta5%  +0.59% wygr   55%  x5:   +6.8% marginu  symboli 218
+  1. połowa  N= 254 śr  +0.93% (t +1.1) mediana  +2.47% przycięta5%  +0.22% wygr   54%  x5:   +4.7% marginu  symboli 165
+  2. połowa  N= 127 śr  +2.22% (t +2.4) mediana  +4.19% przycięta5%  +1.42% wygr   57%  x5:  +11.1% marginu  symboli 101
+ wyjście po 24h, stop 10%:
+  całość     N= 381 śr  +1.99% (t +2.6) mediana  -0.78% przycięta5%  +1.09% wygr   50%  x5:   +9.9% marginu  symboli 218
+  1. połowa  N= 254 śr  +1.49% (t +1.5) mediana  -2.01% przycięta5%  +0.60% wygr   49%  x5:   +7.4% marginu  symboli 165
+  2. połowa  N= 127 śr  +2.99% (t +2.5) mediana  +3.35% przycięta5%  +2.20% wygr   52%  x5:  +14.9% marginu  symboli 101
+ wyjście po 48h, stop 10%:
+  całość     N= 381 śr  +2.50% (t +2.9) mediana -10.72% przycięta5%  +1.43% wygr   47%  x5:  +12.5% marginu  symboli 218
+  1. połowa  N= 254 śr  +2.15% (t +1.9) mediana -10.72% przycięta5%  +1.14% wygr   46%  x5:  +10.7% marginu  symboli 165
+  2. połowa  N= 127 śr  +3.19% (t +2.4) mediana  -6.92% przycięta5%  +2.14% wygr   48%  x5:  +15.9% marginu  symboli 101
+
+ZRZUTY + wysoki OI: próg OI ≥ +3.1% (tercyl z 1. połowy), wybranych 233 z 835
+ wyjście po 12h, stop brak:
+  całość     N= 233 śr  +1.40% (t +1.1) mediana  +0.51% przycięta5%  +1.91% wygr   52%  x5:   +7.0% marginu  symboli 119
+  1. połowa  N= 139 śr  +0.55% (t +0.3) mediana  -0.83% przycięta5%  +1.50% wygr   47%  x5:   +2.7% marginu  symboli 75
+  2. połowa  N=  94 śr  +2.66% (t +2.1) mediana  +2.03% przycięta5%  +2.53% wygr   60%  x5:  +13.3% marginu  symboli 70
+ wyjście po 24h, stop brak:
+  całość     N= 233 śr  +3.17% (t +2.0) mediana  +3.29% przycięta5%  +3.51% wygr   59%  x5:  +15.8% marginu  symboli 119
+  1. połowa  N= 139 śr  +2.44% (t +1.0) mediana  +3.01% przycięta5%  +3.01% wygr   55%  x5:  +12.2% marginu  symboli 75
+  2. połowa  N=  94 śr  +4.25% (t +2.4) mediana  +3.54% przycięta5%  +4.41% wygr   65%  x5:  +21.2% marginu  symboli 70
+ wyjście po 48h, stop brak:
+  całość     N= 233 śr  +5.46% (t +2.4) mediana  +5.53% przycięta5%  +7.09% wygr   64%  x5:  +27.3% marginu  symboli 119
+  1. połowa  N= 139 śr  +3.68% (t +1.0) mediana  +5.30% przycięta5%  +6.34% wygr   62%  x5:  +18.4% marginu  symboli 75
+  2. połowa  N=  94 śr  +8.10% (t +3.1) mediana  +6.04% przycięta5%  +7.71% wygr   68%  x5:  +40.5% marginu  symboli 70
+ wyjście po 12h, stop 10%:
+  całość     N= 233 śr  +0.31% (t +0.4) mediana  -2.34% przycięta5%  -1.26% wygr   41%  x5:   +1.6% marginu  symboli 119
+  1. połowa  N= 139 śr  +0.81% (t +0.7) mediana  -3.49% przycięta5%  -0.93% wygr   38%  x5:   +4.0% marginu  symboli 75
+  2. połowa  N=  94 śr  -0.42% (t -0.4) mediana  -0.83% przycięta5%  -1.46% wygr   45%  x5:   -2.1% marginu  symboli 70
+ wyjście po 24h, stop 10%:
+  całość     N= 233 śr  +1.00% (t +0.9) mediana -10.72% przycięta5%  -1.19% wygr   40%  x5:   +5.0% marginu  symboli 119
+  1. połowa  N= 139 śr  +1.33% (t +0.9) mediana -10.72% przycięta5%  -1.14% wygr   36%  x5:   +6.6% marginu  symboli 75
+  2. połowa  N=  94 śr  +0.50% (t +0.4) mediana  -1.83% przycięta5%  -0.77% wygr   47%  x5:   +2.5% marginu  symboli 70
+ wyjście po 48h, stop 10%:
+  całość     N= 233 śr  +1.65% (t +1.2) mediana -10.72% przycięta5%  -0.99% wygr   36%  x5:   +8.3% marginu  symboli 119
+  1. połowa  N= 139 śr  +2.84% (t +1.5) mediana -10.72% przycięta5%  +0.02% wygr   34%  x5:  +14.2% marginu  symboli 75
+  2. połowa  N=  94 śr  -0.11% (t -0.1) mediana -10.72% przycięta5%  -1.70% wygr   39%  x5:   -0.6% marginu  symboli 70
+
+BAZA: wszystkie pompy z kompletem OI, short, wyjście po 24h, stop 10%
+  wszystkie  N=1525 śr  +0.04% (t +0.1) mediana -10.72% przycięta5%  -1.20% wygr   43%  x5:   +0.2% marginu  symboli 336
