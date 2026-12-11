@@ -1,0 +1,16 @@
+=== wariant główny (stop za dołkiem od dotknięcia + 0,1%, strefy H1+H4, zgodnie z trendem H4), cele min. 4R; room = pomiń, gdy przeciwna strefa leży w zasięgu celu
+bez filtra miejsca cel 4R: cała N  73 +0.22R (brutto +0.44) t+0.8 cel  29% ryz. 1.11% | I N  41 +0.62R (brutto +0.83) t+1.6 cel  37% ryz. 1.07% | II N  32 -0.29R (brutto -0.06) t-0.9 cel  19% ryz. 1.17% | koszt 0,10%: +0.31R
+bez filtra miejsca cel 5R: cała N  63 +0.40R (brutto +0.63) t+1.2 cel  25% ryz. 1.14% | I N  33 +0.98R (brutto +1.20) t+2.2 cel  33% ryz. 1.08% | II N  30 -0.23R (brutto +0.00) t-0.6 cel  17% ryz. 1.20% | koszt 0,10%: +0.49R
+bez filtra miejsca cel 6R: cała N  62 +0.55R (brutto +0.77) t+1.5 cel  23% ryz. 1.15% | I N  32 +1.12R (brutto +1.34) t+2.3 cel  28% ryz. 1.10% | II N  30 -0.06R (brutto +0.17) t-0.1 cel  17% ryz. 1.20% | koszt 0,10%: +0.64R
+bez filtra miejsca cel 7R: cała N  55 +0.68R (brutto +0.92) t+1.5 cel  20% ryz. 1.15% | I N  28 +1.34R (brutto +1.57) t+2.2 cel  25% ryz. 1.12% | II N  27 -0.00R (brutto +0.24) t-0.0 cel  15% ryz. 1.18% | koszt 0,10%: +0.77R
+z filtrem miejsca cel 4R: cała N  21 +0.46R (brutto +0.67) t+0.9 cel  33% ryz. 1.20% | I N  13 +0.34R (brutto +0.54) t+0.5 cel  31% ryz. 1.13% | II N   8 +0.66R (brutto +0.88) t+0.9 cel  38% ryz. 1.30% | koszt 0,10%: +0.55R
+z filtrem miejsca cel 5R: cała N  20 +0.42R (brutto +0.64) t+0.7 cel  25% ryz. 1.18% | I N  12 +0.02R (brutto +0.23) t+0.0 cel  17% ryz. 1.09% | II N   8 +1.02R (brutto +1.25) t+1.1 cel  38% ryz. 1.30% | koszt 0,10%: +0.51R
+z filtrem miejsca cel 6R: cała N  20 +0.67R (brutto +0.89) t+1.0 cel  25% ryz. 1.18% | I N  12 +0.19R (brutto +0.40) t+0.2 cel  17% ryz. 1.09% | II N   8 +1.39R (brutto +1.62) t+1.3 cel  38% ryz. 1.30% | koszt 0,10%: +0.76R
+z filtrem miejsca cel 7R: cała N  20 +0.58R (brutto +0.82) t+0.8 cel  20% ryz. 1.18% | I N  12 +0.35R (brutto +0.57) t+0.4 cel  17% ryz. 1.09% | II N   8 +0.93R (brutto +1.20) t+0.9 cel  25% ryz. 1.30% | koszt 0,10%: +0.67R
+
+=== mała siatka cel 4R / 6R / 7R: stop (2) x bufor (2) x strefy (3) x trend (2)
+komórek 72 | dodatnich netto 33 | dodatnich w OBU połowach 4 | bez trendu dodatnich 0 | t>=2: 0 | t<=-2: 13
+  cel 7R stop low buf 0.5% TF h1+h4 trend True | cała N  44 +0.79R (brutto +0.97) t+1.6 cel  18% ryz. 1.56% | I +1.49 (N22) | II +0.10 (N22)
+  cel 7R stop zone buf 0.1% TF h1+h4 trend True | cała N  43 +0.67R (brutto +0.86) t+1.5 cel  16% ryz. 1.61% | I +1.19 (N22) | II +0.13 (N21)
+  cel 7R stop zone buf 0.5% TF h1+h4 trend True | cała N  42 +0.63R (brutto +0.77) t+1.4 cel  14% ryz. 1.97% | I +1.10 (N21) | II +0.16 (N21)
+  cel 6R stop zone buf 0.5% TF h1+h4 trend True | cała N  42 +0.51R (brutto +0.66) t+1.2 cel  17% ryz. 1.97% | I +1.00 (N21) | II +0.02 (N21)

@@ -22,7 +22,7 @@ def up_trend(t):
     return bool(c4[k] > ema[k]) if k >= 0 else None
 EV = sorted([(e[0], e[1], e[2], e[3], 'h1') for e in st.marks_info(sw.s1, sw.R1, 1)] + [(e[0], e[1], e[2], e[3], 'h4') for e in st.marks_info(sw.s4, sw.R4, 4)])
 FUND8 = 0.0001
-def run(tfset, buf, stop_mode, tp, trend, conf=True):
+def run(tfset, buf, stop_mode, tp, trend, conf=True, room=0):
     act = []; p = 0; free = -1; out = []; skipped = 0
     for j in range(60, n - 1):
         while p < len(EV) and EV[p][0] <= T[j]:
@@ -61,6 +61,7 @@ def run(tfset, buf, stop_mode, tp, trend, conf=True):
                 stop = base * (1 - buf) if d > 0 else base * (1 + buf)
                 risk = (ent - stop) * d
                 if risk <= 0 or risk / ent < 0.003 or risk / ent > 0.05: skipped += 1; continue
+                if room and any((w['typ'] == ('R' if d > 0 else 'G')) and ((w['bot'] > ent and w['bot'] < ent + room * risk) if d > 0 else (w['top'] < ent and w['top'] > ent - room * risk)) for w in act): skipped += 1; continue   # na drodze do celu jest przeciwna strefa
                 tpp = ent + d * tp * risk; end = min(n, j + 1 + 960); q = j + 1; res = None
                 while q < end:
                     if (L[q] <= stop) if d > 0 else (Hh[q] >= stop):
