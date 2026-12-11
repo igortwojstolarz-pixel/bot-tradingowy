@@ -1,0 +1,3 @@
+bot,entry_t,exit_t,d,grade,kind,gross_r,net_r,mfe_r,mae_r,hold_h,funding_pct,cause,sweep_po_stopie,tf,trend,risk,width,ab,share,srcrv,age_h,nt,pen,wait,vrat,body,rngatr,spike,imp,lvdist,room,hour,dow,equity_po
+btc_touch_e,1797239700000,1797248580000,1,B,stop,-1.0,-1.349,0.36,1.42,2.5,0,brak_kontynuacji,0,h1,0,0.0052,0.004,1032.0567,0.2899,2.2571,0.0,1,1.2989,0,1.6618,-0.2163,1.3048,0,0,0.0,5.9084,9,0,797.67
+btc_touch_e,1797264900000,1797287640000,-1,B,tp2,6.111,5.684,7.95,0.6,6.3,0,cel,,h1,1,0.0042,0.0064,1182.7953,0.3153,2.2777,0.0,1,0.7258,0,0.9086,-0.6354,1.0632,0,0,0.0,6.1109,16,0,1477.81
