@@ -191,6 +191,9 @@ class Bot:
             if lag > c['max_entry_lag_min']:
                 if key not in seen: self.log('przegapione', t=iso(x['t']), spoznienie_min=round(lag, 1), powod='przegapione = pomijamy')
                 seen.add(key); continue
+            if not E.target_ok(c, x):
+                if key not in seen: self.log('pominięte_miejsce', t=iso(x['t']), kierunek=x['d'], room_r=round(x['room'], 1), powod=f"cel od strefy do strefy: brak przeciwnej strefy w zasięgu albo mniej niż {c.get('min_room_r', 2.0)}R")
+                seen.add(key); continue
             try: funding = self.hub.feed.funding_rate()
             except Exception: funding = None
             pos = E.new_position(c, x, st['equity'], funding); st['position'] = pos

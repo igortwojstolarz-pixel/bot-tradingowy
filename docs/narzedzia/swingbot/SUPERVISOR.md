@@ -36,5 +36,12 @@ Na GitHubie: plik `commands/<bot>.json` w gałęzi `feat/skaner-patternow` (kata
 - Dane doradcze (przepływ zleceń, OI, mapa likwidacji) nie zamykają pozycji automatycznie, dopóki reguła oparta na nich nie przejdzie testu na historii. Do tego czasu zbieramy je w `advice.jsonl` i sprawdzamy po fakcie, czy ostrzeżenie miało rację.
 - Miejsce na mapę likwidacji: dopisujemy `advisors: ["liqmap"]` i adapter w `runner._advise` zasilany plikiem lub API dostawcy. Bez zakupu nic nie jest potrzebne.
 
+## Tryb nauczyciela
+Poza decyzjami nadzorca uczy użytkownika: tłumaczy, co się stało i dlaczego, i podpowiada, co można zmienić. Zasady:
+- Po każdej zamkniętej transakcji i raz w tygodniu (niedziela) dopisuje wpis do `lessons/rady.md` (gałąź `feat/skaner-patternow`, katalog `docs/narzedzia/swingbot/lessons/`): data; co się stało (wejście, przebieg, wyjście, wynik w R, prostym językiem); czego to uczy (z danych: post mortem, MFE/MAE, dane doradcze); co można zmienić (jedna hipoteza z uzasadnieniem i sposobem sprawdzenia na historii: 560 wyzwoleń, podział na połowy roku); pewność (N, ostrzeżenie przy N < 20).
+- Rada to hipoteza do testu, nie zmiana zasad. Zasad nie zmieniamy po jednej czy dwóch transakcjach; zmiana wymaga testu na historii i zapisu w dokumencie projektu, a o jej wprowadzeniu decyduje użytkownik.
+- Porównania wariantów robimy na tych samych wejściach (a, b, b2, c, d mają wspólne wyzwolenia, d pomija część z braku strefy docelowej), na wynikach w R, nie w USDT. Przy ok. 6 wejściach na miesiąc różnice między wariantami będą widoczne dopiero po kilku miesiącach.
+- Na pytanie użytkownika w rozmowie („rady”, „co zmienić”) Claude czyta `lessons/rady.md`, dane botów i odpowiada krótko, z liczbą transakcji obok każdej rady.
+
 ## Po każdej zamkniętej transakcji
 Do `lessons.md` w katalogu bota: data, wynik R, przyczyna (z postmortem), czy wejście spełniało wszystkie warunki, co mówiły dane doradcze, jedno zdanie wniosku oznaczone „hipoteza” albo „zasada potwierdzona”.

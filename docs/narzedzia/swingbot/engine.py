@@ -147,8 +147,18 @@ def grade(trig, funding=None):
     if funding is not None: pts += int((trig['d'] > 0 and funding <= 0) or (trig['d'] < 0 and funding >= 0))
     return pts
 
+def target_mult(cfg, trig):
+    """cel w R: stały (tp2_r) albo 'od strefy do strefy' (target='zone': krawędź najbliższej przeciwnej strefy z chwili wejścia; room = odległość w R, 10 = brak strefy w zasięgu 10R)"""
+    if cfg.get('target') == 'zone': return float(trig['room'])
+    return float(cfg['tp2_r'])
+
+def target_ok(cfg, trig):
+    """czy wejście ma sens przy tym celu: dla 'zone' wymagana strefa docelowa w zasięgu i co najmniej min_room_r (R:R z procedury min. 1:2)"""
+    if cfg.get('target') != 'zone': return True
+    return trig.get('room') is not None and cfg.get('min_room_r', 2.0) <= trig['room'] < 10.0
+
 def new_position(cfg, trig, equity, funding=None):
-    d = trig['d']; stop_frac = trig['risk']; g = grade(trig, funding) + int(cfg['tp2_r'] >= 3)
+    d = trig['d']; stop_frac = trig['risk']; tmult = target_mult(cfg, trig); g = grade(trig, funding) + int(tmult >= 3)
     letter = 'A' if g >= 4 else ('B' if g >= 2 else 'C'); risk_pct = cfg['risk_by_grade'][letter]
     risk_usdt = equity * risk_pct; notional = risk_usdt / stop_frac
     lev = max(1, int(45 / (stop_frac * 100) // 10 * 10)) if 45 / (stop_frac * 100) >= 10 else max(1, int(45 / (stop_frac * 100)))
@@ -159,7 +169,7 @@ def new_position(cfg, trig, equity, funding=None):
                qty_left=1.0, tp1_done=False, closed=False, exit_t=None, exit_px=None, kind=None, last_t=trig['t'] - MIN15, realized_r=0.0,
                mae_r=0.0, mfe_r=0.0, t_mfe=trig['t'], trig=trig)
     pos['tp1_px'] = ent + d * cfg['tp1_r'] * r if cfg.get('tp1_r') else None
-    pos['tp2_px'] = ent + d * cfg['tp2_r'] * r
+    pos['tp2_px'] = ent + d * tmult * r
     return pos
 
 def h1_swings_confirmed(s1, t_now):
