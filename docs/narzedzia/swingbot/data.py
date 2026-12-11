@@ -2,7 +2,7 @@
 import time, math
 from concurrent.futures import ThreadPoolExecutor
 SYM = 'BTCUSDT'; PT = 'USDT-FUTURES'; MIN = 60000; HOUR = 3600000; BIN = 5.0
-STEP = {'15m': 15 * MIN, '1H': HOUR, '4H': 4 * HOUR}
+STEP = {'1m': MIN, '15m': 15 * MIN, '1H': HOUR, '4H': 4 * HOUR}
 
 class Feed:
     def __init__(self, ex): self.ex = ex

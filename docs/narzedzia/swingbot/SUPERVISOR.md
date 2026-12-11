@@ -15,18 +15,19 @@ Bot wchodzi i prowadzi pozycję mechanicznie według `configs/*.json`. Nadzorca 
 3. Czy stało się coś, czego reguły nie przewidują (wiadomość, awaria danych, luka cenowa)?
 4. Decyzja: nic nie robię (domyślnie), albo polecenie z listy niżej, z uzasadnieniem zapisanym w polu `reason`.
 
-## Polecenia (`out_swingbot/<bot>/overrides.json`; na GitHubie plik w gałęzi `swingbot-data`, którą bot nadpisuje co kilka minut, więc polecenie trzeba dopisać i wypchnąć między jego przebiegami albo przez dodatkowy mechanizm; do ustalenia z użytkownikiem)
+## Polecenia
+Na GitHubie: plik `commands/<bot>.json` w gałęzi `feat/skaner-patternow` (katalog `docs/narzedzia/swingbot/commands/`). `gh_run.sh` kopiuje go przed każdym krokiem (co 1–2 minuty) do katalogu bota jako `overrides.json`, więc polecenie dochodzi do bota po kilkudziesięciu sekundach od wypchnięcia (`git push` na tę gałąź). Gałąź danych `swingbot-data` jest nadpisywana przez bota i nie służy do poleceń. Lokalnie: `out_swingbot/<bot>/overrides.json`. Każde polecenie ma `id` i `ts` (ms).
 ```json
 {"actions": [
-  {"id": "2026-12-12-01", "type": "veto_entry", "until_ts": 1765500000000, "reason": "..."},
-  {"id": "2026-12-12-02", "type": "pause",      "until_ts": 1765500000000, "reason": "..."},
-  {"id": "2026-12-12-03", "type": "close_now",  "reason": "..."},
-  {"id": "2026-12-12-04", "type": "set_stop",   "price": 88000.0, "reason": "..."}
+  {"id": "2026-12-12-01", "ts": 1765490000000, "type": "veto_entry", "until_ts": 1765500000000, "reason": "..."},
+  {"id": "2026-12-12-02", "ts": 1765490000000, "type": "pause",      "until_ts": 1765500000000, "reason": "..."},
+  {"id": "2026-12-12-03", "ts": 1765490000000, "type": "close_now",  "reason": "..."},
+  {"id": "2026-12-12-04", "ts": 1765490000000, "type": "set_stop",   "price": 88000.0, "reason": "..."}
 ]}
 ```
-- Każde polecenie wykonuje się raz (po `id`) i trafia do `events.jsonl`.
+- Każde polecenie wykonuje się raz (po `id`) i trafia do `events.jsonl`. `close_now` i `set_stop` ze `ts` starszym niż 30 minut są pomijane (zabezpieczenie przed odtworzeniem starych poleceń na nowej pozycji).
 - `set_stop` przesuwa stop tylko w stronę zysku i tylko za cenę rynkową, nigdy szerzej (zasada z procedury Węża pkt 7 i 8). Odrzucone polecenie też jest w dzienniku.
-- `close_now` zamyka po cenie ostatniej zamkniętej świecy M15.
+- `close_now` zamyka po cenie zamknięcia ostatniej zamkniętej świecy, którą bot prowadzi pozycję (M1 przy `manage_tf: 1m`, inaczej M15); przed poleceniem bot dogania świece, więc stop lub cel, które padły wcześniej, mają pierwszeństwo.
 - Dokładanie do pozycji, przesuwanie stopu w złą stronę i zmiana zasad wejścia nie są poleceniami. Zasady zmienia się w konfiguracji i opisuje w dokumencie.
 
 ## Zasady uczenia się
