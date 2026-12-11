@@ -1,0 +1,4 @@
+wejscie,wyjscie,kierunek,cena_wejscia,stop0,rodzaj,ocena,dzwignia,depozyt,ryzyko_usdt,wynik_R_brutto,wynik_R_netto,wynik_usdt,mfe_R,mae_R,przyczyna,konto
+2026-12-16 15:15,2026-12-16 15:26,long,43312.7,43057.4,stop,B,70,363.54,150.0,-1.085,-1.39,-208.5,0.03,1.6,szybki_stop_brak_kontynuacji,791.5
+2026-12-17 15:30,2026-12-17 15:37,long,45328.6,45084.97,stop,C,80,184.08,79.15,-1.0,-1.335,-105.66,0.28,1.01,szybki_stop_brak_kontynuacji,685.85
+2026-12-17 16:15,2026-12-17 23:33,long,45508.5,45004.95,stop,C,40,154.96,68.58,-1.0,-1.163,-79.74,1.87,1.1,wrocil_po_1R,606.1
