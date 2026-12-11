@@ -44,7 +44,8 @@ class Hub:
                 for (t0, kk, low, up) in E.candidates(s, k):
                     if t0 + k * HOUR < t_start or f'{k}:{t0}' in self.ab: continue
                     todo.append((t0, kk, low, up))
-            todo.sort(reverse=True); t_wall = time.time(); done = 0
+            # najpierw strefy, które można wziąć z plików historycznych (szybko), na końcu świeże (z API giełdy, ok. 70 s na godzinę); w każdej grupie od najnowszych
+            todo.sort(key=lambda z: (self.hft is None or z[0] + z[1] * HOUR >= now - self.hft_age, -z[0])); t_wall = time.time(); done = 0
             for (t0, k, low, up) in todo:
                 if time.time() - t_wall > budget_s: break
                 res = None; src = 'rest'
@@ -57,6 +58,8 @@ class Hub:
                 if done % 5 == 0: self._save('absorb.json', self.ab)
             if done: self._save('absorb.json', self.ab)
             self.pending = len(todo) - done; self.last_refresh = now; self.sig_cache = {}
+            self._save('status.json', dict(updated=now, pending=self.pending, zones_to_compute=len(todo), h1=len(self.h1), m15=len(self.m15), absorb=len(self.ab),
+                                           last_h1=self.h1[-1][0] if self.h1 else None, last_m15=self.m15[-1][0] if self.m15 else None, source='hft+rest' if self.hft else 'rest'))
     def signals(self, cfg, now):
         key = (cfg['thr'], cfg['group'], tuple(cfg['tfset']), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], int(self.m15[-1][0]) if self.m15 else 0)
         with self.lock:

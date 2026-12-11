@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Swingbot BTC: panel (papier)</title>
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#262d38;--tx:#d7dce2;--mut:#8b94a1;--up:#26a69a;--dn:#ef5350;--acc:#4c8dff;--warn:#f0b429}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 16px)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:15px;margin:0;font-weight:600}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:#1d242e;border:1px solid var(--line);color:var(--mut)}
+.chip.ok{color:#8fe3d9;border-color:#1f5a54}.chip.warn{color:var(--warn);border-color:#6b5316}.chip.bad{color:#ffb3b0;border-color:#7a2f2d}
+.sp{flex:1}
+#tabs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto}
+#tabs button{background:#1d242e;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;white-space:nowrap}
+#tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.card h2{font-size:13px;margin:0 0 8px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px 12px}
+.kv div span{display:block;font-size:11px;color:var(--mut)}.kv div b{font-size:15px;font-weight:600}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+#chart{height:300px}#eq{height:150px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:500}
+.sc{overflow-x:auto}
+ul{list-style:none;margin:0;padding:0}
+li.ev{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+li.ev time{color:var(--mut);flex:0 0 78px}li.ev b{flex:0 0 118px;font-weight:600}li.ev span{flex:1;color:var(--mut);word-break:break-word}
+@media(max-width:600px){li.ev{flex-wrap:wrap}li.ev span{flex:1 1 100%}}
+details summary{cursor:pointer;color:var(--mut);font-size:12px;margin-top:8px}
+pre{white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--mut);margin:0}
+label{font-size:12px;color:var(--mut)}
+footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Swingbot BTC</h1><span class="chip">papier</span><span id="health" class="chip">ładowanie…</span>
+  <span class="sp"></span><span id="price" class="chip"></span>
+</header>
+<div id="tabs"></div>
+<main>
+  <div class="card" id="pos"></div>
+  <div class="card"><h2>Wykres M15 (czas UTC)</h2><div id="chart"></div></div>
+  <div class="card"><h2>Konto</h2><div class="kv" id="acc"></div><div id="eq" style="margin-top:8px"></div></div>
+  <div class="card"><h2>Zdarzenia <label><input type="checkbox" id="showSkip"> pokaż pominięte i przegapione</label></h2><ul id="ev"></ul></div>
+  <div class="card"><h2>Transakcje</h2><div class="sc"><table id="tr"></table></div></div>
+  <div class="card"><h2>Przyczyny wyników</h2><div class="sc"><table id="ca"></table></div><details><summary>Zestawienia automatyczne i wnioski nadzorcy</summary><pre id="lessons" style="margin-top:6px"></pre></details></div>
+  <div class="card"><h2>Dane doradcze (przy otwartej pozycji)</h2><div class="sc"><table id="ad"></table></div></div>
+  <div class="card"><h2>System</h2><div class="kv" id="sys"></div></div>
+</main>
+<footer id="foot"></footer>
+<script src="../lightweight-charts.js"></script>
+<script>
+(function () {
+  'use strict';
+  const DEF = 'https://raw.githubusercontent.com/igortwojstolarz-pixel/bot-tradingowy/swingbot-data/panel.json';
+  const q = new URLSearchParams(location.search); const SRC = q.get('data') || DEF;
+  const $ = id => document.getElementById(id);
+  let DATA = null, CUR = null, chart = null, eqChart = null;
+  const fmt = (x, d = 2) => (x == null || isNaN(x)) ? '–' : Number(x).toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sgn = (x, d = 2) => (x > 0 ? '+' : '') + fmt(x, d);
+  const when = ms => ms ? new Date(ms).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
+  const ago = ms => { const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? 'przed chwilą' : m < 120 ? m + ' min temu' : Math.round(m / 60) + ' h temu'; };
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function kv(root, rows) { root.replaceChildren(); rows.forEach(([k, v, c]) => { const d = el('div'); d.append(el('span', '', k), el('b', c || '', v)); root.append(d); }); }
+  function table(root, head, rows) {
+    root.replaceChildren(); const th = el('thead'), tr = el('tr'); head.forEach(h => tr.append(el('th', '', h))); th.append(tr); root.append(th);
+    const tb = el('tbody'); rows.forEach(r => { const t = el('tr'); r.forEach(c => { const td = el('td', c && c.cls || '', c && c.t != null ? c.t : c); t.append(td); }); tb.append(t); }); root.append(tb);
+    if (!rows.length) { const t = el('tr'); const td = el('td', 'mut', 'brak danych'); td.colSpan = head.length; t.append(td); tb.append(t); }
+  }
+  async function load() {
+    try {
+      const r = await fetch(SRC + (SRC.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status); DATA = await r.json();
+      if (!CUR || !DATA.bots.find(b => b.name === CUR)) CUR = DATA.bots[0] && DATA.bots[0].name; render();
+    } catch (e) { const h = $('health'); h.className = 'chip bad'; h.textContent = 'brak danych: ' + e.message; }
+  }
+  function health() {
+    const h = $('health'), age = (Date.now() - DATA.generated_at) / 60000, st = DATA.status || {};
+    if (st.pending > 0) { h.className = 'chip warn'; h.textContent = 'rozgrzewka: ' + st.pending + ' stref do policzenia'; }
+    else if (age > 20) { h.className = 'chip bad'; h.textContent = 'dane nieświeże: ' + ago(DATA.generated_at); }
+    else if (age > 10) { h.className = 'chip warn'; h.textContent = 'opóźnienie: ' + ago(DATA.generated_at); }
+    else { h.className = 'chip ok'; h.textContent = 'działa · ' + ago(DATA.generated_at); }
+    $('price').textContent = 'BTC ' + fmt(DATA.price, 1);
+  }
+  function tabs() {
+    const t = $('tabs'); t.replaceChildren();
+    DATA.bots.forEach(b => { const x = el('button', b.name === CUR ? 'on' : '', b.name.replace('btc_choch_', 'wariant ')); x.onclick = () => { CUR = b.name; render(); }; t.append(x); });
+  }
+  function position(b) {
+    const c = $('pos'); c.replaceChildren(); c.append(el('h2', '', 'Pozycja'));
+    if (!b.has_state) { c.append(el('div', 'mut', 'Ten bot jeszcze nie miał żadnego przebiegu.')); return; }
+    const p = b.position;
+    if (!p) {
+      const st = DATA.status || {}; let why = 'Brak pozycji. Czekam na sygnał: strefa swingu, CHoCH na M15, potwierdzenie, trend H4 zgodny.';
+      if (st.pending > 0) why = 'Rozgrzewka: liczę absorpcję dla stref z okna (zostało ' + st.pending + '). Wejścia wstrzymane do końca.';
+      else if (b.paused_until > Date.now()) why = 'Pauza nadzorcy do ' + when(b.paused_until) + '.';
+      c.append(el('div', 'mut', why)); return;
+    }
+    const long = p.d > 0, box = el('div', 'kv'); c.append(box);
+    kv(box, [['Kierunek', long ? 'LONG' : 'SHORT', long ? 'up' : 'dn'], ['Od', when(p.entry_t)], ['Wejście', fmt(p.entry, 1)], ['Cena teraz', fmt(p.price, 1)],
+      ['Stop', fmt(p.stop, 1) + (p.stop !== p.stop0 ? ' (był ' + fmt(p.stop0, 1) + ')' : '')], ['TP1', p.tp1 ? fmt(p.tp1, 1) + (p.tp1_done ? ' ✓' : '') : '–'], ['TP2', fmt(p.tp2, 1)],
+      ['Wynik teraz', sgn(p.now_r) + 'R · ' + sgn(p.now_usdt) + ' USDT', p.now_r >= 0 ? 'up' : 'dn'], ['Najlepiej / najgorzej', sgn(p.mfe_r) + 'R / -' + fmt(p.mae_r) + 'R'],
+      ['Ocena', p.grade], ['Dźwignia', p.lev + '×'], ['Depozyt / ryzyko', fmt(p.margin) + ' / ' + fmt(p.risk_usdt) + ' USDT']]);
+  }
+  function mainChart(b) {
+    const root = $('chart'); root.replaceChildren();
+    chart = LightweightCharts.createChart(root, { layout: { background: { color: '#151a21' }, textColor: '#8b94a1' }, grid: { vertLines: { color: '#1d242e' }, horzLines: { color: '#1d242e' } },
+      rightPriceScale: { borderColor: '#262d38' }, timeScale: { borderColor: '#262d38', timeVisible: true, secondsVisible: false }, width: root.clientWidth, height: 300 });
+    const s = chart.addCandlestickSeries({ upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350' });
+    s.setData(DATA.candles.map(c => ({ time: c[0] / 1000, open: c[1], high: c[2], low: c[3], close: c[4] })));
+    const p = b.position;
+    if (p) {
+      const L = (price, color, title, style) => price && s.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title });
+      L(p.entry, '#4c8dff', 'wejście', 0); L(p.stop, '#ef5350', 'stop', 2); L(p.tp1, '#26a69a', 'TP1', 3); L(p.tp2, '#26a69a', 'TP2', 0);
+    }
+    const t0 = DATA.candles.length ? DATA.candles[0][0] : 0, mk = [];
+    (b.trades || []).forEach(t => {
+      if (t.t_in && t.t_in >= t0) mk.push({ time: Math.floor(t.t_in / 9e5) * 900, position: t.kierunek === 'long' ? 'belowBar' : 'aboveBar', color: '#4c8dff', shape: t.kierunek === 'long' ? 'arrowUp' : 'arrowDown', text: 'wejście' });
+      if (t.t_out && t.t_out >= t0) mk.push({ time: Math.floor(t.t_out / 9e5) * 900, position: 'inBar', color: t.wynik_R_netto > 0 ? '#26a69a' : '#ef5350', shape: 'circle', text: sgn(t.wynik_R_netto) + 'R' });
+    });
+    if (p && p.entry_t >= t0) mk.push({ time: Math.floor(p.entry_t / 9e5) * 900, position: p.d > 0 ? 'belowBar' : 'aboveBar', color: '#4c8dff', shape: p.d > 0 ? 'arrowUp' : 'arrowDown', text: 'wejście' });
+    s.setMarkers(mk.sort((a, b) => a.time - b.time)); chart.timeScale().fitContent();
+  }
+  function account(b) {
+    if (!b.has_state) { kv($('acc'), []); $('eq').replaceChildren(); return; }
+    const ch = (b.equity - b.account_start) / b.account_start * 100;
+    kv($('acc'), [['Konto', fmt(b.equity) + ' USDT'], ['Start', fmt(b.account_start) + ' USDT'], ['Zmiana', sgn(ch, 1) + '%', ch >= 0 ? 'up' : 'dn'], ['Transakcji', String(b.n_trades)],
+      ['Cel / TP1', 'TP2 ' + b.tp2_r + 'R' + (b.tp1_r ? ' · TP1 ' + b.tp1_r + 'R' : '')], ['Prowadzenie', b.after === 'trail_h1' ? 'stop za swingiem H1 po TP1' : 'stop zostaje']]);
+    const root = $('eq'); root.replaceChildren();
+    if ((b.equity_curve || []).length < 2) { root.append(el('div', 'mut', 'Krzywa konta pojawi się po pierwszej zamkniętej transakcji.')); return; }
+    eqChart = LightweightCharts.createChart(root, { layout: { background: { color: '#151a21' }, textColor: '#8b94a1' }, grid: { vertLines: { color: '#1d242e' }, horzLines: { color: '#1d242e' } },
+      rightPriceScale: { borderColor: '#262d38' }, timeScale: { borderColor: '#262d38' }, width: root.clientWidth, height: 150 });
+    const l = eqChart.addLineSeries({ color: '#4c8dff', lineWidth: 2 }); const seen = new Set();
+    l.setData(b.equity_curve.map(x => ({ time: Math.floor(x[0] / 1000), value: x[1] })).filter(x => !seen.has(x.time) && seen.add(x.time)).sort((a, b) => a.time - b.time)); eqChart.timeScale().fitContent();
+  }
+  function events(b) {
+    const ul = $('ev'); ul.replaceChildren(); const skip = $('showSkip').checked;
+    const rows = (b.events || []).filter(e => skip || !['pominięte_trend', 'przegapione'].includes(e.type)).slice().reverse();
+    rows.forEach(e => { const li = el('li', 'ev'); const c = /zamkni|stop|błąd/.test(e.type) ? 'dn' : /wejście|TP/.test(e.type) ? 'up' : ''; li.append(el('time', '', e.ts.slice(5)), el('b', c, e.type), el('span', '', e.info)); ul.append(li); });
+    if (!rows.length) ul.append(el('li', 'mut', 'brak zdarzeń'));
+  }
+  function trades(b) {
+    table($('tr'), ['Wejście', 'Kier.', 'Ocena', 'Wynik R', 'USDT', 'Przyczyna', 'Rodzaj'], (b.trades || []).slice().reverse().map(t => [t.wejscie, t.kierunek, t.ocena,
+      { t: sgn(t.wynik_R_netto), cls: t.wynik_R_netto >= 0 ? 'up' : 'dn' }, sgn(t.wynik_usdt), String(t.przyczyna).replace(/_/g, ' '), t.rodzaj]));
+    const ca = Object.entries(b.causes || {}); table($('ca'), ['Przyczyna', 'N', 'Średnio R'], ca.map(([k, v]) => [k.replace(/_/g, ' '), v.n, { t: sgn(v.avg_r), cls: v.avg_r >= 0 ? 'up' : 'dn' }]));
+    $('lessons').textContent = (b.lessons || '') + (b.lessons && b.lessons_auto ? '\n\n' : '') + (b.lessons_auto || '');
+  }
+  function advice(b) {
+    table($('ad'), ['Świeca', 'Cena', 'Delta (zgodna)', 'Wolumen BTC', 'OI', 'Funding', 'MFE/MAE'], (b.advice || []).slice().reverse().map(a => [a.bar ? a.bar.slice(5) : '', fmt(a.close, 1),
+      { t: a.delta_pct == null ? '–' : sgn(a.delta_pct, 1) + '%', cls: a.delta_pct < 0 ? 'dn' : 'up' }, fmt(a.vol_btc, 0), fmt(a.oi, 0), a.funding == null ? '–' : (a.funding * 100).toFixed(4) + '%', sgn(a.mfe_r) + '/-' + fmt(a.mae_r)]));
+  }
+  function sys(b) {
+    const st = DATA.status || {};
+    kv($('sys'), [['Ostatni przebieg bota', b.last_run ? when(b.last_run) + ' (' + ago(b.last_run) + ')' : '–'], ['Ostatnia świeca M15', when(st.last_m15)], ['Absorpcja policzona dla', (st.absorb || 0) + ' świec'],
+      ['Do policzenia', String(st.pending == null ? '–' : st.pending)], ['Źródło transakcji', st.source || '–'], ['Błędy w ostatniej godzinie', String(b.errors_1h || 0), b.errors_1h ? 'dn' : '']]);
+  }
+  function render() {
+    health(); tabs(); const b = DATA.bots.find(x => x.name === CUR); if (!b) return;
+    position(b); mainChart(b); account(b); events(b); trades(b); advice(b); sys(b);
+    $('foot').textContent = (b.opis || '') + ' · dane z ' + when(DATA.generated_at) + ' (czas Warszawy), odświeżanie co minutę · tylko podgląd, panel niczego nie wysyła. Wyniki z papierowego testu w przód, nie dowód skuteczności.';
+  }
+  $('showSkip').onchange = () => { const b = DATA && DATA.bots.find(x => x.name === CUR); if (b) events(b); };
+  window.addEventListener('resize', () => { if (DATA) render(); });
+  load(); setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>

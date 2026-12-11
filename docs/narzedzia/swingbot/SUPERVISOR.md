@@ -2,7 +2,7 @@
 
 Bot wchodzi i prowadzi pozycję mechanicznie według `configs/*.json`. Nadzorca (Claude) przegląda stan, może dać botowi polecenie i po każdej transakcji zapisuje wnioski. Tylko papier: ani bot, ani nadzorca nie składają prawdziwych zleceń i nie dostają kluczy API.
 
-## Co nadzorca widzi (katalog `out_swingbot/<bot>/`)
+## Co nadzorca widzi (katalog `out_swingbot/<bot>/`; w GitHub Actions ten sam układ w gałęzi `swingbot-data`, a skrót w `panel.json` i na stronie panelu)
 - `state.json`: konto, otwarta pozycja (wejście, stop, cel, MFE/MAE w R), pauza.
 - `events.jsonl`: każde zdarzenie (wejście, TP1, przesunięcie stopu, zamknięcie, pominięte, przegapione, polecenia nadzorcy).
 - `advice.jsonl`: co 15 minut przy otwartej pozycji: przepływ zleceń (delta zgodna z pozycją w % wolumenu świecy), open interest, funding, MFE/MAE. Tylko doradcze.
@@ -15,7 +15,7 @@ Bot wchodzi i prowadzi pozycję mechanicznie według `configs/*.json`. Nadzorca 
 3. Czy stało się coś, czego reguły nie przewidują (wiadomość, awaria danych, luka cenowa)?
 4. Decyzja: nic nie robię (domyślnie), albo polecenie z listy niżej, z uzasadnieniem zapisanym w polu `reason`.
 
-## Polecenia (`out_swingbot/<bot>/overrides.json`)
+## Polecenia (`out_swingbot/<bot>/overrides.json`; na GitHubie plik w gałęzi `swingbot-data`, którą bot nadpisuje co kilka minut, więc polecenie trzeba dopisać i wypchnąć między jego przebiegami albo przez dodatkowy mechanizm; do ustalenia z użytkownikiem)
 ```json
 {"actions": [
   {"id": "2026-12-12-01", "type": "veto_entry", "until_ts": 1765500000000, "reason": "..."},

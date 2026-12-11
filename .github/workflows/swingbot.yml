@@ -1,0 +1,38 @@
+name: swingbot
+
+# Papierowy bot BTC (docs/narzedzia/swingbot). Tylko publiczne dane Bitget, żadnych kluczy ani sekretów, żadnych zleceń.
+# Zadanie trwa ok. 20 minut i w środku sprawdza rynek co 2 minuty; kolejne rusza zaraz po poprzednim (jedno naraz).
+# Stan i panel.json trafiają do gałęzi swingbot-data (jeden commit, nadpisywany). Podgląd: https://igortwojstolarz-pixel.github.io/bot-tradingowy/swingbot/
+# Harmonogram działa dopiero po scaleniu tego pliku do gałęzi main. Wyłączenie: Actions -> swingbot -> menu (...) -> Disable workflow.
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: swingbot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bot:
+    if: github.repository == 'igortwojstolarz-pixel/bot-tradingowy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas pyarrow zstandard
+      - name: Tożsamość commitów danych
+        run: |
+          git config user.name "swingbot"
+          git config user.email "swingbot@users.noreply.github.com"
+      - name: Bot (pętla ok. 19 minut)
+        run: bash docs/narzedzia/swingbot/gh_run.sh
