@@ -4,6 +4,7 @@ import numpy as np
 
 H = 3600000
 MIN15 = 900000
+MIN5 = 300000
 
 # ------------------------------------------------------------------ świece
 def arrays(rows):
@@ -80,7 +81,7 @@ def trend_fn_from_h1(s1):
     return f
 
 # ------------------------------------------------------------------ wyzwolenia CHoCH M15
-def triggers(m, ev, trend, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05, j_from=60, next_open=None, life=5760, window=8, lookback=16, tfset=('h1', 'h4')):
+def triggers(m, ev, trend, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05, j_from=60, next_open=None, life=5760, window=8, lookback=16, tfset=('h1', 'h4'), step=MIN15):
     """Odtwarza strefy i dotknięcia od początku podanych świec M15 i zwraca WSZYSTKIE wyzwolenia (bez ograniczenia jednej pozycji):
     zamknięcie M15 poza ostatnim zatwierdzonym fraktalem M15 (w = 2, z ostatnich 16 świec) w ciągu 8 świec od dotknięcia strefy + potwierdzenie
     (wolumen >= 2x MA20 albo świeca impulsowa). Wejście na otwarciu następnej świecy (dla ostatniej świecy: next_open). Stop: skrajność od dotknięcia ('low') albo dalszy brzeg strefy ('zone')."""
@@ -122,7 +123,7 @@ def triggers(m, ev, trend, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05, j_
                 if not (spike or imp): continue
                 z['trig'] = True
                 if j + 1 < n: ent = O[j + 1]; t_ent = int(T[j + 1])
-                elif next_open is not None: ent = float(next_open); t_ent = int(T[j] + MIN15)
+                elif next_open is not None: ent = float(next_open); t_ent = int(T[j] + step)
                 else: continue
                 base = z['ext'] if stop_mode == 'low' else (min(z['ext'], z['bot']) if d > 0 else max(z['ext'], z['top']))
                 stop = base * (1 - buf) if d > 0 else base * (1 + buf); risk = (ent - stop) * d
@@ -130,7 +131,7 @@ def triggers(m, ev, trend, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05, j_
                 opp = [((w['bot'] - ent) if d > 0 else (ent - w['top'])) / risk for w in act if w['typ'] == ('R' if d > 0 else 'G') and (((w['bot'] - ent) if d > 0 else (ent - w['top'])) > 0)]
                 zi = z['info']; tr_up = trend(t_ent)
                 out.append(dict(j=j, t=t_ent, d=d, tf=z['tf'], trend=int(tr_up == (d > 0)) if tr_up is not None else None, entry=float(ent), stop=float(stop), risk=risk / ent,
-                                width=(z['top'] - z['bot']) / ent, ab=zi['ab'], share=zi['share'], srcrv=zi['rv'], age_h=(j - z['born']) / 4.0, nt=z['nt'],
+                                width=(z['top'] - z['bot']) / ent, ab=zi['ab'], share=zi['share'], srcrv=zi['rv'], age_h=(j - z['born']) * step / H, nt=z['nt'],
                                 pen=((z['top'] - z['ext']) if d > 0 else (z['ext'] - z['bot'])) / max(z['top'] - z['bot'], 1e-9), wait=j - z['start'], vrat=float(V[j] / vma[j]),
                                 body=body / max(rng, 1e-9), rngatr=float(rng / atr[j]), spike=int(spike), imp=int(imp), lvdist=((C[j] - lv) * d) / risk,
                                 room=min(10.0, min(opp)) if opp else 10.0, hour=int((t_ent // H) % 24), dow=int((t_ent // 86400000 + 3) % 7), zbot=z['bot'], ztop=z['top']))
