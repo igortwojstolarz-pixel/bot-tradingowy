@@ -1,0 +1,40 @@
+kombinacji 192 czas 5 s
+
+== SPECYFIKACJA WĘŻA v4 (bufor 0,1%, TP 2R, każdy retest): wszystkie zbiory, z filtrem EMA50 H4 i bez
+SW (swing H4)                  trend=bez bufor=0.1% tp2  każdy   | cała N 7878 -0.151R t-6.1 w 32% | 2025 N 4156 -0.165R t-4.5 w 31% | 2026 N 3722 -0.135R t-4.0 w 33%
+SW (swing H4)                  trend=z bufor=0.1% tp2  każdy   | cała N 3002 -0.128R t-3.2 w 33% | 2025 N 1489 -0.125R t-2.4 w 33% | 2026 N 1513 -0.130R t-2.1 w 33%
+SW + RV≥2 (swing wolumenowy)   trend=bez bufor=0.1% tp2  każdy   | cała N 2262 -0.187R t-4.6 w 30% | 2025 N 1050 -0.197R t-3.0 w 30% | 2026 N 1212 -0.178R t-3.5 w 31%
+SW + RV≥2 (swing wolumenowy)   trend=z bufor=0.1% tp2  każdy   | cała N  443 -0.237R t-3.2 w 29% | 2025 N  209 -0.197R t-2.0 w 31% | 2026 N  234 -0.272R t-2.5 w 28%
+POI (strefa jak we wskaźniku)  trend=bez bufor=0.1% tp2  każdy   | cała N 8278 -0.169R t-8.0 w 32% | 2025 N 4285 -0.172R t-5.1 w 32% | 2026 N 3993 -0.166R t-6.7 w 32%
+POI (strefa jak we wskaźniku)  trend=z bufor=0.1% tp2  każdy   | cała N 4115 -0.122R t-3.9 w 34% | 2025 N 2136 -0.148R t-3.6 w 33% | 2026 N 1979 -0.095R t-2.0 w 35%
+POI ×2+ (połączone)            trend=bez bufor=0.1% tp2  każdy   | cała N 1461 -0.226R t-5.2 w 29% | 2025 N  675 -0.176R t-2.4 w 31% | 2026 N  786 -0.270R t-5.6 w 28%
+POI ×2+ (połączone)            trend=z bufor=0.1% tp2  każdy   | cała N  415 -0.097R t-1.2 w 34% | 2025 N  215 -0.087R t-0.7 w 34% | 2026 N  200 -0.108R t-1.1 w 34%
+POI z RV≥3                     trend=bez bufor=0.1% tp2  każdy   | cała N 4026 -0.166R t-6.1 w 32% | 2025 N 2063 -0.123R t-3.2 w 33% | 2026 N 1963 -0.212R t-5.8 w 31%
+POI z RV≥3                     trend=z bufor=0.1% tp2  każdy   | cała N 1780 -0.096R t-2.2 w 35% | 2025 N  929 -0.118R t-2.0 w 34% | 2026 N  851 -0.073R t-1.2 w 36%
+SW ∩ POI (nakładają się)       trend=bez bufor=0.1% tp2  każdy   | cała N 2085 -0.186R t-4.3 w 30% | 2025 N 1002 -0.210R t-3.2 w 30% | 2026 N 1083 -0.164R t-2.9 w 31%
+SW ∩ POI (nakładają się)       trend=z bufor=0.1% tp2  każdy   | cała N  479 -0.151R t-2.1 w 32% | 2025 N  229 -0.167R t-1.5 w 31% | 2026 N  250 -0.136R t-1.4 w 32%
+SW+RV ∩ POI                    trend=bez bufor=0.1% tp2  każdy   | cała N 1112 -0.210R t-4.1 w 29% | 2025 N  545 -0.216R t-2.9 w 29% | 2026 N  567 -0.204R t-2.8 w 30%
+SW+RV ∩ POI                    trend=z bufor=0.1% tp2  każdy   | cała N  195 -0.228R t-2.1 w 29% | 2025 N  106 -0.187R t-1.2 w 31% | 2026 N   89 -0.275R t-1.8 w 27%
+dowolna strefa (baza)          trend=bez bufor=0.1% tp2  każdy   | cała N11659 -0.158R t-7.8 w 32% | 2025 N 6272 -0.165R t-5.6 w 32% | 2026 N 5387 -0.149R t-5.5 w 33%
+dowolna strefa (baza)          trend=z bufor=0.1% tp2  każdy   | cała N 5992 -0.119R t-3.9 w 34% | 2025 N 3099 -0.125R t-3.1 w 34% | 2026 N 2893 -0.113R t-2.4 w 34%
+
+== TOP 12 wg 2025 (N 2025 >= 400), wynik 2026 obok:
+SW (swing H4)                  trend=z bufor=0.5% tp3  1.retest | cała N 1904 -0.086R t-1.4 w 26% | 2025 N  955 -0.080R t-1.0 w 26% | 2026 N  949 -0.093R t-1.0 w 26%
+dowolna strefa (baza)          trend=z bufor=0.5% tp3  każdy   | cała N 4769 -0.067R t-1.4 w 26% | 2025 N 2535 -0.093R t-1.5 w 25% | 2026 N 2234 -0.038R t-0.5 w 27%
+SW (swing H4)                  trend=z bufor=0.5% tp3  każdy   | cała N 2521 -0.078R t-1.4 w 26% | 2025 N 1283 -0.100R t-1.4 w 25% | 2026 N 1238 -0.055R t-0.6 w 27%
+SW (swing H4)                  trend=z bufor=0.5% half każdy   | cała N 2978 -0.117R t-3.6 w 50% | 2025 N 1485 -0.111R t-3.2 w 51% | 2026 N 1493 -0.122R t-2.3 w 49%
+dowolna strefa (baza)          trend=z bufor=0.5% tp2  każdy   | cała N 5360 -0.092R t-2.5 w 34% | 2025 N 2813 -0.112R t-2.2 w 33% | 2026 N 2547 -0.069R t-1.3 w 35%
+dowolna strefa (baza)          trend=z bufor=0.5% tp3  1.retest | cała N 3754 -0.084R t-1.7 w 26% | 2025 N 1979 -0.116R t-1.8 w 25% | 2026 N 1775 -0.048R t-0.6 w 27%
+POI z RV≥3                     trend=z bufor=0.1% tp2  każdy   | cała N 1780 -0.096R t-2.2 w 35% | 2025 N  929 -0.118R t-2.0 w 34% | 2026 N  851 -0.073R t-1.2 w 36%
+SW (swing H4)                  trend=z bufor=0.5% half 1.retest | cała N 2081 -0.136R t-3.9 w 49% | 2025 N 1035 -0.118R t-3.1 w 51% | 2026 N 1046 -0.153R t-2.7 w 48%
+POI z RV≥3                     trend=bez bufor=0.5% tp2  każdy   | cała N 3650 -0.160R t-5.9 w 31% | 2025 N 1898 -0.119R t-3.1 w 33% | 2026 N 1752 -0.205R t-5.3 w 30%
+SW (swing H4)                  trend=z bufor=0.1% tp3  1.retest | cała N 2039 -0.129R t-2.2 w 25% | 2025 N 1005 -0.122R t-1.5 w 26% | 2026 N 1034 -0.136R t-1.6 w 25%
+POI z RV≥3                     trend=bez bufor=0.1% tp2  każdy   | cała N 4026 -0.166R t-6.1 w 32% | 2025 N 2063 -0.123R t-3.2 w 33% | 2026 N 1963 -0.212R t-5.8 w 31%
+SW (swing H4)                  trend=z bufor=0.5% tp2  każdy   | cała N 2731 -0.107R t-2.4 w 33% | 2025 N 1370 -0.123R t-2.1 w 33% | 2026 N 1361 -0.090R t-1.4 w 34%
+
+== NAJGORSZE 5 wg 2025:
+SW ∩ POI (nakładają się)       trend=bez bufor=0.1% half 1.retest | cała N 1311 -0.268R t-7.6 w 44% | 2025 N  613 -0.316R t-5.9 w 42% | 2026 N  698 -0.225R t-4.8 w 46%
+SW ∩ POI (nakładają się)       trend=bez bufor=0.1% tp3  1.retest | cała N 1234 -0.260R t-4.4 w 22% | 2025 N  583 -0.304R t-3.3 w 20% | 2026 N  651 -0.220R t-2.9 w 23%
+SW ∩ POI (nakładają się)       trend=bez bufor=0.5% half 1.retest | cała N 1254 -0.254R t-6.7 w 43% | 2025 N  590 -0.296R t-5.1 w 40% | 2026 N  664 -0.217R t-4.4 w 45%
+SW ∩ POI (nakładają się)       trend=bez bufor=0.1% tp2  1.retest | cała N 1294 -0.248R t-4.7 w 28% | 2025 N  609 -0.295R t-3.7 w 27% | 2026 N  685 -0.206R t-3.0 w 30%
+SW + RV≥2 (swing wolumenowy)   trend=bez bufor=0.1% half 1.retest | cała N 1347 -0.282R t-8.7 w 44% | 2025 N  593 -0.283R t-4.9 w 45% | 2026 N  754 -0.281R t-7.8 w 43%
