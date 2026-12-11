@@ -63,7 +63,7 @@ def block(name, rows, ctrl):
 
 def line(rows, ctrl, tp=2.0, fee=0.0012):
     s = stats(rows, tp, fee); g = stats(rows, tp, 0.0); c = stats(ctrl, tp, 0.0)
-    return f"N {s['n']:4d} | trafione {g['win']:4.1f}% (kontrola {c['win']:4.1f}%) | brutto {g['gross']:+.3f}R (kontrola {c['gross']:+.3f}R, różnica {g['gross'] - c['gross']:+.3f}R) | netto 0,12% {s['net']:+.3f}R"
+    return f"N {s['n']:4d} | trafione {g['win']:4.1f}% (kontrola {c['win']:4.1f}%) | brutto {g['gross']:+.3f}R (kontrola {c['gross']:+.3f}R, różnica {g['gross'] - c['gross']:+.3f}R) | netto {fee * 100:.2f}% {s['net']:+.3f}R"
 
 def fp_reference(wd, fpp, m15, s1):
     """odniesienie: wejścia swingowe (strefy H1/H4 z absorpcją >= 700 BTC, CHoCH M15) ocenione tą samą miarą (ścieżka M15, cele w R, kontrola losowa)"""

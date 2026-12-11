@@ -35,7 +35,7 @@ Wyniki botów nie są dowodem skuteczności: wszystkie liczby w badaniach pochod
 ## Wersja scalpingowa M15/M5 (badanie, bez bota na żywo)
 - Kod: `scalp.py` (strefy z M15: fraktal z wolumenem RV >= 2, bez absorpcji, bo transakcji z kwadransów nie ma dla całego roku; wyzwolenie CHoCH na M5 przez ten sam `engine.triggers` z parametrem `step`) i `replay_scalp.py` (ocena każdego wyzwolenia osobno + losowa kontrola o tym samym kierunku i ryzyku). Wynik: `result_swingbot_scalp.txt`.
 - BTC, 20.12.2025-11.12.2026: 640 wejść (ok. 55 miesięcznie), mediana ryzyka 0,49% ceny, więc koszt 0,18% to 0,36R na transakcję. Jakość wejść: trafienie celu 2R 18,9% przy 21,1% w losowej kontroli, brutto -0,05R (kontrola +0,01R). Z trendem H4 (N 296) brutto -0,03R wobec +0,03R. Netto po kosztach we wszystkich 12 ustawieniach -0,21...-0,36R. Wejścia nie są lepsze od losowych, a koszty zjadają ok. 0,3R na transakcję.
-- Odniesienie na tej samej mierze: wejścia swingowe (strefy H1/H4 z absorpcją, CHoCH M15) wszystkie N 560 brutto +0,07R przy celu 2R (kontrola +0,02R); z trendem H4 N 147 brutto +0,27R wobec +0,03R kontroli, netto po 0,12% +0,07R przy 2R (to dane, z których wybrano reguły, więc wynik zawyżony).
+- Odniesienie na tej samej mierze: wejścia swingowe (strefy H1/H4 z absorpcją, CHoCH M15) wszystkie N 560 brutto +0,07R przy celu 2R (kontrola +0,02R); z trendem H4 N 147 brutto +0,27R wobec +0,03R kontroli, netto po 0,18% +0,07R przy 2R (to dane, z których wybrano reguły, więc wynik zawyżony).
 - Nie sprawdzono: wyzwalacz M1 (dane minutowe pobrane tylko częściowo), strefy M15 z absorpcją z transakcji.
 
 ## Prowadzenie pozycji na świecach M1
