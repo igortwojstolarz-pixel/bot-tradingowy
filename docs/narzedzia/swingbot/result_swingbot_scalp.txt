@@ -1,0 +1,56 @@
+M15 34224 świec, M5 102685 świec (2025-12-20 - 2026-12-11), stref M15: 1809
+wyzwoleń M5: 640 (z trendem H4: 296, długich 320, krótkich 320); ok. 55 miesięcznie
+
+== wszystkie wyzwolenia: N 640, mediana ryzyka 0.49% ceny, koszt 0,18% = 0.36R na transakcję
+ cel 1.0R (próg opłacalności 50.0%): trafione 39.1% | brutto -0.069R (kontrola losowa +0.011R, 41.4%) | netto 0,12% -0.338R (t -9.1) | netto 0,18% -0.473R | połowy netto 0,12%: I -0.33R (N 320), II -0.34R (N 320)
+ cel 1.5R (próg opłacalności 40.0%): trafione 27.5% | brutto -0.047R (kontrola losowa +0.018R, 29.5%) | netto 0,12% -0.316R (t -7.3) | netto 0,18% -0.451R | połowy netto 0,12%: I -0.28R (N 320), II -0.35R (N 320)
+ cel 2.0R (próg opłacalności 33.3%): trafione 18.9% | brutto -0.052R (kontrola losowa +0.013R, 21.1%) | netto 0,12% -0.322R (t -6.9) | netto 0,18% -0.456R | połowy netto 0,12%: I -0.26R (N 320), II -0.39R (N 320)
+ cel 3.0R (próg opłacalności 25.0%): trafione 10.0% | brutto -0.058R (kontrola losowa +0.018R, 11.9%) | netto 0,12% -0.328R (t -6.3) | netto 0,18% -0.463R | połowy netto 0,12%: I -0.24R (N 320), II -0.42R (N 320)
+
+== tylko zgodne z trendem H4: N 296, mediana ryzyka 0.48% ceny, koszt 0,18% = 0.38R na transakcję
+ cel 1.0R (próg opłacalności 50.0%): trafione 40.9% | brutto -0.033R (kontrola losowa +0.035R, 42.7%) | netto 0,12% -0.306R (t -5.6) | netto 0,18% -0.442R | połowy netto 0,12%: I -0.32R (N 154), II -0.29R (N 142)
+ cel 1.5R (próg opłacalności 40.0%): trafione 30.1% | brutto +0.007R (kontrola losowa +0.036R, 30.4%) | netto 0,12% -0.266R (t -4.2) | netto 0,18% -0.402R | połowy netto 0,12%: I -0.29R (N 154), II -0.24R (N 142)
+ cel 2.0R (próg opłacalności 33.3%): trafione 19.3% | brutto -0.032R (kontrola losowa +0.031R, 21.8%) | netto 0,12% -0.305R (t -4.5) | netto 0,18% -0.442R | połowy netto 0,12%: I -0.31R (N 154), II -0.30R (N 142)
+ cel 3.0R (próg opłacalności 25.0%): trafione 11.8% | brutto +0.004R (kontrola losowa +0.038R, 12.1%) | netto 0,12% -0.269R (t -3.4) | netto 0,18% -0.405R | połowy netto 0,12%: I -0.22R (N 154), II -0.32R (N 142)
+
+== tylko przeciw trendowi H4: N 344, mediana ryzyka 0.51% ceny, koszt 0,18% = 0.35R na transakcję
+ cel 1.0R (próg opłacalności 50.0%): trafione 37.5% | brutto -0.100R (kontrola losowa -0.010R, 40.2%) | netto 0,12% -0.366R (t -7.2) | netto 0,18% -0.500R | połowy netto 0,12%: I -0.35R (N 166), II -0.39R (N 178)
+ cel 1.5R (próg opłacalności 40.0%): trafione 25.3% | brutto -0.093R (kontrola losowa +0.002R, 28.8%) | netto 0,12% -0.360R (t -6.2) | netto 0,18% -0.493R | połowy netto 0,12%: I -0.27R (N 166), II -0.44R (N 178)
+ cel 2.0R (próg opłacalności 33.3%): trafione 18.6% | brutto -0.069R (kontrola losowa -0.003R, 20.6%) | netto 0,12% -0.336R (t -5.2) | netto 0,18% -0.469R | połowy netto 0,12%: I -0.21R (N 166), II -0.46R (N 178)
+ cel 3.0R (próg opłacalności 25.0%): trafione  8.4% | brutto -0.112R (kontrola losowa +0.001R, 11.7%) | netto 0,12% -0.379R (t -5.5) | netto 0,18% -0.512R | połowy netto 0,12%: I -0.26R (N 166), II -0.49R (N 178)
+
+== wrażliwość na parametry (cel 2R, koszt 0,12%; wszystkie ustawienia z góry, bez wyboru najlepszego) ==
+ RV>=2 okno  6 świec M5, CHoCH z 12 świec, stop low : N  582 | trafione 19.2% (kontrola 20.5%) | brutto -0.082R (kontrola -0.022R, różnica -0.060R) | netto 0.12% -0.362R
+                                                          z trendem H4: N  266 | trafione 20.7% (kontrola 21.4%) | brutto -0.032R (kontrola -0.007R, różnica -0.024R) | netto 0.12% -0.315R
+ RV>=2 okno  6 świec M5, CHoCH z 12 świec, stop zone: N  473 | trafione 15.6% (kontrola 19.0%) | brutto -0.073R (kontrola +0.019R, różnica -0.093R) | netto 0.12% -0.310R
+                                                          z trendem H4: N  225 | trafione 17.3% (kontrola 19.5%) | brutto +0.000R (kontrola +0.028R, różnica -0.028R) | netto 0.12% -0.234R
+ RV>=2 okno 12 świec M5, CHoCH z 24 świec, stop low : N  640 | trafione 18.9% (kontrola 21.1%) | brutto -0.052R (kontrola +0.013R, różnica -0.065R) | netto 0.12% -0.322R
+                                                          z trendem H4: N  296 | trafione 19.3% (kontrola 21.8%) | brutto -0.032R (kontrola +0.031R, różnica -0.063R) | netto 0.12% -0.305R
+ RV>=2 okno 12 świec M5, CHoCH z 24 świec, stop zone: N  532 | trafione 15.2% (kontrola 18.6%) | brutto -0.066R (kontrola +0.006R, różnica -0.071R) | netto 0.12% -0.296R
+                                                          z trendem H4: N  258 | trafione 15.5% (kontrola 18.5%) | brutto -0.028R (kontrola +0.005R, różnica -0.033R) | netto 0.12% -0.259R
+ RV>=2 okno 24 świec M5, CHoCH z 48 świec, stop low : N  667 | trafione 18.3% (kontrola 20.2%) | brutto -0.061R (kontrola +0.005R, różnica -0.066R) | netto 0.12% -0.322R
+                                                          z trendem H4: N  311 | trafione 19.6% (kontrola 20.3%) | brutto -0.023R (kontrola +0.012R, różnica -0.035R) | netto 0.12% -0.287R
+ RV>=2 okno 24 świec M5, CHoCH z 48 świec, stop zone: N  557 | trafione 14.7% (kontrola 18.2%) | brutto -0.071R (kontrola +0.012R, różnica -0.084R) | netto 0.12% -0.298R
+                                                          z trendem H4: N  270 | trafione 15.9% (kontrola 18.4%) | brutto -0.015R (kontrola +0.029R, różnica -0.044R) | netto 0.12% -0.241R
+ RV>=3 okno  6 świec M5, CHoCH z 12 świec, stop low : N  356 | trafione 19.4% (kontrola 19.9%) | brutto -0.015R (kontrola -0.034R, różnica +0.019R) | netto 0.12% -0.290R
+                                                          z trendem H4: N  158 | trafione 19.6% (kontrola 20.0%) | brutto +0.014R (kontrola -0.043R, różnica +0.058R) | netto 0.12% -0.264R
+ RV>=3 okno  6 świec M5, CHoCH z 12 świec, stop zone: N  281 | trafione 14.9% (kontrola 18.1%) | brutto -0.019R (kontrola -0.005R, różnica -0.014R) | netto 0.12% -0.249R
+                                                          z trendem H4: N  129 | trafione 14.0% (kontrola 19.3%) | brutto -0.032R (kontrola +0.029R, różnica -0.061R) | netto 0.12% -0.263R
+ RV>=3 okno 12 świec M5, CHoCH z 24 świec, stop low : N  382 | trafione 19.4% (kontrola 20.4%) | brutto +0.012R (kontrola -0.012R, różnica +0.024R) | netto 0.12% -0.255R
+                                                          z trendem H4: N  169 | trafione 20.1% (kontrola 21.4%) | brutto +0.058R (kontrola -0.018R, różnica +0.076R) | netto 0.12% -0.219R
+ RV>=3 okno 12 świec M5, CHoCH z 24 świec, stop zone: N  308 | trafione 14.6% (kontrola 17.8%) | brutto -0.009R (kontrola -0.015R, różnica +0.006R) | netto 0.12% -0.236R
+                                                          z trendem H4: N  143 | trafione 12.6% (kontrola 17.9%) | brutto -0.045R (kontrola -0.008R, różnica -0.037R) | netto 0.12% -0.275R
+ RV>=3 okno 24 świec M5, CHoCH z 48 świec, stop low : N  386 | trafione 18.9% (kontrola 19.8%) | brutto +0.012R (kontrola -0.000R, różnica +0.012R) | netto 0.12% -0.245R
+                                                          z trendem H4: N  169 | trafione 20.1% (kontrola 20.7%) | brutto +0.055R (kontrola -0.013R, różnica +0.068R) | netto 0.12% -0.212R
+ RV>=3 okno 24 świec M5, CHoCH z 48 świec, stop zone: N  310 | trafione 14.5% (kontrola 17.7%) | brutto -0.023R (kontrola -0.005R, różnica -0.017R) | netto 0.12% -0.246R
+                                                          z trendem H4: N  143 | trafione 12.6% (kontrola 17.8%) | brutto -0.059R (kontrola -0.013R, różnica -0.047R) | netto 0.12% -0.287R
+
+== odniesienie: wejścia swingowe (strefy H1/H4 z absorpcją, CHoCH M15, ścieżka M15, do 10 dób), ta sama miara ==
+ cel 1.0R wszystkie: N  560 | trafione 50.9% (kontrola 50.7%) | brutto +0.018R (kontrola +0.015R, różnica +0.003R) | netto 0.18% -0.171R
+              z trendem H4: N  147 | trafione 56.5% (kontrola 51.6%) | brutto +0.129R (kontrola +0.035R, różnica +0.094R) | netto 0.18% -0.069R
+ cel 1.5R wszystkie: N  560 | trafione 40.5% (kontrola 40.3%) | brutto +0.013R (kontrola +0.014R, różnica -0.001R) | netto 0.18% -0.175R
+              z trendem H4: N  147 | trafione 44.9% (kontrola 40.7%) | brutto +0.122R (kontrola +0.021R, różnica +0.101R) | netto 0.18% -0.076R
+ cel 2.0R wszystkie: N  560 | trafione 35.7% (kontrola 33.3%) | brutto +0.071R (kontrola +0.016R, różnica +0.056R) | netto 0.18% -0.117R
+              z trendem H4: N  147 | trafione 42.2% (kontrola 34.3%) | brutto +0.265R (kontrola +0.033R, różnica +0.232R) | netto 0.18% +0.067R
+ cel 3.0R wszystkie: N  560 | trafione 25.0% (kontrola 23.8%) | brutto +0.010R (kontrola +0.001R, różnica +0.010R) | netto 0.18% -0.178R
+              z trendem H4: N  147 | trafione 29.9% (kontrola 24.5%) | brutto +0.197R (kontrola +0.001R, różnica +0.197R) | netto 0.18% -0.001R

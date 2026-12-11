@@ -11,11 +11,16 @@ VARIANTS = {
     'B  TP1 2R (50%) + cel 7R, stop zostaje': dict(tp1_r=2, tp2_r=7, after='orig'),
     'B2 TP1 2R (50%) + cel 7R, stop za swingiem H1': dict(tp1_r=2, tp2_r=7, after='trail_h1'),
     'B3 TP1 3R (50%) + cel 9R, stop za swingiem H1': dict(tp1_r=3, tp2_r=9, after='trail_h1'),
+    'D  od strefy do strefy, min 2R': dict(target='zone', min_room_r=2.0),
+    'D3 od strefy do strefy, min 3R': dict(target='zone', min_room_r=3.0),
+    'D1 od strefy do strefy, min 1,5R': dict(target='zone', min_room_r=1.5),
+    'D4 od strefy do strefy, min 2R, TP1 1R 50% + trailing': dict(target='zone', min_room_r=2.0, tp1_r=1, after='trail_h1'),
 }
 def simulate(cfg, trs, m15, s1, trend_only=True):
     T = m15['t']; bars_all = list(zip(T, m15['o'], m15['h'], m15['l'], m15['c'], m15['v'])); free = -1; out = []
     for x in sorted(trs, key=lambda x: x['j']):
         if x['j'] + 1 <= free or (trend_only and not x['trend']): continue
+        if not E.target_ok(cfg, x): continue
         pos = E.new_position(cfg, x, 1000.0)
         j0 = x['j'] + 1; bars = bars_all[j0:]
         k = 0

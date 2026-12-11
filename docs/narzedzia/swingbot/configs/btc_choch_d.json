@@ -1,0 +1,10 @@
+{
+  "name": "btc_choch_d",
+  "opis": "Te same wejścia; cel od strefy do strefy: krawędź najbliższej przeciwnej strefy z chwili wejścia (cel stały, stop zostaje), wejście tylko gdy ta strefa jest w zasięgu co najmniej 2R (R:R z procedury min. 1:2) i nie dalej niż 10R. Ustalone przy wejściu, bez zmian po drodze.",
+  "target": "zone",
+  "min_room_r": 2.0,
+  "tp1_r": null,
+  "after": "orig",
+  "abs_budget_s": 240,
+  "manage_tf": "1m"
+}

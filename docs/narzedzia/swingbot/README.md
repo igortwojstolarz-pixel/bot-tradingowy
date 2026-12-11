@@ -22,11 +22,21 @@ Tylko papier, publiczne dane Bitget, brak kluczy. Wiele botów w jednym procesie
 | `check_equivalence.py`, `replay.py` | zgodność silnika z badaniami i odtworzenie historii |
 | `check_m1.py` | porównanie prowadzenia pozycji po świecach M1 i M15 na losowych pozycjach z ostatnich dni (publiczne dane Bitget) |
 | `SUPERVISOR.md`, `commands/` | procedura nadzorcy i polecenia; na GitHubie polecenia leżą w `commands/<bot>.json` (gałąź `feat/skaner-patternow`) i są kopiowane do botów co krok |
-| `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1), `btc_choch_c` (TP1 1R 50% + trailing za swingiem H1, cel 20R) |
+| `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1), `btc_choch_c` (TP1 1R 50% + trailing za swingiem H1, cel 20R), `btc_choch_d` (od strefy do strefy: cel = krawędź najbliższej przeciwnej strefy z chwili wejścia, wejście tylko przy co najmniej 2R do niej i nie dalej niż 10R) |
 
 Pierwsze uruchomienie liczy absorpcję dla stref z okna (`zone_life_days`) i do tego czasu nie wchodzi w pozycje (`require_warm`). Wyzwolenia sprzed pierwszego przebiegu są traktowane jako historia. Spóźnione sygnały (powyżej `max_entry_lag_min`) są pomijane i zapisywane jako „przegapione”.
 
 Wyniki botów nie są dowodem skuteczności: wszystkie liczby w badaniach pochodzą z jednej próby BTC (27.12.2025–11.12.2026), z wyborem wariantów po obejrzeniu danych. Dopiero wynik w przód (bez zmian zasad) coś rozstrzyga.
+
+## Wariant d: od strefy do strefy
+- Cel ustalany raz, przy wejściu: krawędź najbliższej przeciwnej strefy (dla longa dół strefy podaży nad ceną, dla shorta góra strefy popytu pod ceną), stop jak w pozostałych wariantach, bez trailingu i bez TP1. Konfiguracja: `target: "zone"`, `min_room_r` (domyślnie 2). Gdy strefy docelowej nie ma w zasięgu 10R albo jest bliżej niż `min_room_r`, bot pomija wejście (zdarzenie `pominięte_miejsce`). Ocena A/B/C liczy +1 pkt, gdy cel jest w zasięgu co najmniej 3R.
+- Odtworzenie historii (`replay.py`, te same wyzwolenia, trend H4, koszty 0,18%): min 2R N 10, +0,55R netto (I połowa N 5 +1,63R, II połowa N 5 −0,53R); min 3R N 5, +1,06R; min 1,5R N 18, +0,38R (II połowa +0,10R); min 2R z TP1 1R i trailingiem N 11, +0,49R. To około jedno wejście na miesiąc, więc próba jest za mała na jakikolwiek wniosek (t ≤ +1,3). Wariant jest dodany, żeby zebrać dane w przód.
+
+## Wersja scalpingowa M15/M5 (badanie, bez bota na żywo)
+- Kod: `scalp.py` (strefy z M15: fraktal z wolumenem RV >= 2, bez absorpcji, bo transakcji z kwadransów nie ma dla całego roku; wyzwolenie CHoCH na M5 przez ten sam `engine.triggers` z parametrem `step`) i `replay_scalp.py` (ocena każdego wyzwolenia osobno + losowa kontrola o tym samym kierunku i ryzyku). Wynik: `result_swingbot_scalp.txt`.
+- BTC, 20.12.2025-11.12.2026: 640 wejść (ok. 55 miesięcznie), mediana ryzyka 0,49% ceny, więc koszt 0,18% to 0,36R na transakcję. Jakość wejść: trafienie celu 2R 18,9% przy 21,1% w losowej kontroli, brutto -0,05R (kontrola +0,01R). Z trendem H4 (N 296) brutto -0,03R wobec +0,03R. Netto po kosztach we wszystkich 12 ustawieniach -0,21...-0,36R. Wejścia nie są lepsze od losowych, a koszty zjadają ok. 0,3R na transakcję.
+- Odniesienie na tej samej mierze: wejścia swingowe (strefy H1/H4 z absorpcją, CHoCH M15) wszystkie N 560 brutto +0,07R przy celu 2R (kontrola +0,02R); z trendem H4 N 147 brutto +0,27R wobec +0,03R kontroli, netto po 0,18% +0,07R przy 2R (to dane, z których wybrano reguły, więc wynik zawyżony).
+- Nie sprawdzono: wyzwalacz M1 (dane minutowe pobrane tylko częściowo), strefy M15 z absorpcją z transakcji.
 
 ## Prowadzenie pozycji na świecach M1
 - Wejścia (strefa, CHoCH, potwierdzenie, cena otwarcia następnej świecy M15) zostają na M15, tak jak w badaniach. Otwartą pozycję bot prowadzi po zamkniętych świecach minutowych (`manage_tf: "1m"` w konfiguracji; domyślnie `m15`). Stop, TP1, TP2 i przesunięcie stopu za swingiem H1 zapisują się więc w dzienniku w ciągu minuty, a nie po zamknięciu świecy M15. Świece M1 są dociągane z API tylko przy otwartej pozycji (kilka sztuk na krok, bez zapisu na dysk).

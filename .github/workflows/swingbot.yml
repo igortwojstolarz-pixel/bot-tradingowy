@@ -46,7 +46,12 @@ jobs:
         run: |
           elapsed=$(( $(date +%s) - $(date -d "$STARTED" +%s) ))
           if [ "$elapsed" -ge 600 ]; then
-            gh workflow run swingbot.yml --ref main || echo "nie udało się uruchomić następnego przebiegu (harmonogram zadziała jako zapas)"
+            ok=0
+            for i in 1 2 3 4 5; do
+              if gh workflow run swingbot.yml --ref main; then ok=1; break; fi
+              echo "próba $i nieudana (np. chwilowy błąd GitHuba), ponawiam za 20 s"; sleep 20
+            done
+            [ "$ok" = 1 ] || echo "nie udało się uruchomić następnego przebiegu po 5 próbach (harmonogram zadziała jako zapas)"
           else
             echo "zadanie trwało tylko ${elapsed}s, więc następnego nie uruchamiam"
           fi
