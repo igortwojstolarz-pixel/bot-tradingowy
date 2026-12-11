@@ -1,0 +1,13 @@
+podzbiorów 1568
+>= 25% w OBU połowach (N>=15 w każdej): 22
+>= 30% w OBU połowach (N>=15 w każdej): 2
+>= 35% w OBU połowach (N>=15 w każdej): 0
+>=35% na całej próbie (N>=30): 2
+losowo (średnio): obie połowy >=25%: 10.266666666666667  >=30%: 0.7666666666666667  >=35%: 0.1  | cała próba >=35%: 1.3333333333333333
+najlepsze na całej próbie (N>=30):
+   trend=1 & lvdist<=med                         N72 38% | I: N40 45% | II: N32 28%
+   risk<=med & imp=0                             N36 36% | I: N16 50% | II: N20 25%
+   trend=1 & body<=med                           N78 33% | I: N47 40% | II: N31 23%
+   trend=1 & risk>med                            N60 33% | I: N27 48% | II: N33 21%
+   body<=med & eu=1                              N48 33% | I: N16 38% | II: N32 31%
+   imp=0 & zabs1<=med                            N49 33% | I: N21 33% | II: N28 32%

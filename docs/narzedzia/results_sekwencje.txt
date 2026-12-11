@@ -1,0 +1,106 @@
+SEKWENCJE ŚWIEC W OBIE STRONY: 5781 testów (warunki × 3 horyzonty × 8 interwałów); opłata 0,12%; Z = zielona, C = czerwona (ostatnia świeca po prawej)
+Próg Bonferroniego dla 5781 testów: |t| ≥ 4.4; przypadkiem |t| ≥ 3 oczekiwane ~16, |t| ≥ 4 ~0.3
+t > 0: po warunku cena rośnie (long), t < 0: spada (short). korekta = średni zwrot po warunku minus dryf pary; netto = zwrot kierunku efektu po opłacie (z dryfem).
+
+=== CZYSTE SEKWENCJE (bez filtrów): korekta % [t], dla h = 1 / 2 / 4 świece; odkrycie BTC/ETH/SOL | potwierdzenie inne pary ===
+
+-- 1m --
+Z    | odkrycie:   0.002% [  3.3]    0.001% [  0.9]   -0.001% [ -0.5] | potw.: —
+ZZ   | odkrycie:   0.001% [  1.5]   -0.000% [ -0.4]   -0.004% [ -2.0] | potw.: —
+ZZZ  | odkrycie:   0.001% [  1.1]   -0.002% [ -1.2]   -0.003% [ -1.3] | potw.: —
+C    | odkrycie:  -0.002% [ -3.5]   -0.001% [ -0.8]    0.001% [  0.6] | potw.: —
+CC   | odkrycie:  -0.000% [ -0.8]    0.001% [  0.8]    0.003% [  2.4] | potw.: —
+CCC  | odkrycie:   0.000% [  0.1]    0.002% [  1.9]    0.005% [  2.4] | potw.: —
+
+-- 5m --
+Z    | odkrycie:  -0.001% [ -1.3]   -0.002% [ -1.5]   -0.003% [ -1.0] | potw.: —
+ZZ   | odkrycie:  -0.001% [ -1.3]   -0.002% [ -1.2]   -0.003% [ -0.9] | potw.: —
+ZZZ  | odkrycie:  -0.002% [ -1.4]   -0.003% [ -1.2]   -0.002% [ -0.4] | potw.: —
+C    | odkrycie:   0.001% [  1.3]    0.002% [  1.6]    0.003% [  1.2] | potw.: —
+CC   | odkrycie:   0.003% [  2.8]    0.005% [  2.9]    0.005% [  1.8] | potw.: —
+CCC  | odkrycie:   0.005% [  3.3]    0.008% [  3.2]    0.008% [  2.0] | potw.: —
+
+-- 15m --
+Z    | odkrycie:  -0.003% [ -1.7]   -0.005% [ -1.9]   -0.006% [ -1.1] | potw.:  -0.004% [ -2.0]   -0.009% [ -2.4]   -0.010% [ -1.5]
+ZZ   | odkrycie:  -0.007% [ -3.2]   -0.010% [ -2.7]   -0.010% [ -1.5] | potw.:  -0.011% [ -4.1]   -0.018% [ -3.7]   -0.022% [ -2.4]
+ZZZ  | odkrycie:  -0.010% [ -3.3]   -0.012% [ -2.3]   -0.009% [ -1.0] | potw.:  -0.016% [ -4.2]   -0.018% [ -2.7]   -0.021% [ -1.7]
+C    | odkrycie:   0.003% [  1.7]    0.005% [  1.9]    0.006% [  1.2] | potw.:   0.004% [  2.0]    0.009% [  2.5]    0.010% [  1.6]
+CC   | odkrycie:   0.004% [  2.0]    0.011% [  2.7]    0.010% [  1.5] | potw.:   0.007% [  2.6]    0.015% [  3.2]    0.020% [  2.5]
+CCC  | odkrycie:   0.011% [  3.4]    0.018% [  3.0]    0.014% [  1.4] | potw.:   0.013% [  3.2]    0.024% [  3.5]    0.031% [  2.7]
+
+-- 30m --
+Z    | odkrycie:  -0.004% [ -1.5]   -0.008% [ -1.6]   -0.008% [ -1.0] | potw.:  -0.007% [ -2.0]   -0.012% [ -2.0]   -0.015% [ -1.4]
+ZZ   | odkrycie:  -0.008% [ -2.2]   -0.013% [ -2.1]   -0.011% [ -1.1] | potw.:  -0.011% [ -2.4]   -0.021% [ -2.5]   -0.020% [ -1.5]
+ZZZ  | odkrycie:  -0.013% [ -2.6]   -0.014% [ -1.7]   -0.017% [ -1.3] | potw.:  -0.022% [ -3.3]   -0.022% [ -2.0]   -0.030% [ -1.7]
+C    | odkrycie:   0.004% [  1.6]    0.008% [  1.8]    0.009% [  1.1] | potw.:   0.007% [  2.1]    0.012% [  2.1]    0.015% [  1.4]
+CC   | odkrycie:   0.009% [  2.4]    0.013% [  1.9]    0.012% [  1.1] | potw.:   0.014% [  2.9]    0.020% [  2.4]    0.024% [  1.7]
+CCC  | odkrycie:   0.007% [  1.3]    0.014% [  1.5]    0.007% [  0.4] | potw.:   0.015% [  2.3]    0.029% [  2.5]    0.030% [  1.5]
+
+-- 1H --
+Z    | odkrycie:  -0.001% [ -0.2]   -0.008% [ -1.1]   -0.008% [ -0.6] | potw.:  -0.009% [ -1.8]   -0.022% [ -2.5]   -0.021% [ -1.3]
+ZZ   | odkrycie:  -0.008% [ -1.4]   -0.015% [ -1.6]   -0.019% [ -1.1] | potw.:  -0.021% [ -3.3]   -0.041% [ -3.7]   -0.030% [ -1.6]
+ZZZ  | odkrycie:  -0.023% [ -2.8]   -0.025% [ -1.8]   -0.036% [ -1.6] | potw.:  -0.038% [ -4.2]   -0.047% [ -3.0]   -0.033% [ -1.3]
+C    | odkrycie:   0.001% [  0.1]    0.008% [  1.0]    0.007% [  0.5] | potw.:   0.009% [  1.8]    0.022% [  2.4]    0.020% [  1.2]
+CC   | odkrycie:   0.009% [  1.5]    0.021% [  2.0]    0.020% [  1.1] | potw.:   0.024% [  3.5]    0.044% [  3.4]    0.040% [  1.9]
+CCC  | odkrycie:   0.023% [  2.6]    0.034% [  2.1]    0.033% [  1.3] | potw.:   0.040% [  3.7]    0.055% [  2.9]    0.042% [  1.3]
+
+-- 4H --
+Z    | odkrycie:  -0.010% [ -0.6]   -0.006% [ -0.2]    0.023% [  0.5] | potw.:  -0.025% [ -1.5]   -0.050% [ -1.7]   -0.055% [ -1.0]
+ZZ   | odkrycie:  -0.010% [ -0.5]   -0.002% [ -0.1]    0.052% [  0.8] | potw.:  -0.031% [ -1.4]   -0.066% [ -1.7]   -0.011% [ -0.2]
+ZZZ  | odkrycie:  -0.008% [ -0.3]    0.053% [  1.0]    0.095% [  1.1] | potw.:  -0.060% [ -2.0]   -0.058% [ -1.2]    0.038% [  0.4]
+C    | odkrycie:   0.006% [  0.3]   -0.004% [ -0.1]   -0.043% [ -0.8] | potw.:  -0.017% [ -0.9]   -0.035% [ -1.1]   -0.114% [ -2.0]
+CC   | odkrycie:  -0.009% [ -0.3]   -0.046% [ -1.0]   -0.109% [ -1.5] | potw.:  -0.015% [ -0.6]   -0.057% [ -1.3]   -0.134% [ -1.8]
+CCC  | odkrycie:  -0.028% [ -0.7]   -0.099% [ -1.5]   -0.107% [ -1.0] | potw.:  -0.010% [ -0.3]   -0.076% [ -1.2]   -0.068% [ -0.7]
+
+-- 12H --
+Z    | odkrycie:   0.033% [  0.7]   -0.009% [ -0.1]    0.024% [  0.2] | potw.:  -0.017% [ -0.3]   -0.130% [ -1.5]   -0.193% [ -1.3]
+ZZ   | odkrycie:   0.026% [  0.4]    0.048% [  0.5]    0.065% [  0.4] | potw.:  -0.003% [ -0.0]   -0.083% [ -0.7]   -0.169% [ -0.9]
+ZZZ  | odkrycie:   0.073% [  0.9]    0.074% [  0.6]    0.049% [  0.3] | potw.:  -0.023% [ -0.2]   -0.121% [ -0.8]   -0.278% [ -1.1]
+C    | odkrycie:  -0.063% [ -1.2]   -0.054% [ -0.7]   -0.150% [ -1.0] | potw.:  -0.119% [ -2.1]   -0.145% [ -1.6]   -0.372% [ -2.4]
+CC   | odkrycie:  -0.022% [ -0.3]   -0.044% [ -0.4]   -0.225% [ -1.2] | potw.:  -0.018% [ -0.2]   -0.132% [ -1.1]   -0.430% [ -2.2]
+CCC  | odkrycie:  -0.097% [ -0.8]   -0.119% [ -0.7]   -0.347% [ -1.3] | potw.:  -0.092% [ -0.7]   -0.259% [ -1.4]   -0.525% [ -2.0]
+
+-- 1D --
+Z    | odkrycie:   0.069% [  0.8]    0.101% [  0.7]    0.018% [  0.1] | potw.:  -0.193% [ -1.9]   -0.203% [ -1.3]   -0.582% [ -1.9]
+ZZ   | odkrycie:   0.093% [  0.8]    0.031% [  0.2]    0.032% [  0.1] | potw.:  -0.177% [ -1.3]   -0.265% [ -1.2]   -0.523% [ -1.2]
+ZZZ  | odkrycie:  -0.010% [ -0.1]   -0.060% [ -0.2]   -0.131% [ -0.3] | potw.:  -0.275% [ -1.4]   -0.329% [ -1.0]   -0.555% [ -0.9]
+C    | odkrycie:  -0.115% [ -1.2]   -0.191% [ -1.2]   -0.215% [ -0.8] | potw.:  -0.120% [ -1.1]   -0.407% [ -2.3]   -0.655% [ -2.2]
+CC   | odkrycie:  -0.204% [ -1.4]   -0.252% [ -1.1]   -0.314% [ -0.8] | potw.:  -0.383% [ -2.5]   -0.539% [ -2.3]   -0.838% [ -2.2]
+CCC  | odkrycie:  -0.105% [ -0.4]   -0.032% [ -0.1]   -0.067% [ -0.1] | potw.:  -0.130% [ -0.6]   -0.334% [ -1.1]   -0.718% [ -1.5]
+
+=== PODSUMOWANIE: |t| ≥ 3: 72, |t| ≥ 4: 7; z dodatnim netto po opłacie: 1252 (z czego |t| ≥ 3: 18) ===
+
+=== 15 NAJSILNIEJSZYCH (po |t|) ===
+1m  h=1 SHORT ZC | świeca każda | wolumen każdy | cena nad EMA50   n= 28520 korekta  -0.003% t= -4.9 netto  -0.116% | potw: —
+1H  h=1 SHORT ZZZ | świeca każda | wolumen każdy | cena pod EMA50  n=  5002 korekta  -0.063% t= -4.8 netto  -0.062% | potw: n=7216 korekta  -0.056% t=-4.0
+1m  h=1 SHORT ZC | świeca każda | wolumen każdy | cena każdy       n= 59614 korekta  -0.003% t= -4.6 netto  -0.117% | potw: —
+1m  h=1 SHORT C | świeca każda | wolumen każdy | cena nad EMA50    n= 49734 korekta  -0.002% t= -4.5 netto  -0.117% | potw: —
+1m  h=1 SHORT C | świeca mała | wolumen każdy | cena każdy         n= 54725 korekta  -0.002% t= -4.3 netto  -0.117% | potw: —
+1m  h=1 SHORT ZC | świeca mała | wolumen każdy | cena każdy        n= 26536 korekta  -0.003% t= -4.3 netto  -0.116% | potw: —
+15m h=2 LONG  CC | świeca każda | wolumen każdy | cena nad EMA50   n= 18171 korekta   0.020% t=  4.1 netto  -0.101% | potw: n=23830 korekta   0.023% t=3.8
+1H  h=1 SHORT ZZZ | świeca mała | wolumen każdy | cena pod EMA50   n=  3534 korekta  -0.054% t= -3.9 netto  -0.072% | potw: n=4940 korekta  -0.031% t=-2.1
+4H  h=1 LONG  CCZ | świeca duża | wolumen wysoki | cena nad EMA50  n=    96 korekta   0.824% t=  3.8 netto   0.723% | potw: n=168 korekta   0.150% t=0.7
+1m  h=1 SHORT CZC | świeca każda | wolumen każdy | cena nad EMA50  n= 12026 korekta  -0.004% t= -3.7 netto  -0.116% | potw: —
+1m  h=1 SHORT ZZC | świeca każda | wolumen każdy | cena każdy      n= 29759 korekta  -0.003% t= -3.7 netto  -0.116% | potw: —
+15m h=2 LONG  CCC | świeca każda | wolumen każdy | cena nad EMA50  n=  6727 korekta   0.027% t=  3.7 netto  -0.095% | potw: n=8995 korekta   0.022% t=2.5
+15m h=1 LONG  CCC | świeca każda | wolumen każdy | cena nad EMA50  n=  6727 korekta   0.017% t=  3.7 netto  -0.104% | potw: n=8996 korekta   0.019% t=3.4
+5m  h=1 LONG  CCC | świeca mała | wolumen wysoki | cena każdy      n=  2104 korekta   0.016% t=  3.7 netto  -0.105% | potw: —
+5m  h=2 LONG  CCC | świeca każda | wolumen każdy | cena pod EMA50  n= 19828 korekta   0.011% t=  3.7 netto  -0.109% | potw: —
+
+=== 15 NAJLEPSZYCH Z DODATNIM NETTO PO OPŁACIE, które mają potwierdzenie tego samego znaku (t ≥ 2 na innych parach) ===
+takich jest 82
+1D  h=1 SHORT ZCC | świeca każda | wolumen każdy | cena pod EMA50  n=   491 korekta  -0.626% t= -3.0 netto   0.370% | potw: n=992 korekta  -0.675% t=-3.2
+1D  h=4 SHORT ZZZ | świeca każda | wolumen każdy | cena pod EMA50  n=   237 korekta  -2.024% t= -2.8 netto   1.338% | potw: n=504 korekta  -1.810% t=-2.8
+1D  h=4 SHORT ZZZ | świeca mała | wolumen każdy | cena pod EMA50   n=   156 korekta  -2.164% t= -2.8 netto   1.474% | potw: n=334 korekta  -1.821% t=-2.6
+12H h=2 SHORT Z | świeca każda | wolumen każdy | cena pod EMA50    n=  2803 korekta  -0.289% t= -2.5 netto   0.053% | potw: n=6084 korekta  -0.244% t=-2.2
+1D  h=2 SHORT ZCC | świeca każda | wolumen każdy | cena pod EMA50  n=   491 korekta  -0.900% t= -2.5 netto   0.505% | potw: n=992 korekta  -0.833% t=-2.4
+1D  h=4 SHORT Z | świeca mała | wolumen każdy | cena pod EMA50     n=  1037 korekta  -0.866% t= -2.5 netto   0.183% | potw: n=2092 korekta  -1.042% t=-3.1
+1D  h=2 LONG  Z | świeca duża | wolumen wysoki | cena nad EMA50    n=   125 korekta   1.551% t=  2.4 netto   1.708% | potw: n=295 korekta   1.364% t=2.0
+1D  h=4 SHORT ZZ | świeca mała | wolumen każdy | cena pod EMA50    n=   419 korekta  -1.126% t= -2.4 netto   0.449% | potw: n=864 korekta  -1.370% t=-3.0
+1D  h=4 SHORT ZZ | świeca każda | wolumen każdy | cena pod EMA50   n=   651 korekta  -1.128% t= -2.4 netto   0.444% | potw: n=1284 korekta  -1.252% t=-2.9
+1D  h=2 SHORT ZZZ | świeca mała | wolumen każdy | cena pod EMA50   n=   156 korekta  -1.279% t= -2.4 netto   0.883% | potw: n=334 korekta  -1.001% t=-2.2
+1H  h=4 LONG  CCC | świeca duża | wolumen każdy | cena każdy       n=  2144 korekta   0.142% t=  2.4 netto   0.043% | potw: n=2837 korekta   0.221% t=2.9
+12H h=1 SHORT CZC | świeca każda | wolumen każdy | cena pod EMA50  n=   967 korekta  -0.294% t= -2.4 netto   0.117% | potw: n=2139 korekta  -0.279% t=-2.3
+12H h=4 SHORT ZZZ | świeca każda | wolumen każdy | cena pod EMA50  n=   442 korekta  -0.771% t= -2.4 netto   0.423% | potw: n=966 korekta  -0.664% t=-2.3
+12H h=1 SHORT ZC | świeca duża | wolumen każdy | cena pod EMA50    n=   178 korekta  -0.884% t= -2.3 netto   0.707% | potw: n=323 korekta  -0.849% t=-2.5
+1D  h=2 LONG  ZZZ | świeca duża | wolumen wysoki | cena nad EMA50  n=    66 korekta   1.955% t=  2.3 netto   2.111% | potw: n=121 korekta   2.445% t=2.1

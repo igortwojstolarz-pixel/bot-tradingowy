@@ -1,0 +1,130 @@
+
+=== próg None (share) | sygnałów w oknach: 650 | z tego z rzeczywistej absorpcji: swing 427, POI 324, oba 101
+-- bez filtra trendu, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N 248 -0.14R (brutto +0.06) t-1.7 w 35% | N 179 -0.33R (brutto -0.13) t-3.0 w 22% | N 110 +0.02R (brutto +0.22) t+0.1 w 19%
+  swing           N 185 -0.17R (brutto +0.00) t-1.7 w 34% | N 148 -0.24R (brutto -0.06) t-1.9 w 24% | N 101 -0.15R (brutto +0.05) t-0.6 w 19%
+  POI             N 182 -0.21R (brutto +0.00) t-2.1 w 34% | N 148 -0.29R (brutto -0.08) t-2.4 w 24% | N 109 -0.06R (brutto +0.15) t-0.3 w 17%
+  swing ∩ POI     N  59 -0.24R (brutto -0.08) t-1.4 w 31% | N  50 -0.22R (brutto -0.03) t-0.9 w 26% | N  43 -0.45R (brutto -0.26) t-1.6 w 16%
+  POI ×2+         N  56 -0.02R (brutto +0.13) t-0.2 w 38% | N  48 -0.03R (brutto +0.13) t-0.1 w 29% | N  45 +0.32R (brutto +0.50) t+0.8 w 22%
+-- bez filtra trendu, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N 246 -0.18R (brutto +0.01) t-1.9 w 34% | N 211 -0.08R (brutto +0.12) t-0.6 w 28% | N 142 -0.10R (brutto +0.10) t-0.5 w 16%
+  swing           N 180 -0.09R (brutto +0.08) t-0.7 w 36% | N 154 -0.09R (brutto +0.09) t-0.5 w 27% | N 115 -0.08R (brutto +0.10) t-0.3 w 16%
+  POI             N 192 -0.20R (brutto -0.00) t-2.0 w 33% | N 174 -0.05R (brutto +0.15) t-0.3 w 29% | N 129 +0.03R (brutto +0.24) t+0.1 w 19%
+  swing ∩ POI     N  68 +0.08R (brutto +0.24) t+0.4 w 41% | N  60 +0.04R (brutto +0.20) t+0.2 w 30% | N  46 +0.22R (brutto +0.39) t+0.6 w 24%
+  POI ×2+         N  65 -0.42R (brutto -0.26) t-2.4 w 25% | N  59 -0.28R (brutto -0.12) t-1.3 w 22% | N  53 +0.29R (brutto +0.45) t+0.7 w 21%
+-- z trendem EMA50 H4, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N 146 -0.20R (brutto +0.03) t-2.0 w 34% | N 121 -0.20R (brutto +0.02) t-1.3 w 26% | N  98 +0.03R (brutto +0.26) t+0.1 w 19%
+  swing           N  79 -0.33R (brutto -0.13) t-2.2 w 29% | N  76 -0.29R (brutto -0.08) t-1.6 w 24% | N  68 +0.03R (brutto +0.24) t+0.1 w 21%
+  POI             N  95 -0.03R (brutto +0.20) t-0.2 w 40% | N  79 -0.13R (brutto +0.11) t-0.7 w 29% | N  69 -0.05R (brutto +0.19) t-0.2 w 19%
+  swing ∩ POI     N  17 +0.05R (brutto +0.24) t+0.1 w 41% | N  16 +0.18R (brutto +0.37) t+0.4 w 38% | N  16 +0.48R (brutto +0.68) t+0.7 w 38%
+  POI ×2+         N  16 +0.70R (brutto +0.88) t+2.1 w 62% | N  15 +0.79R (brutto +0.98) t+1.6 w 53% | N  14 +1.27R (brutto +1.49) t+1.3 w 36%
+-- z trendem EMA50 H4, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N 140 -0.29R (brutto -0.08) t-2.6 w 31% | N 130 -0.24R (brutto -0.03) t-1.8 w 25% | N  93 -0.05R (brutto +0.16) t-0.2 w 17%
+  swing           N  84 -0.20R (brutto -0.00) t-1.2 w 33% | N  77 -0.19R (brutto +0.01) t-0.8 w 26% | N  63 -0.23R (brutto -0.01) t-0.7 w 16%
+  POI             N  90 -0.32R (brutto -0.10) t-2.5 w 30% | N  86 -0.17R (brutto +0.05) t-1.0 w 27% | N  73 -0.23R (brutto -0.02) t-0.8 w 15%
+  swing ∩ POI     N  17 -0.28R (brutto -0.12) t-0.8 w 29% | N  17 -0.33R (brutto -0.17) t-0.9 w 24% | N  16 -0.60R (brutto -0.43) t-1.8 w 19%
+  POI ×2+         N  15 -0.76R (brutto -0.60) t-2.8 w 13% | N  15 -1.02R (brutto -0.86) t-7.5 w  7% | N  15 -1.02R (brutto -0.86) t-7.5 w  7%
+
+=== próg 0.0 (share) | sygnałów w oknach: 360 | z tego z rzeczywistej absorpcji: swing 138, POI 272, oba 50
+-- bez filtra trendu, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N 178 -0.05R (brutto +0.14) t-0.5 w 38% | N 143 -0.23R (brutto -0.03) t-2.0 w 25% | N  88 +0.09R (brutto +0.29) t+0.3 w 23%
+  swing           N  88 -0.13R (brutto +0.02) t-1.0 w 34% | N  72 -0.23R (brutto -0.08) t-1.4 w 25% | N  60 -0.44R (brutto -0.27) t-1.8 w 17%
+  POI             N 160 -0.09R (brutto +0.12) t-0.9 w 38% | N 130 -0.27R (brutto -0.04) t-2.1 w 25% | N  84 +0.13R (brutto +0.36) t+0.4 w 24%
+  swing ∩ POI     N  35 +0.03R (brutto +0.18) t+0.1 w 40% | N  29 -0.32R (brutto -0.16) t-1.1 w 24% | N  26 -0.43R (brutto -0.25) t-1.1 w 19%
+  POI ×2+         N  47 -0.14R (brutto +0.03) t-0.8 w 34% | N  42 -0.08R (brutto +0.10) t-0.3 w 29% | N  38 -0.17R (brutto +0.02) t-0.5 w 16%
+-- bez filtra trendu, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N 156 -0.18R (brutto +0.01) t-1.5 w 34% | N 140 -0.16R (brutto +0.03) t-1.1 w 26% | N  95 +0.21R (brutto +0.41) t+0.7 w 23%
+  swing           N  73 +0.08R (brutto +0.21) t+0.4 w 41% | N  66 +0.20R (brutto +0.34) t+0.8 w 35% | N  56 +0.49R (brutto +0.64) t+1.2 w 30%
+  POI             N 169 -0.28R (brutto -0.08) t-2.5 w 31% | N 150 -0.20R (brutto +0.01) t-1.3 w 25% | N 112 -0.06R (brutto +0.16) t-0.2 w 17%
+  swing ∩ POI     N  33 +0.15R (brutto +0.27) t+0.6 w 42% | N  31 +0.29R (brutto +0.42) t+0.9 w 35% | N  29 +0.27R (brutto +0.41) t+0.6 w 28%
+  POI ×2+         N  53 -0.32R (brutto -0.15) t-1.6 w 28% | N  50 -0.21R (brutto -0.04) t-0.8 w 24% | N  43 +0.51R (brutto +0.68) t+1.0 w 23%
+-- z trendem EMA50 H4, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N  79 +0.10R (brutto +0.33) t+0.7 w 44% | N  65 -0.01R (brutto +0.22) t-0.1 w 32% | N  54 +0.19R (brutto +0.45) t+0.5 w 24%
+  swing           N  16 +0.15R (brutto +0.31) t+0.4 w 44% | N  14 -0.18R (brutto -0.00) t-0.4 w 29% | N  14 +0.08R (brutto +0.27) t+0.1 w 29%
+  POI             N  72 +0.09R (brutto +0.33) t+0.6 w 44% | N  59 -0.03R (brutto +0.21) t-0.1 w 32% | N  50 +0.04R (brutto +0.31) t+0.1 w 22%
+  swing ∩ POI     N   6 +0.34R (brutto +0.50) t+0.5 w 50% | N   6 -0.18R (brutto -0.01) t-0.3 w 33% | N   6 -0.58R (brutto -0.39) t-1.7 w 33%
+  POI ×2+         N  13 +0.63R (brutto +0.85) t+1.7 w 62% | N  12 +0.57R (brutto +0.81) t+1.0 w 50% | N  12 +0.22R (brutto +0.47) t+0.3 w 25%
+-- z trendem EMA50 H4, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N  81 -0.43R (brutto -0.22) t-2.8 w 26% | N  78 -0.44R (brutto -0.23) t-2.9 w 19% | N  65 -0.35R (brutto -0.14) t-1.3 w 14%
+  swing           N  18 +0.02R (brutto +0.17) t+0.1 w 39% | N  17 +0.03R (brutto +0.18) t+0.1 w 29% | N  16 -0.13R (brutto +0.03) t-0.2 w 19%
+  POI             N  74 -0.49R (brutto -0.27) t-3.0 w 24% | N  72 -0.44R (brutto -0.22) t-2.5 w 19% | N  61 -0.44R (brutto -0.22) t-1.5 w 11%
+  swing ∩ POI     N   6 -0.13R (brutto +0.00) t-0.2 w 33% | N   6 -0.46R (brutto -0.33) t-0.8 w 17% | N   6 -0.73R (brutto -0.60) t-2.0 w 17%
+  POI ×2+         N  13 -0.72R (brutto -0.54) t-2.4 w 15% | N  12 -1.18R (brutto -1.00) t-70.5 w  0% | N  12 -1.18R (brutto -1.00) t-70.5 w  0%
+
+=== próg 0.1 (share) | sygnałów w oknach: 343 | z tego z rzeczywistej absorpcji: swing 137, POI 256, oba 50
+-- bez filtra trendu, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N 170 -0.01R (brutto +0.18) t-0.1 w 39% | N 137 -0.21R (brutto -0.02) t-1.8 w 26% | N  87 +0.01R (brutto +0.21) t+0.0 w 22%
+  swing           N  87 -0.15R (brutto -0.01) t-1.1 w 33% | N  71 -0.27R (brutto -0.12) t-1.7 w 24% | N  60 -0.44R (brutto -0.27) t-1.8 w 17%
+  POI             N 152 -0.03R (brutto +0.18) t-0.3 w 39% | N 123 -0.21R (brutto +0.01) t-1.7 w 26% | N  79 +0.22R (brutto +0.44) t+0.7 w 25%
+  swing ∩ POI     N  35 +0.03R (brutto +0.18) t+0.1 w 40% | N  29 -0.32R (brutto -0.16) t-1.1 w 24% | N  26 -0.43R (brutto -0.25) t-1.1 w 19%
+  POI ×2+         N  47 -0.14R (brutto +0.03) t-0.8 w 34% | N  41 -0.00R (brutto +0.18) t-0.0 w 29% | N  37 -0.12R (brutto +0.08) t-0.3 w 16%
+-- bez filtra trendu, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N 150 -0.19R (brutto -0.01) t-1.6 w 33% | N 136 -0.16R (brutto +0.03) t-1.0 w 26% | N  93 +0.24R (brutto +0.44) t+0.8 w 24%
+  swing           N  72 +0.09R (brutto +0.23) t+0.5 w 42% | N  65 +0.23R (brutto +0.36) t+0.9 w 35% | N  55 +0.53R (brutto +0.67) t+1.2 w 31%
+  POI             N 160 -0.30R (brutto -0.10) t-2.6 w 30% | N 143 -0.22R (brutto -0.02) t-1.4 w 24% | N 105 -0.02R (brutto +0.19) t-0.1 w 18%
+  swing ∩ POI     N  33 +0.15R (brutto +0.27) t+0.6 w 42% | N  31 +0.29R (brutto +0.42) t+0.9 w 35% | N  29 +0.27R (brutto +0.41) t+0.6 w 28%
+  POI ×2+         N  53 -0.32R (brutto -0.15) t-1.6 w 28% | N  50 -0.21R (brutto -0.04) t-0.8 w 24% | N  42 +0.55R (brutto +0.72) t+1.0 w 24%
+-- z trendem EMA50 H4, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N  73 +0.17R (brutto +0.40) t+1.2 w 47% | N  60 +0.09R (brutto +0.33) t+0.4 w 35% | N  50 +0.32R (brutto +0.58) t+0.8 w 26%
+  swing           N  16 +0.15R (brutto +0.31) t+0.4 w 44% | N  14 -0.18R (brutto -0.00) t-0.4 w 29% | N  14 +0.08R (brutto +0.27) t+0.1 w 29%
+  POI             N  65 +0.20R (brutto +0.43) t+1.3 w 48% | N  54 +0.08R (brutto +0.33) t+0.4 w 35% | N  45 +0.21R (brutto +0.47) t+0.5 w 24%
+  swing ∩ POI     N   6 +0.34R (brutto +0.50) t+0.5 w 50% | N   6 -0.18R (brutto -0.01) t-0.3 w 33% | N   6 -0.58R (brutto -0.39) t-1.7 w 33%
+  POI ×2+         N  14 +0.71R (brutto +0.93) t+2.0 w 64% | N  13 +0.74R (brutto +0.97) t+1.4 w 54% | N  12 +0.31R (brutto +0.58) t+0.4 w 25%
+-- z trendem EMA50 H4, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N  76 -0.45R (brutto -0.25) t-3.1 w 25% | N  72 -0.43R (brutto -0.22) t-2.7 w 19% | N  63 -0.33R (brutto -0.11) t-1.2 w 14%
+  swing           N  18 +0.02R (brutto +0.17) t+0.1 w 39% | N  17 +0.03R (brutto +0.18) t+0.1 w 29% | N  16 -0.13R (brutto +0.03) t-0.2 w 19%
+  POI             N  68 -0.51R (brutto -0.29) t-3.3 w 24% | N  65 -0.41R (brutto -0.20) t-2.2 w 20% | N  58 -0.40R (brutto -0.18) t-1.4 w 12%
+  swing ∩ POI     N   6 -0.13R (brutto +0.00) t-0.2 w 33% | N   6 -0.46R (brutto -0.33) t-0.8 w 17% | N   6 -0.73R (brutto -0.60) t-2.0 w 17%
+  POI ×2+         N  14 -0.75R (brutto -0.57) t-2.7 w 14% | N  13 -1.18R (brutto -1.00) t-71.2 w  0% | N  13 -1.18R (brutto -1.00) t-71.2 w  0%
+
+=== próg 0.2 (share) | sygnałów w oknach: 265 | z tego z rzeczywistej absorpcji: swing 97, POI 203, oba 35
+-- bez filtra trendu, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N 138 -0.11R (brutto +0.07) t-1.0 w 36% | N 120 -0.23R (brutto -0.04) t-2.0 w 25% | N  81 -0.01R (brutto +0.19) t-0.0 w 21%
+  swing           N  63 -0.15R (brutto -0.01) t-0.9 w 33% | N  54 -0.28R (brutto -0.14) t-1.5 w 24% | N  47 -0.40R (brutto -0.24) t-1.5 w 19%
+  POI             N 129 -0.12R (brutto +0.07) t-1.1 w 36% | N 108 -0.17R (brutto +0.04) t-1.3 w 27% | N  72 +0.23R (brutto +0.45) t+0.7 w 25%
+  swing ∩ POI     N  25 +0.27R (brutto +0.41) t+1.0 w 48% | N  21 +0.00R (brutto +0.16) t+0.0 w 33% | N  19 -0.14R (brutto +0.03) t-0.3 w 26%
+  POI ×2+         N  33 -0.16R (brutto +0.02) t-0.7 w 33% | N  28 +0.27R (brutto +0.45) t+0.6 w 36% | N  24 -0.21R (brutto +0.00) t-0.4 w 17%
+-- bez filtra trendu, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N 129 -0.13R (brutto +0.06) t-1.0 w 36% | N 118 -0.14R (brutto +0.05) t-0.8 w 27% | N  84 +0.27R (brutto +0.48) t+0.8 w 25%
+  swing           N  58 +0.18R (brutto +0.32) t+0.9 w 45% | N  54 +0.28R (brutto +0.42) t+1.1 w 37% | N  46 +0.59R (brutto +0.74) t+1.4 w 33%
+  POI             N 139 -0.32R (brutto -0.12) t-2.8 w 29% | N 131 -0.32R (brutto -0.11) t-2.3 w 22% | N  92 +0.06R (brutto +0.27) t+0.2 w 20%
+  swing ∩ POI     N  26 +0.03R (brutto +0.15) t+0.1 w 38% | N  25 +0.15R (brutto +0.28) t+0.4 w 32% | N  25 +0.39R (brutto +0.54) t+0.7 w 24%
+  POI ×2+         N  38 -0.29R (brutto -0.13) t-1.3 w 29% | N  37 -0.19R (brutto -0.03) t-0.6 w 24% | N  34 +0.39R (brutto +0.54) t+0.7 w 21%
+-- z trendem EMA50 H4, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N  55 +0.25R (brutto +0.47) t+1.5 w 49% | N  46 +0.24R (brutto +0.47) t+0.9 w 39% | N  42 +0.29R (brutto +0.54) t+0.6 w 24%
+  swing           N   8 -0.01R (brutto +0.12) t-0.0 w 38% | N   7 -0.30R (brutto -0.15) t-0.6 w 29% | N   7 -0.43R (brutto -0.27) t-1.0 w 29%
+  POI             N  51 +0.36R (brutto +0.59) t+2.1 w 53% | N  42 +0.37R (brutto +0.61) t+1.3 w 43% | N  38 +0.44R (brutto +0.70) t+0.9 w 26%
+  swing ∩ POI       -   |   -   |   -  
+  POI ×2+         N  11 +0.43R (brutto +0.64) t+0.9 w 55% | N  11 +0.75R (brutto +0.97) t+1.3 w 55% | N  10 -0.16R (brutto +0.09) t-0.2 w 20%
+-- z trendem EMA50 H4, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N  57 -0.52R (brutto -0.32) t-3.7 w 23% | N  55 -0.41R (brutto -0.20) t-2.3 w 20% | N  48 -0.21R (brutto +0.00) t-0.7 w 17%
+  swing           N   9 +0.22R (brutto +0.33) t+0.5 w 44% | N   9 +0.66R (brutto +0.78) t+1.0 w 44% | N   8 +0.93R (brutto +1.05) t+0.9 w 38%
+  POI             N  54 -0.66R (brutto -0.44) t-4.6 w 19% | N  52 -0.60R (brutto -0.38) t-3.4 w 15% | N  47 -0.55R (brutto -0.33) t-2.0 w 11%
+  swing ∩ POI       -   |   -   |   -  
+  POI ×2+         N  11 -0.63R (brutto -0.45) t-1.9 w 18% | N  10 -1.17R (brutto -1.00) t-68.4 w  0% | N  10 -1.17R (brutto -1.00) t-68.4 w  0%
+
+=== próg 0.3 (share) | sygnałów w oknach: 178 | z tego z rzeczywistej absorpcji: swing 60, POI 145, oba 27
+-- bez filtra trendu, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N 102 -0.29R (brutto -0.11) t-2.4 w 29% | N  94 -0.36R (brutto -0.16) t-2.5 w 22% | N  69 -0.10R (brutto +0.11) t-0.3 w 20%
+  swing           N  39 -0.14R (brutto -0.02) t-0.6 w 33% | N  34 -0.46R (brutto -0.33) t-2.0 w 21% | N  31 -0.78R (brutto -0.63) t-5.1 w 16%
+  POI             N  94 -0.24R (brutto -0.04) t-1.9 w 32% | N  83 -0.30R (brutto -0.08) t-1.8 w 24% | N  64 -0.03R (brutto +0.20) t-0.1 w 22%
+  swing ∩ POI     N  17 +0.24R (brutto +0.37) t+0.7 w 47% | N  14 -0.27R (brutto -0.12) t-0.7 w 29% | N  14 -0.34R (brutto -0.18) t-0.8 w 29%
+  POI ×2+         N   9 -0.39R (brutto -0.28) t-1.0 w 22% | N   9 -0.43R (brutto -0.31) t-1.0 w 22% | N   9 -0.39R (brutto -0.25) t-0.8 w 22%
+-- bez filtra trendu, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N 103 -0.21R (brutto -0.03) t-1.5 w 33% | N  99 -0.21R (brutto -0.02) t-1.2 w 25% | N  81 +0.06R (brutto +0.26) t+0.2 w 21%
+  swing           N  39 +0.22R (brutto +0.34) t+0.9 w 46% | N  37 +0.29R (brutto +0.42) t+1.0 w 38% | N  37 +0.29R (brutto +0.44) t+0.7 w 30%
+  POI             N 104 -0.31R (brutto -0.11) t-2.5 w 30% | N  99 -0.28R (brutto -0.07) t-1.6 w 23% | N  78 -0.01R (brutto +0.21) t-0.0 w 18%
+  swing ∩ POI     N  18 +0.05R (brutto +0.17) t+0.2 w 39% | N  17 +0.29R (brutto +0.41) t+0.6 w 35% | N  17 +0.65R (brutto +0.79) t+0.9 w 29%
+  POI ×2+         N  12 -0.12R (brutto +0.00) t-0.3 w 33% | N  12 +0.21R (brutto +0.33) t+0.4 w 33% | N  12 +1.24R (brutto +1.36) t+1.2 w 33%
+-- z trendem EMA50 H4, normalnie; cele 2R | 3R | 7R
+  dowolna strefa  N  33 +0.14R (brutto +0.36) t+0.7 w 45% | N  29 +0.15R (brutto +0.37) t+0.5 w 38% | N  26 -0.30R (brutto -0.05) t-0.6 w 19%
+  swing             -   |   -   |   -  
+  POI             N  33 +0.14R (brutto +0.36) t+0.7 w 45% | N  29 +0.15R (brutto +0.37) t+0.5 w 38% | N  26 -0.30R (brutto -0.05) t-0.6 w 19%
+  swing ∩ POI       -   |   -   |   -  
+  POI ×2+           -   |   -   |   -  
+-- z trendem EMA50 H4, kierunek odwrócony; cele 2R | 3R | 7R
+  dowolna strefa  N  35 -0.69R (brutto -0.49) t-3.9 w 17% | N  34 -0.51R (brutto -0.29) t-2.1 w 18% | N  32 -0.74R (brutto -0.51) t-2.6 w  9%
+  swing             -   |   -   |   -  
+  POI             N  35 -0.69R (brutto -0.49) t-3.9 w 17% | N  34 -0.51R (brutto -0.29) t-2.1 w 18% | N  32 -0.74R (brutto -0.51) t-2.6 w  9%
+  swing ∩ POI       -   |   -   |   -  
+  POI ×2+           -   |   -   |   -  

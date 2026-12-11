@@ -1,0 +1,111 @@
+Kontrakty NOWE (start razem ze spotem lub przed): 154; wejście SHORT po 24 h od startu kontraktu; dźwignia 5x; koszt = 2x0.06% prowizji + 2x0.30% poślizgu (od ceny, razy dźwignia) na całą pozycję; maks. 30 dni.
+Ruchy w % CENY (razy 5 = % depozytu). Stop pierwszy przy remisie w świecy, luka za stopem po otwarciu. Po TP1 stop zostaje, idzie na wejście (BE) albo za dołkiem (trailing, tylko w dół). -1R = pełny stop.
+
+========================================================================================================================================================================================================
+STOP POCZĄTKOWY 10% (−1R = −50% depozytu)
+========================================================================================================================================================================================================
+  A  stały cel 20% ceny (=+100% depozytu), cały — jak wcześniej  n=154 śr.  +17.1% (t  2.7) śr. R +0.34  mediana  -53.6%  zysk>0  47%  śr.zysk   +96%  śr.strata   -54%  TP1   0%  stop  53%  cel  47%  czas   1%  trzyma śr.  1.6 d
+  B  stały cel 10% ceny (=+50% depozytu), cały                   n=154 śr.   +9.4% (t  2.3) śr. R +0.19  mediana  +46.4%  zysk>0  63%  śr.zysk   +46%  śr.strata   -54%  TP1   0%  stop  37%  cel  63%  czas   0%  trzyma śr.  0.6 d   różnica do A  -7.7 pp (t -1.9)
+  C  stały cel 15% ceny, cały                                    n=154 śr.  +14.4% (t  2.8) śr. R +0.29  mediana  +71.4%  zysk>0  55%  śr.zysk   +71%  śr.strata   -54%  TP1   0%  stop  45%  cel  54%  czas   1%  trzyma śr.  1.2 d   różnica do A  -2.8 pp (t -0.9)
+  D  stały cel 30% ceny, cały                                    n=154 śr.  +27.5% (t  3.1) śr. R +0.55  mediana  -53.6%  zysk>0  41%  śr.zysk  +145%  śr.strata   -54%  TP1   0%  stop  59%  cel  40%  czas   1%  trzyma śr.  3.3 d   różnica do A +10.4 pp (t  2.2)
+  E  bez celu, tylko stop początkowy, trzymaj do 30 dni          n=154 śr.  +37.9% (t  3.0) śr. R +0.76  mediana  -53.6%  zysk>0  31%  śr.zysk  +240%  śr.strata   -54%  TP1   0%  stop  69%  cel   0%  czas  31%  trzyma śr. 11.3 d   różnica do A +20.7 pp (t  2.3)
+  F  cały trailing 10% od dołka, bez celu                        n=154 śr.  +10.3% (t  2.2) śr. R +0.21  mediana   -1.7%  zysk>0  50%  śr.zysk   +51%  śr.strata   -30%  TP1   0%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.8 d   różnica do A  -6.8 pp (t -1.4)
+  G  cały trailing 5% od dołka, bez celu                         n=154 śr.   +0.5% (t  0.2) śr. R +0.01  mediana   -4.4%  zysk>0  44%  śr.zysk   +23%  śr.strata   -17%  TP1   0%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.2 d   różnica do A -16.6 pp (t -3.0)
+  H  cały trailing 15% od dołka, bez celu                        n=154 śr.  +20.9% (t  3.2) śr. R +0.42  mediana   -1.2%  zysk>0  49%  śr.zysk   +81%  śr.strata   -38%  TP1   0%  stop 100%  cel   0%  czas   0%  trzyma śr.  1.7 d   różnica do A  +3.8 pp (t  0.7)
+  I  50% przy 10%, reszta cel 20%, stop zostaje                  n=154 śr.  +13.3% (t  2.7) śr. R +0.27  mediana   -3.6%  zysk>0  47%  śr.zysk   +71%  śr.strata   -39%  TP1  63%  stop  53%  cel  47%  czas   1%  trzyma śr.  1.6 d   różnica do A  -3.9 pp (t -1.9)
+  J  50% przy 10%, reszta cel 20%, stop na wejście               n=154 śr.  +12.1% (t  2.6) śr. R +0.24  mediana  +21.4%  zysk>0  63%  śr.zysk   +51%  śr.strata   -54%  TP1  63%  stop  63%  cel  37%  czas   0%  trzyma śr.  1.2 d   różnica do A  -5.0 pp (t -1.5)
+  K  50% przy 10%, reszta trailing 10%, bez celu                 n=154 śr.  +10.8% (t  2.4) śr. R +0.22  mediana  +29.2%  zysk>0  63%  śr.zysk   +49%  śr.strata   -54%  TP1  63%  stop 100%  cel   0%  czas   0%  trzyma śr.  1.0 d   różnica do A  -6.4 pp (t -1.6)
+  L  50% przy 10%, reszta trailing 5%, bez celu                  n=154 śr.   +9.9% (t  2.3) śr. R +0.20  mediana  +38.2%  zysk>0  63%  śr.zysk   +47%  śr.strata   -54%  TP1  63%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.7 d   różnica do A  -7.2 pp (t -1.8)
+  M  50% przy 10%, reszta trailing 10%, cel 30%                  n=154 śr.  +10.3% (t  2.4) śr. R +0.21  mediana  +29.2%  zysk>0  63%  śr.zysk   +48%  śr.strata   -54%  TP1  63%  stop  95%  cel   5%  czas   0%  trzyma śr.  1.0 d   różnica do A  -6.8 pp (t -1.7)
+  N  20% przy 10%, reszta cel 20%, stop zostaje                  n=154 śr.  +15.6% (t  2.7) śr. R +0.31  mediana  -33.6%  zysk>0  47%  śr.zysk   +86%  śr.strata   -48%  TP1  63%  stop  53%  cel  47%  czas   1%  trzyma śr.  1.6 d   różnica do A  -1.5 pp (t -1.9)
+  O  20% przy 10%, reszta trailing 10%, bez celu                 n=154 śr.  +11.6% (t  2.4) śr. R +0.23  mediana  +18.8%  zysk>0  63%  śr.zysk   +50%  śr.strata   -54%  TP1  63%  stop 100%  cel   0%  czas   0%  trzyma śr.  1.0 d   różnica do A  -5.5 pp (t -1.3)
+  P  50% przy 5%, reszta cel 20%, stop na wejście                n=154 śr.   +7.7% (t  2.6) śr. R +0.15  mediana   +8.9%  zysk>0  77%  śr.zysk   +26%  śr.strata   -54%  TP1  77%  stop  74%  cel  26%  czas   0%  trzyma śr.  0.9 d   różnica do A  -9.4 pp (t -2.0)
+  Q  50% przy 5%, reszta trailing 10%, bez celu                  n=154 śr.   +8.5% (t  2.6) śr. R +0.17  mediana  +14.0%  zysk>0  73%  śr.zysk   +29%  śr.strata   -45%  TP1  77%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.8 d   różnica do A  -8.6 pp (t -1.7)
+  R  50% przy 2% (=10% depozytu), reszta cel 20%, stop na wejście n=154 śr.   -1.1% (t -0.5) śr. R -0.02  mediana   +1.4%  zysk>0  82%  śr.zysk    +9%  śr.strata   -50%  TP1  84%  stop  87%  cel  13%  czas   0%  trzyma śr.  0.3 d   różnica do A -18.2 pp (t -3.7)
+  (transakcje, które skończyły się marked-to-market, bo dane kontraktu kończą się przed 30 dniem: A=0, E=0, F=0, K=0)
+
+========================================================================================================================================================================================================
+STOP POCZĄTKOWY 5% (−1R = −25% depozytu)
+========================================================================================================================================================================================================
+  A  stały cel 20% ceny (=+100% depozytu), cały — jak wcześniej  n=154 śr.  +11.2% (t  2.1) śr. R +0.45  mediana  -28.6%  zysk>0  32%  śr.zysk   +96%  śr.strata   -29%  TP1   0%  stop  68%  cel  32%  czas   0%  trzyma śr.  1.2 d
+  B  stały cel 10% ceny (=+50% depozytu), cały                   n=154 śr.   +6.0% (t  1.6) śr. R +0.24  mediana  -28.6%  zysk>0  46%  śr.zysk   +46%  śr.strata   -29%  TP1   0%  stop  54%  cel  46%  czas   0%  trzyma śr.  0.4 d   różnica do A  -5.2 pp (t -1.7)
+  C  stały cel 15% ceny, cały                                    n=154 śr.   +9.7% (t  2.1) śr. R +0.39  mediana  -28.6%  zysk>0  38%  śr.zysk   +71%  śr.strata   -29%  TP1   0%  stop  62%  cel  38%  czas   0%  trzyma śr.  0.8 d   różnica do A  -1.5 pp (t -0.7)
+  D  stały cel 30% ceny, cały                                    n=154 śr.  +16.9% (t  2.3) śr. R +0.67  mediana  -28.6%  zysk>0  26%  śr.zysk  +146%  śr.strata   -29%  TP1   0%  stop  74%  cel  26%  czas   0%  trzyma śr.  2.2 d   różnica do A  +5.7 pp (t  1.7)
+  E  bez celu, tylko stop początkowy, trzymaj do 30 dni          n=154 śr.  +27.4% (t  2.3) śr. R +1.10  mediana  -28.6%  zysk>0  20%  śr.zysk  +249%  śr.strata   -29%  TP1   0%  stop  80%  cel   0%  czas  20%  trzyma śr.  7.4 d   różnica do A +16.2 pp (t  2.0)
+  F  cały trailing 10% od dołka, bez celu                        n=154 śr.   +8.7% (t  2.1) śr. R +0.35  mediana   -9.7%  zysk>0  43%  śr.zysk   +52%  śr.strata   -24%  TP1   0%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.7 d   różnica do A  -2.5 pp (t -0.6)
+  G  cały trailing 5% od dołka, bez celu                         n=154 śr.   +0.1% (t  0.1) śr. R +0.01  mediana   -5.0%  zysk>0  43%  śr.zysk   +23%  śr.strata   -17%  TP1   0%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.2 d   różnica do A -11.0 pp (t -2.7)
+  H  cały trailing 15% od dołka, bez celu                        n=154 śr.  +15.3% (t  2.6) śr. R +0.61  mediana  -28.6%  zysk>0  36%  śr.zysk   +87%  śr.strata   -26%  TP1   0%  stop 100%  cel   0%  czas   0%  trzyma śr.  1.4 d   różnica do A  +4.1 pp (t  1.1)
+  I  50% przy 10%, reszta cel 20%, stop zostaje                  n=154 śr.   +8.6% (t  1.9) śr. R +0.34  mediana  -28.6%  zysk>0  46%  śr.zysk   +52%  śr.strata   -29%  TP1  46%  stop  68%  cel  32%  czas   0%  trzyma śr.  1.2 d   różnica do A  -2.6 pp (t -1.7)
+  J  50% przy 10%, reszta cel 20%, stop na wejście               n=154 śr.   +7.8% (t  2.0) śr. R +0.31  mediana  -28.6%  zysk>0  46%  śr.zysk   +50%  śr.strata   -29%  TP1  46%  stop  73%  cel  27%  czas   0%  trzyma śr.  0.9 d   różnica do A  -3.4 pp (t -1.4)
+  K  50% przy 10%, reszta trailing 10%, bez celu                 n=154 śr.   +7.1% (t  1.9) śr. R +0.29  mediana  -28.6%  zysk>0  46%  śr.zysk   +49%  śr.strata   -29%  TP1  46%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.8 d   różnica do A  -4.0 pp (t -1.3)
+  L  50% przy 10%, reszta trailing 5%, bez celu                  n=154 śr.   +6.5% (t  1.7) śr. R +0.26  mediana  -28.6%  zysk>0  46%  śr.zysk   +48%  śr.strata   -29%  TP1  46%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.5 d   różnica do A  -4.7 pp (t -1.6)
+  M  50% przy 10%, reszta trailing 10%, cel 30%                  n=154 śr.   +6.7% (t  1.8) śr. R +0.27  mediana  -28.6%  zysk>0  46%  śr.zysk   +48%  śr.strata   -29%  TP1  46%  stop  96%  cel   4%  czas   0%  trzyma śr.  0.8 d   różnica do A  -4.5 pp (t -1.5)
+  N  20% przy 10%, reszta cel 20%, stop zostaje                  n=154 śr.  +10.1% (t  2.0) śr. R +0.41  mediana  -28.6%  zysk>0  32%  śr.zysk   +86%  śr.strata   -25%  TP1  46%  stop  68%  cel  32%  czas   0%  trzyma śr.  1.2 d   różnica do A  -1.0 pp (t -1.7)
+  O  20% przy 10%, reszta trailing 10%, bez celu                 n=154 śr.   +7.8% (t  1.9) śr. R +0.31  mediana  -28.6%  zysk>0  46%  śr.zysk   +50%  śr.strata   -29%  TP1  46%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.8 d   różnica do A  -3.3 pp (t -0.9)
+  P  50% przy 5%, reszta cel 20%, stop na wejście                n=154 śr.   +4.0% (t  1.7) śr. R +0.16  mediana   +8.9%  zysk>0  61%  śr.zysk   +25%  śr.strata   -29%  TP1  61%  stop  81%  cel  19%  czas   0%  trzyma śr.  0.7 d   różnica do A  -7.1 pp (t -2.0)
+  Q  50% przy 5%, reszta trailing 10%, bez celu                  n=154 śr.   +5.3% (t  2.0) śr. R +0.21  mediana   +5.8%  zysk>0  58%  śr.zysk   +28%  śr.strata   -26%  TP1  61%  stop 100%  cel   0%  czas   0%  trzyma śr.  0.7 d   różnica do A  -5.9 pp (t -1.5)
+  R  50% przy 2% (=10% depozytu), reszta cel 20%, stop na wejście n=154 śr.   -0.3% (t -0.2) śr. R -0.01  mediana   +1.4%  zysk>0  73%  śr.zysk   +10%  śr.strata   -27%  TP1  74%  stop  88%  cel  12%  czas   0%  trzyma śr.  0.3 d   różnica do A -11.4 pp (t -2.5)
+  (transakcje, które skończyły się marked-to-market, bo dane kontraktu kończą się przed 30 dniem: A=0, E=0, F=0, K=0)
+
+========================================================================================================================================================================================================
+Ile NOWYCH kontraktów osiąga spadek ceny o X% od wejścia (short po 24 h): bez stopu / zanim cena pójdzie +10% / zanim cena pójdzie +5%
+========================================================================================================================================================================================================
+  spadek ceny od wejścia:             2%     5%    10%    15%    20%    30%    40%    50%
+  (= zysk w % depozytu przy 5x:      10%    25%    50%    75%   100%   150%   200%   250%)
+  bez stopu (kiedykolwiek w 30 dni)     97%    97%    94%    90%    86%    73%    57%    44%   (n = 154)
+  zanim cena pójdzie +10% (stop 10%)    84%    77%    63%    54%    47%    40%    29%    23%   (n = 154)
+  zanim cena pójdzie +5% (stop 5%)      74%    61%    46%    38%    32%    26%    21%    16%   (n = 154)
+  Bez przewagi (martyngał) szansa dojścia do spadku X przed stopem S wynosiłaby S/(S+X), np. 10% przed +10%: 50%, 20% przed +10%: 33%, 30% przed +10%: 25%.
+
+========================================================================================================================================================================================================
+Konto 200 USD: depozyt = ułamek aktualnego kapitału na transakcję (10% = 20 USD z 200), 120 transakcji (3 lata po 40; sekwencyjnie, bez nakładania pozycji), bootstrap 5000 ścieżek; stop 10%
+========================================================================================================================================================================================================
+  [A  stały cel 20% ceny (=+100% depozytu), cały — jak wcześniej] wynik z próby: średnio +17.1% depozytu
+      depozyt   5% kapitału: mediana     513 USD (p10    305, p90      863), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   1%
+      depozyt  10% kapitału: mediana    1116 USD (p10    398, p90     3125), dotyka 10 tys.  0.4%, ruina  0.0%, poniżej startu   2%
+      depozyt  20% kapitału: mediana    3288 USD (p10    433, p90    24980), dotyka 10 tys. 29.0%, ruina  0.3%, poniżej startu   3%
+  [A  stały cel 20% ceny (=+100% depozytu), cały — jak wcześniej] minus 8,5 pp na transakcję (połowa przewagi A, ostrożnie): średnio +8.6% depozytu
+      depozyt   5% kapitału: mediana     309 USD (p10    183, p90      521), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  14%
+      depozyt  10% kapitału: mediana     405 USD (p10    143, p90     1145), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  18%
+      depozyt  20% kapitału: mediana     431 USD (p10     46, p90     3391), dotyka 10 tys.  3.7%, ruina  6.5%, poniżej startu  34%
+  [I  50% przy 10%, reszta cel 20%, stop zostaje] wynik z próby: średnio +13.3% depozytu
+      depozyt   5% kapitału: mediana     421 USD (p10    280, p90      622), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   1%
+      depozyt  10% kapitału: mediana     786 USD (p10    354, p90     1758), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   1%
+      depozyt  20% kapitału: mediana    2190 USD (p10    455, p90    10713), dotyka 10 tys. 13.3%, ruina  0.0%, poniżej startu   3%
+  [I  50% przy 10%, reszta cel 20%, stop zostaje] minus 8,5 pp na transakcję (połowa przewagi A, ostrożnie): średnio +4.8% depozytu
+      depozyt   5% kapitału: mediana     254 USD (p10    168, p90      378), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  23%
+      depozyt  10% kapitału: mediana     290 USD (p10    128, p90      643), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  29%
+      depozyt  20% kapitału: mediana     283 USD (p10     58, p90     1471), dotyka 10 tys.  0.4%, ruina  3.1%, poniżej startu  39%
+  [J  50% przy 10%, reszta cel 20%, stop na wejście] wynik z próby: średnio +12.1% depozytu
+      depozyt   5% kapitału: mediana     396 USD (p10    273, p90      580), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   1%
+      depozyt  10% kapitału: mediana     719 USD (p10    338, p90     1511), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   2%
+      depozyt  20% kapitału: mediana    1903 USD (p10    395, p90     8206), dotyka 10 tys.  9.5%, ruina  0.1%, poniżej startu   3%
+  [J  50% przy 10%, reszta cel 20%, stop na wejście] minus 8,5 pp na transakcję (połowa przewagi A, ostrożnie): średnio +3.6% depozytu
+      depozyt   5% kapitału: mediana     237 USD (p10    162, p90      349), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  28%
+      depozyt  10% kapitału: mediana     258 USD (p10    121, p90      557), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  33%
+      depozyt  20% kapitału: mediana     234 USD (p10     50, p90     1055), dotyka 10 tys.  0.2%, ruina  4.1%, poniżej startu  44%
+  [K  50% przy 10%, reszta trailing 10%, bez celu] wynik z próby: średnio +10.8% depozytu
+      depozyt   5% kapitału: mediana     366 USD (p10    256, p90      528), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   2%
+      depozyt  10% kapitału: mediana     612 USD (p10    291, p90     1288), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   2%
+      depozyt  20% kapitału: mediana    1370 USD (p10    308, p90     5689), dotyka 10 tys.  5.3%, ruina  0.0%, poniżej startu   5%
+  [K  50% przy 10%, reszta trailing 10%, bez celu] minus 8,5 pp na transakcję (połowa przewagi A, ostrożnie): średnio +2.3% depozytu
+      depozyt   5% kapitału: mediana     219 USD (p10    151, p90      319), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  38%
+      depozyt  10% kapitału: mediana     221 USD (p10    107, p90      462), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  42%
+      depozyt  20% kapitału: mediana     171 USD (p10     36, p90      763), dotyka 10 tys.  0.0%, ruina  5.7%, poniżej startu  55%
+  [F  cały trailing 10% od dołka, bez celu] wynik z próby: średnio +10.3% depozytu
+      depozyt   5% kapitału: mediana     352 USD (p10    246, p90      512), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   2%
+      depozyt  10% kapitału: mediana     581 USD (p10    285, p90     1256), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu   3%
+      depozyt  20% kapitału: mediana    1221 USD (p10    310, p90     5145), dotyka 10 tys.  3.5%, ruina  0.0%, poniżej startu   4%
+  [F  cały trailing 10% od dołka, bez celu] minus 8,5 pp na transakcję (połowa przewagi A, ostrożnie): średnio +1.8% depozytu
+      depozyt   5% kapitału: mediana     212 USD (p10    148, p90      310), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  42%
+      depozyt  10% kapitału: mediana     214 USD (p10    104, p90      457), dotyka 10 tys.  0.0%, ruina  0.0%, poniżej startu  45%
+      depozyt  20% kapitału: mediana     156 USD (p10     38, p90      684), dotyka 10 tys.  0.0%, ruina  4.6%, poniżej startu  59%
+
+========================================================================================================================================================================================================
+Tempo nowych listingów (kontrakty NOWE z danymi) i funding najnowszych
+========================================================================================================================================================================================================
+  liczba NOWYCH kontraktów wg miesiąca startu (ostatnie 17 miesięcy): 2025-05:10, 2025-06:7, 2025-07:9, 2025-08:7, 2025-09:13, 2025-10:11, 2025-11:6, 2025-12:3, 2026-01:5, 2026-02:2, 2026-03:2, 2026-04:1, 2026-06:5, 2026-07:3, 2026-08:2, 2026-09:1, 2026-10:2
+  ostatnie 12 miesięcy w próbie: 43 kontraktów = 3.6 miesięcznie; ostatnie 5 miesięcy: 13 = 2.6 miesięcznie (kontrakty z listopada–grudnia nie mają jeszcze 50 godzin danych lub 24 h od startu)
+  NOWE kontrakty, których funding jest jeszcze dostępny w API (ostatnie 90 dni): 2
+   AXISUSDT: doby 1–11 po starcie 66 wypłat (6/dobę), średnia -0.3234% na wypłatę, min -1.5014%, max +0.0050%; short płaci/dostaje średnio -9.7% depozytu na dobę (minus = płaci)
+   CTUSDT: doby 1–11 po starcie 66 wypłat (6/dobę), średnia +0.0000% na wypłatę, min -0.0435%, max +0.0050%; short płaci/dostaje średnio +0.0% depozytu na dobę (minus = płaci)

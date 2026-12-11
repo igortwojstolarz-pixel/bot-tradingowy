@@ -1,0 +1,26 @@
+
+##### M5, stop low: wyzwoleń 510, średnie ryzyko 0.60%, z trendem H4: 167
+ cel 2R wszystkie     : N 510 skut.  30% | R brutto -0.11, netto przy koszcie 0,04%: -0.18 (t -3.0), 0,10%: -0.30, 0,18%: -0.45
+        z trendem     : N 167 skut.  33% | R brutto +0.00, netto przy koszcie 0,04%: -0.08 (t -0.7), 0,10%: -0.20, 0,18%: -0.36
+          I połowa    : N  96 skut.  32% | R brutto -0.03, netto przy koszcie 0,04%: -0.12 (t -0.8), 0,10%: -0.24, 0,18%: -0.41
+          II połowa   : N  71 skut.  34% | R brutto +0.04, netto przy koszcie 0,04%: -0.03 (t -0.2), 0,10%: -0.14, 0,18%: -0.29
+ cel 3R wszystkie     : N 510 skut.  23% | R brutto -0.08, netto przy koszcie 0,04%: -0.15 (t -2.1), 0,10%: -0.27, 0,18%: -0.42
+        z trendem     : N 167 skut.  27% | R brutto +0.09, netto przy koszcie 0,04%: +0.01 (t +0.1), 0,10%: -0.11, 0,18%: -0.27
+          I połowa    : N  96 skut.  25% | R brutto +0.00, netto przy koszcie 0,04%: -0.08 (t -0.5), 0,10%: -0.21, 0,18%: -0.38
+          II połowa   : N  71 skut.  30% | R brutto +0.21, netto przy koszcie 0,04%: +0.14 (t +0.6), 0,10%: +0.02, 0,18%: -0.13
+ cel 4R wszystkie     : N 510 skut.  17% | R brutto -0.08, netto przy koszcie 0,04%: -0.15 (t -1.8), 0,10%: -0.27, 0,18%: -0.42
+        z trendem     : N 167 skut.  22% | R brutto +0.15, netto przy koszcie 0,04%: +0.07 (t +0.4), 0,10%: -0.05, 0,18%: -0.21
+          I połowa    : N  96 skut.  20% | R brutto -0.01, netto przy koszcie 0,04%: -0.09 (t -0.5), 0,10%: -0.22, 0,18%: -0.39
+          II połowa   : N  71 skut.  24% | R brutto +0.36, netto przy koszcie 0,04%: +0.28 (t +1.1), 0,10%: +0.17, 0,18%: +0.02
+ cel 5R wszystkie     : N 510 skut.  13% | R brutto -0.10, netto przy koszcie 0,04%: -0.18 (t -1.9), 0,10%: -0.29, 0,18%: -0.44
+        z trendem     : N 167 skut.  18% | R brutto +0.17, netto przy koszcie 0,04%: +0.09 (t +0.5), 0,10%: -0.03, 0,18%: -0.19
+          I połowa    : N  96 skut.  17% | R brutto +0.00, netto przy koszcie 0,04%: -0.08 (t -0.4), 0,10%: -0.21, 0,18%: -0.38
+          II połowa   : N  71 skut.  20% | R brutto +0.39, netto przy koszcie 0,04%: +0.32 (t +1.1), 0,10%: +0.20, 0,18%: +0.05
+ cel 7R wszystkie     : N 510 skut.   7% | R brutto -0.18, netto przy koszcie 0,04%: -0.26 (t -2.6), 0,10%: -0.37, 0,18%: -0.52
+        z trendem     : N 167 skut.  11% | R brutto +0.02, netto przy koszcie 0,04%: -0.06 (t -0.3), 0,10%: -0.18, 0,18%: -0.34
+          I połowa    : N  96 skut.  12% | R brutto +0.07, netto przy koszcie 0,04%: -0.02 (t -0.1), 0,10%: -0.14, 0,18%: -0.31
+          II połowa   : N  71 skut.   8% | R brutto -0.03, netto przy koszcie 0,04%: -0.11 (t -0.4), 0,10%: -0.22, 0,18%: -0.37
+ cel 9R wszystkie     : N 510 skut.   6% | R brutto -0.12, netto przy koszcie 0,04%: -0.20 (t -1.8), 0,10%: -0.31, 0,18%: -0.47
+        z trendem     : N 167 skut.  10% | R brutto +0.21, netto przy koszcie 0,04%: +0.13 (t +0.5), 0,10%: +0.01, 0,18%: -0.15
+          I połowa    : N  96 skut.  11% | R brutto +0.27, netto przy koszcie 0,04%: +0.18 (t +0.5), 0,10%: +0.06, 0,18%: -0.11
+          II połowa   : N  71 skut.   8% | R brutto +0.13, netto przy koszcie 0,04%: +0.06 (t +0.2), 0,10%: -0.05, 0,18%: -0.20

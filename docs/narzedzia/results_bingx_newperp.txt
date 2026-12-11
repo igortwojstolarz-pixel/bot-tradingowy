@@ -1,0 +1,52 @@
+BingX: 335 kontraktów krypto USDT od 2025-01-01 (bez NC*), z danymi 335; świece 1H, wejście na otwarciu pierwszej świecy 1H po +24 h, 5x, poślizg 0,3%/strona, prowizja 0,05%/strona
+UWAGA: lista BingX zawiera tylko aktywne kontrakty (offTime=0 u wszystkich), więc wycofane nie są w próbie
+
+== Wariant A: stop 10%, cel 20% ceny
+-- bez funding
+  wszystkie                                        n=335 średnia   +4.5% (t +1.0) mediana  -53.5% zysk>0  39% funding śr. +0.0 pp
+  nowe (brak wcześniejszego wpisu na Bitget)       n=248 średnia  +11.0% (t +2.1) mediana  -53.5% zysk>0  43% funding śr. +0.0 pp
+  stare (już na Bitget wcześniej)                  n= 87 średnia  -13.9% (t -1.8) mediana  -53.5% zysk>0  28% funding śr. +0.0 pp
+  start 2025 (wszystkie)                           n=202 średnia   +6.9% (t +1.1) mediana  -53.5% zysk>0  41% funding śr. +0.0 pp
+  start 2026 (wszystkie)                           n=133 średnia   +0.9% (t +0.1) mediana  -53.5% zysk>0  37% funding śr. +0.0 pp
+-- z funding
+  wszystkie                                        n=335 średnia   +3.0% (t +0.7) mediana  -53.3% zysk>0  39% funding śr. -1.5 pp
+  nowe (brak wcześniejszego wpisu na Bitget)       n=248 średnia   +9.5% (t +1.8) mediana  -53.1% zysk>0  43% funding śr. -1.5 pp
+  stare (już na Bitget wcześniej)                  n= 87 średnia  -15.6% (t -2.1) mediana  -53.3% zysk>0  26% funding śr. -1.7 pp
+  start 2025 (wszystkie)                           n=202 średnia   +5.8% (t +0.9) mediana  -53.1% zysk>0  41% funding śr. -1.2 pp
+  start 2026 (wszystkie)                           n=133 średnia   -1.2% (t -0.2) mediana  -53.4% zysk>0  36% funding śr. -2.1 pp
+
+== Wariant H: stop 10%, trailing 15%
+-- bez funding
+  wszystkie                                        n=335 średnia   +4.4% (t +1.1) mediana  -21.0% zysk>0  39% funding śr. +0.0 pp
+  nowe (brak wcześniejszego wpisu na Bitget)       n=248 średnia   +8.7% (t +2.1) mediana  -10.4% zysk>0  44% funding śr. +0.0 pp
+  stare (już na Bitget wcześniej)                  n= 87 średnia   -7.8% (t -0.9) mediana  -33.9% zysk>0  24% funding śr. +0.0 pp
+  start 2025 (wszystkie)                           n=202 średnia   +7.8% (t +1.7) mediana  -16.4% zysk>0  41% funding śr. +0.0 pp
+  start 2026 (wszystkie)                           n=133 średnia   -0.7% (t -0.1) mediana  -25.2% zysk>0  36% funding śr. +0.0 pp
+-- z funding
+  wszystkie                                        n=335 średnia   +3.1% (t +0.8) mediana  -22.2% zysk>0  38% funding śr. -1.3 pp
+  nowe (brak wcześniejszego wpisu na Bitget)       n=248 średnia   +7.5% (t +1.8) mediana  -10.4% zysk>0  44% funding śr. -1.2 pp
+  stare (już na Bitget wcześniej)                  n= 87 średnia   -9.1% (t -1.1) mediana  -35.7% zysk>0  23% funding śr. -1.3 pp
+  start 2025 (wszystkie)                           n=202 średnia   +7.1% (t +1.6) mediana  -16.3% zysk>0  41% funding śr. -0.7 pp
+  start 2026 (wszystkie)                           n=133 średnia   -2.8% (t -0.4) mediana  -27.4% zysk>0  35% funding śr. -2.1 pp
+
+== Wariant J: TP1 50% przy -10%, BE, cel 20%
+-- bez funding
+  wszystkie                                        n=335 średnia   +1.8% (t +0.5) mediana  +21.5% zysk>0  54% funding śr. +0.0 pp
+  nowe (brak wcześniejszego wpisu na Bitget)       n=248 średnia   +7.6% (t +2.1) mediana  +21.5% zysk>0  59% funding śr. +0.0 pp
+  stare (już na Bitget wcześniej)                  n= 87 średnia  -14.8% (t -2.1) mediana  -53.5% zysk>0  38% funding śr. +0.0 pp
+  start 2025 (wszystkie)                           n=202 średnia   +3.2% (t +0.8) mediana  +21.5% zysk>0  55% funding śr. +0.0 pp
+  start 2026 (wszystkie)                           n=133 średnia   -0.3% (t -0.0) mediana  +21.5% zysk>0  51% funding śr. +0.0 pp
+-- z funding
+  wszystkie                                        n=335 średnia   +0.8% (t +0.2) mediana  +18.8% zysk>0  53% funding śr. -1.0 pp
+  nowe (brak wcześniejszego wpisu na Bitget)       n=248 średnia   +6.8% (t +1.9) mediana  +21.2% zysk>0  58% funding śr. -0.8 pp
+  stare (już na Bitget wcześniej)                  n= 87 średnia  -16.2% (t -2.3) mediana  -53.3% zysk>0  37% funding śr. -1.3 pp
+  start 2025 (wszystkie)                           n=202 średnia   +2.5% (t +0.7) mediana  +20.3% zysk>0  55% funding śr. -0.7 pp
+  start 2026 (wszystkie)                           n=133 średnia   -1.7% (t -0.3) mediana   -4.7% zysk>0  49% funding śr. -1.4 pp
+
+== Wariant A, tylko "nowe": podział na rok i na pół roku, z funding
+  2025 H1                                          n= 57 średnia  +44.4% (t +6.5) mediana  +93.8% zysk>0  67% funding śr. -2.1 pp
+  2025 H2                                          n= 97 średnia   -6.3% (t -1.4) mediana  -53.4% zysk>0  32% funding śr. -0.4 pp
+  2026 H1                                          n= 48 średnia  +15.1% (t +2.2) mediana  -53.0% zysk>0  48% funding śr. -2.7 pp
+  2026 H2                                          n= 46 średnia   -6.3% (t -1.3) mediana  -53.5% zysk>0  33% funding śr. -1.7 pp
+rodzaje wyjścia (nowe, A, z funding): {'stop': 141, 'cel': 105, 'czas': 2}
+kontrakty z ujemnym funding średnio poniżej -1 pp: 45 z 248

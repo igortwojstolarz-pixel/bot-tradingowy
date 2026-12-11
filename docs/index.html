@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skaner patternów BTC</title>
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#262d38;--tx:#d7dce2;--mut:#8b94a1;--up:#26a69a;--dn:#ef5350;--acc:#4c8dff}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+select,button{background:#1d242e;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sp{flex:1}
+#status{font-size:12px;color:var(--mut);padding:4px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+#status.err{color:#ffb3b0}
+details{background:var(--panel);border-bottom:1px solid var(--line);padding:6px 10px}
+summary{cursor:pointer;color:var(--mut)}
+.grid{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 4px}
+.grid label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+#chart{flex:1 1 55%;min-height:240px}
+#list{list-style:none;margin:0;padding:0;flex:0 0 34%;overflow:auto;background:var(--panel);border-top:1px solid var(--line)}
+#list li{display:flex;gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+#list li:active{background:#1d242e}
+.dir{width:18px;text-align:center;font-weight:700}
+.long .dir{color:var(--up)}.short .dir{color:var(--dn)}
+.nm{flex:1}.mt{color:var(--mut);font-size:12px}
+footer{font-size:11px;color:var(--mut);padding:5px 10px;background:var(--panel);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <select id="pair" aria-label="Para"></select>
+  <button data-tf="1H">H1</button><button data-tf="4H">H4</button><button data-tf="1D">D1</button>
+  <span class="sp"></span>
+  <button id="alert">Alerty: wył</button>
+</header>
+<div id="status">Ładowanie…</div>
+<details>
+  <summary>Patterny i filtry</summary>
+  <div class="grid" id="pats"></div>
+  <div class="grid">
+    <label><input type="checkbox" id="fZone"> tylko przy strefie swing</label>
+    <label><input type="checkbox" id="fTrend"> zgodnie z trendem wyższego interwału</label>
+    <label><input type="checkbox" id="fVol"> wolumen ≥ 1,5× MA20</label>
+  </div>
+</details>
+<div id="chart"></div>
+<ul id="list"></ul>
+<footer>Narzędzie pokazuje setupy, nie przewagę: backtesty Węża nie wykazały zysku. Alerty działają tylko przy otwartej stronie. Paper trading.</footer>
+
+<script src="lightweight-charts.js"></script>
+<script src="patterns.js"></script>
+<script>
+(function () {
+  'use strict';
+  const TF = { '1H': { ms: 3600e3, bg: '1H', bx: '1h', htf: 4 }, '4H': { ms: 4 * 3600e3, bg: '4H', bx: '4h', htf: 6 }, '1D': { ms: 24 * 3600e3, bg: '1D', bx: '1d', htf: 7 } };
+  const PAIRS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'DOGEUSDT'];
+  const NAME = { sweep: 'Sweep płynności', rejection: 'Odrzucenie swing', bos: 'BOS', choch: 'CHoCH', engulf: 'Objęcie', hammer: 'Młot / pin bar', fakey: 'Inside bar fakey', double: 'Podwójne dno / szczyt' };
+  const SHORT = { sweep: 'Sweep', rejection: 'Odrzucenie', bos: 'BOS', choch: 'CHoCH', engulf: 'Objęcie', hammer: 'Młot', fakey: 'Fakey', doublebottom: 'Dno x2', doubletop: 'Szczyt x2' };
+  const grp = t => (t === 'doublebottom' || t === 'doubletop') ? 'double' : t;
+
+  const defaults = { pair: 'BTCUSDT', tf: '4H', fZone: true, fTrend: true, fVol: false, alerts: false, pats: Object.fromEntries(Object.keys(NAME).map(k => [k, true])) };
+  let S = Object.assign({}, defaults);
+  try { const raw = localStorage.getItem('skaner.v1'); if (raw) S = Object.assign({}, defaults, JSON.parse(raw), { pats: Object.assign({}, defaults.pats, (JSON.parse(raw) || {}).pats) }); } catch (e) { /* brak storage */ }
+  const save = () => { try { localStorage.setItem('skaner.v1', JSON.stringify(S)); } catch (e) { /* ignoruj */ } };
+
+  const $ = id => document.getElementById(id);
+  const fmtDT = ms => new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
+  const fmtHM = ms => new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
+  const fmtD = ms => new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit' }).format(new Date(ms));
+  const fmtP = x => x >= 1000 ? x.toLocaleString('pl-PL', { maximumFractionDigits: 1 }) : x >= 1 ? x.toFixed(3) : x.toFixed(5);
+
+  // --- wykres ---
+  const chart = LightweightCharts.createChart($('chart'), {
+    layout: { background: { type: 'solid', color: '#0e1116' }, textColor: '#c5cbd3' },
+    grid: { vertLines: { color: '#1b2028' }, horzLines: { color: '#1b2028' } },
+    rightPriceScale: { borderColor: '#2a313b' },
+    timeScale: { borderColor: '#2a313b', timeVisible: true, secondsVisible: false,
+      tickMarkFormatter: (t, type) => type >= 3 ? fmtHM(t * 1000) : fmtD(t * 1000) },
+    localization: { timeFormatter: t => fmtDT(t * 1000) }
+  });
+  const series = chart.addCandlestickSeries({ upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350' });
+  const vol = chart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: 'vol', lastValueVisible: false, priceLineVisible: false });
+  chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+  const volMa = chart.addLineSeries({ priceScaleId: 'vol', color: '#e0b341', lineWidth: 1, lastValueVisible: false, priceLineVisible: false });
+  new ResizeObserver(() => chart.applyOptions({ width: $('chart').clientWidth, height: $('chart').clientHeight })).observe($('chart'));
+
+  // --- stan ---
+  let candles = [], seen = new Set(), firstLoad = true, level = null, timer = null, audio = null, lastOk = 0;
+  const tfms = () => TF[S.tf].ms;
+
+  async function getJson(u) {
+    const r = await fetch(u, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+  async function fromBitget(pair, tf) {
+    const j = await getJson(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${pair}&productType=usdt-futures&granularity=${TF[tf].bg}&limit=1000`);
+    if (j.code !== '00000') throw new Error('Bitget: ' + (j.msg || j.code));
+    return j.data.map(x => ({ t: +x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], v: +x[5] }));
+  }
+  async function fromBingx(pair, tf) {
+    const j = await getJson(`https://open-api.bingx.com/openApi/swap/v3/quote/klines?symbol=${pair.replace('USDT', '-USDT')}&interval=${TF[tf].bx}&limit=1000`);
+    if (j.code !== 0) throw new Error('BingX: ' + (j.msg || j.code));
+    return j.data.map(x => ({ t: +x.time, o: +x.open, h: +x.high, l: +x.low, c: +x.close, v: +x.volume }));
+  }
+  async function load() {
+    let src = 'Bitget', data, errs = [];
+    try { data = await fromBitget(S.pair, S.tf); } catch (e) { errs.push('Bitget: ' + e.message); }
+    if (!data) { try { data = await fromBingx(S.pair, S.tf); src = 'BingX'; } catch (e) { errs.push('BingX: ' + e.message); } }
+    if (!data) throw new Error(errs.join(' | ') + ' (możliwa blokada CORS lub brak sieci)');
+    data = data.filter(x => x.t === x.t && x.c === x.c).sort((a, b) => a.t - b.t);
+    return { data, src };
+  }
+
+  function visibleSignals() {
+    const closed = candles.filter(x => x.t + tfms() <= Date.now() + 5000);
+    if (closed.length < 60) return { sigs: [], closed, bias: null };
+    const det = Patterns.detect(closed), bias = Patterns.htfBias(closed, TF[S.tf].htf, 50);
+    const sigs = det.signals.filter(s => S.pats[grp(s.type)] &&
+      (!S.fZone || s.atZone) &&
+      (!S.fTrend || (s.dir === 'long' ? bias[s.i] > 0 : bias[s.i] < 0)) &&
+      (!S.fVol || s.volx >= 1.5));
+    return { sigs, closed, bias };
+  }
+
+  function render(full) {
+    if (full) {
+      series.setData(candles.map(x => ({ time: x.t / 1000, open: x.o, high: x.h, low: x.l, close: x.c })));
+      vol.setData(candles.map(x => ({ time: x.t / 1000, value: x.v, color: x.c >= x.o ? '#26a69a55' : '#ef535055' })));
+      const ma = Patterns.sma(candles.map(x => x.v), 20);
+      volMa.setData(candles.map((x, i) => ma[i] === ma[i] ? { time: x.t / 1000, value: ma[i] } : null).filter(Boolean));
+    } else {
+      const x = candles[candles.length - 1];
+      series.update({ time: x.t / 1000, open: x.o, high: x.h, low: x.l, close: x.c });
+      vol.update({ time: x.t / 1000, value: x.v, color: x.c >= x.o ? '#26a69a55' : '#ef535055' });
+    }
+    const { sigs, closed, bias } = visibleSignals();
+    const lastN = sigs.slice(-40), withText = new Set(lastN.slice(-25));
+    series.setMarkers(sigs.slice(-150).map(s => ({
+      time: s.t / 1000, position: s.dir === 'long' ? 'belowBar' : 'aboveBar', shape: s.dir === 'long' ? 'arrowUp' : 'arrowDown',
+      color: s.dir === 'long' ? '#26a69a' : '#ef5350', text: withText.has(s) ? SHORT[s.type] : ''
+    })));
+    // nowe sygnały (nie alarmujemy przy pierwszym wczytaniu)
+    for (const s of sigs) {
+      const key = S.pair + S.tf + '|' + s.t + '|' + s.type + '|' + s.dir;
+      if (!seen.has(key)) { seen.add(key); if (!firstLoad && S.alerts && s.i >= closed.length - 2) notify(s); }
+    }
+    firstLoad = false;
+    const ul = $('list'); ul.textContent = '';
+    for (const s of sigs.slice(-40).reverse()) {
+      const li = document.createElement('li'); li.className = s.dir;
+      const d = document.createElement('span'); d.className = 'dir'; d.textContent = s.dir === 'long' ? '▲' : '▼';
+      const n = document.createElement('span'); n.className = 'nm'; n.textContent = SHORT[s.type] + (s.atZone ? '' : ' (poza strefą)');
+      const m = document.createElement('span'); m.className = 'mt';
+      m.textContent = fmtDT(s.t) + ' · ' + fmtP(closed[s.i].c) + (s.volx === s.volx ? ' · vol ' + s.volx.toFixed(1) + '×' : '');
+      li.append(d, n, m);
+      li.onclick = () => focusSignal(s);
+      ul.appendChild(li);
+    }
+    if (!sigs.length) { const li = document.createElement('li'); li.textContent = 'Brak sygnałów przy tych filtrach.'; ul.appendChild(li); }
+    const last = candles[candles.length - 1];
+    const noBias = S.fTrend && bias && !bias[bias.length - 1];
+    $('status').className = '';
+    $('status').textContent = `${S.pair} ${S.tf} · cena ${fmtP(last.c)} · sygnałów ${sigs.length}` + (noBias ? ' · brak trendu wyższego interwału (za mało danych)' : '') + ` · odświeżono ${fmtHM(lastOk)}`;
+  }
+
+  function focusSignal(s) {
+    const sec = tfms() / 1000;
+    chart.timeScale().setVisibleRange({ from: s.t / 1000 - 50 * sec, to: s.t / 1000 + 25 * sec });
+    if (level) { series.removePriceLine(level); level = null; }
+    if (s.level) level = series.createPriceLine({ price: s.level, color: '#e0b341', lineWidth: 1, lineStyle: 2, title: SHORT[s.type] });
+  }
+
+  function notify(s) {
+    const msg = `${SHORT[s.type]} ${s.dir === 'long' ? 'LONG' : 'SHORT'} · ${S.pair} ${S.tf}`;
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = s.dir === 'long' ? 880 : 440; g.gain.value = 0.15; o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.25);
+    } catch (e) { /* bez dźwięku */ }
+    try { if ('Notification' in window && Notification.permission === 'granted') new Notification(msg); } catch (e) { /* bez powiadomień */ }
+    document.title = '● ' + msg;
+  }
+
+  async function tick(initial) {
+    try {
+      const { data, src } = await load();
+      lastOk = Date.now();
+      if (initial || !candles.length) { candles = data; render(true); chart.timeScale().scrollToRealTime(); }
+      else {
+        const map = new Map(candles.map(x => [x.t, x])); for (const x of data) map.set(x.t, x);
+        candles = [...map.values()].sort((a, b) => a.t - b.t);
+        render(false);
+      }
+      $('status').title = 'Źródło: ' + src;
+    } catch (e) {
+      $('status').className = 'err'; $('status').textContent = 'Błąd danych: ' + e.message;
+    }
+  }
+
+  function restart() {
+    clearInterval(timer); candles = []; seen = new Set(); firstLoad = true; level = null;
+    series.setData([]); vol.setData([]); volMa.setData([]); series.setMarkers([]); $('list').textContent = ''; document.title = 'Skaner patternów BTC';
+    $('status').className = ''; $('status').textContent = 'Ładowanie…';
+    tick(true); timer = setInterval(() => tick(false), 20000);
+  }
+
+  // --- interfejs ---
+  for (const p of PAIRS) { const o = document.createElement('option'); o.value = o.textContent = p; $('pair').appendChild(o); }
+  $('pair').value = S.pair; $('pair').onchange = () => { S.pair = $('pair').value; save(); restart(); };
+  const syncTf = () => document.querySelectorAll('[data-tf]').forEach(b => b.classList.toggle('on', b.dataset.tf === S.tf));
+  document.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { S.tf = b.dataset.tf; save(); syncTf(); restart(); });
+  for (const k of Object.keys(NAME)) {
+    const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!S.pats[k];
+    c.onchange = () => { S.pats[k] = c.checked; save(); if (candles.length) render(false); };
+    l.append(c, ' ' + NAME[k]); $('pats').appendChild(l);
+  }
+  for (const k of ['fZone', 'fTrend', 'fVol']) { const c = $(k); c.checked = !!S[k]; c.onchange = () => { S[k] = c.checked; save(); if (candles.length) render(false); }; }
+  const syncAlert = () => { $('alert').textContent = 'Alerty: ' + (S.alerts ? 'wł' : 'wył'); $('alert').classList.toggle('on', S.alerts); };
+  $('alert').onclick = async () => {
+    S.alerts = !S.alerts; save(); syncAlert();
+    if (S.alerts) { try { if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission(); } catch (e) { /* ignoruj */ } try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { /* ignoruj */ } }
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) document.title = 'Skaner patternów BTC'; });
+  syncTf(); syncAlert(); restart();
+})();
+</script>
+</body>
+</html>

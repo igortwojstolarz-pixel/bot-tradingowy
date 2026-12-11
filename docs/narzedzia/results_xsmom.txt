@@ -1,0 +1,18 @@
+SIŁA WZGLĘDNA (D1, 9 par, od 2021-01-01), long top-3 / short bottom-3, opłata taker 0,06% za stronę; "mom" = kupuj najsilniejsze, "rev" = kupuj najsłabsze
+L = okno zwrotu (dni), H = trzymanie (dni). Wynik: średnio na okres, brutto/netto, t (netto), Sharpe roczny netto, netto w 1./2. połowie, liczba okresów
+testów: 48 (24 kombinacje × 2 kierunki; kierunki są lustrzane, więc niezależnych 24); próg Bonferroniego |t| ≥ 3,0
+mom L=60 H=14 | n=139 brutto   4.88% netto   4.80% t=  1.0 Sharpe  0.44 | poł.   9.11% /   0.56%
+mom L=60 H= 3 | n=655 brutto   0.86% netto   0.83% t=  1.0 Sharpe  0.44 | poł.   1.65% /   0.00%
+mom L=60 H= 1 | n=1967 brutto   0.30% netto   0.28% t=  1.0 Sharpe  0.42 | poł.   0.56% /   0.00%
+rev L=30 H=14 | n=141 brutto   4.79% netto   4.68% t=  1.0 Sharpe  0.41 | poł.   9.30% /   0.13%
+mom L=60 H= 7 | n=280 brutto   2.00% netto   1.95% t=  0.9 Sharpe  0.41 | poł.   4.04% /  -0.15%
+rev L= 3 H= 7 | n=288 brutto   1.83% netto   1.68% t=  0.8 Sharpe  0.36 | poł.   3.16% /   0.20%
+rev L=30 H= 7 | n=284 brutto   1.77% netto   1.70% t=  0.8 Sharpe  0.36 | poł.   3.68% /  -0.28%
+rev L= 7 H= 7 | n=288 brutto   1.61% netto   1.45% t=  0.7 Sharpe  0.30 | poł.   3.27% /  -0.37%
+rev L=60 H=14 | n=139 brutto  -4.88% netto  -4.96% t= -1.1 Sharpe -0.46 | poł.  -9.26% /  -0.72%
+mom L= 3 H= 3 | n=674 brutto  -0.70% netto  -0.86% t= -1.1 Sharpe -0.47 | poł.  -1.49% /  -0.23%
+rev L=60 H= 3 | n=655 brutto  -0.86% netto  -0.90% t= -1.1 Sharpe -0.48 | poł.  -1.72% /  -0.07%
+rev L=60 H= 1 | n=1967 brutto  -0.30% netto  -0.32% t= -1.1 Sharpe -0.48 | poł.  -0.59% /  -0.05%
+
+momentum: dodatnie netto w 8/24 kombinacji; średnie netto  -0.67% na okres; reversal: dodatnie w 16/24
+najlepsze momentum L=60 H=14: long top-3 netto   5.41% na okres vs koszyk równo ważony   2.83% (bez opłat)

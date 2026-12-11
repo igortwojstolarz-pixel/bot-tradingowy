@@ -1,0 +1,500 @@
+
+======================================================================================================================================================
+FILTR BTC NA NOWYCH KONTRAKTACH (start razem ze spotem lub przed); wynik w % depozytu przy dźwigni 5x, cel +100% depozytu, stop 10% ceny
+======================================================================================================================================================
+Stan BTC liczony w chwili wejścia wyłącznie z zamkniętych świec (bez zaglądania w przyszłość).
+
+[NOWE, wejście +24 h, stop 10%]   baza: n=154
+  zawsze SHORT                           n=154  cel  47%  średnia  +17.1%  mediana  -53.6%  t=  2.7
+  zawsze LONG                            n=154  cel  24%  średnia  -16.9%  mediana  -53.6%  t= -3.3
+  H4: ostatnia świeca zielona — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 82  cel  44%  średnia  +12.3%  mediana  -53.6%  t=  1.3
+      short gdy BTC w górę                 n= 72  cel  50%  średnia  +22.7%  mediana  +66.4%  t=  2.7
+      long gdy BTC w górę                  n= 72  cel  21%  średnia  -22.4%  mediana  -53.6%  t= -3.5
+      long gdy BTC w dół                   n= 82  cel  27%  średnia  -12.1%  mediana  -53.6%  t= -1.6
+      REGUŁA: w górę=long, w dół=short     n=154  cel  33%  średnia   -3.9%  mediana  -53.6%  t= -0.8   różnica do samego shorta -21.0% (t=-3.5)
+  H4: cena nad EMA20 — BTC w górę  48% czasu
+      short gdy BTC w dół                  n= 80  cel  41%  średnia   +8.3%  mediana  -53.6%  t=  1.0
+      short gdy BTC w górę                 n= 74  cel  53%  średnia  +26.7%  mediana  +96.4%  t=  3.3
+      long gdy BTC w górę                  n= 74  cel  16%  średnia  -29.3%  mediana  -53.6%  t= -4.5
+      long gdy BTC w dół                   n= 80  cel  31%  średnia   -5.5%  mediana  -53.6%  t= -0.9
+      REGUŁA: w górę=long, w dół=short     n=154  cel  29%  średnia   -9.8%  mediana  -53.6%  t= -2.5   różnica do samego shorta -26.9% (t=-4.3)
+  H4: cena nad EMA50 — BTC w górę  55% czasu
+      short gdy BTC w dół                  n= 70  cel  41%  średnia   +8.5%  mediana  -53.6%  t=  1.0
+      short gdy BTC w górę                 n= 84  cel  51%  średnia  +24.3%  mediana  +96.4%  t=  2.6
+      long gdy BTC w górę                  n= 84  cel  18%  średnia  -25.6%  mediana  -53.6%  t= -3.7
+      long gdy BTC w dół                   n= 70  cel  31%  średnia   -6.5%  mediana  -53.6%  t= -1.0
+      REGUŁA: w górę=long, w dół=short     n=154  cel  29%  średnia  -10.1%  mediana  -53.6%  t= -2.0   różnica do samego shorta -27.2% (t=-3.3)
+  H4: wzrost z 7 dni — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 62  cel  40%  średnia   +6.9%  mediana  -53.6%  t=  0.7
+      short gdy BTC w górę                 n= 92  cel  51%  średnia  +24.0%  mediana  +96.4%  t=  2.7
+      long gdy BTC w górę                  n= 92  cel  17%  średnia  -26.4%  mediana  -53.6%  t= -3.8
+      long gdy BTC w dół                   n= 62  cel  34%  średnia   -2.8%  mediana  -53.6%  t= -0.4
+      REGUŁA: w górę=long, w dół=short     n=154  cel  27%  średnia  -13.0%  mediana  -53.6%  t= -2.3   różnica do samego shorta -30.1% (t=-3.2)
+  D1: ostatnia świeca zielona — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 81  cel  43%  średnia  +11.2%  mediana  -53.6%  t=  1.6
+      short gdy BTC w górę                 n= 73  cel  51%  średnia  +23.7%  mediana  +96.4%  t=  2.5
+      long gdy BTC w górę                  n= 73  cel  18%  średnia  -26.9%  mediana  -53.6%  t= -4.0
+      long gdy BTC w dół                   n= 81  cel  30%  średnia   -7.9%  mediana  -53.6%  t= -1.2
+      REGUŁA: w górę=long, w dół=short     n=154  cel  31%  średnia   -6.8%  mediana  -53.6%  t= -1.5   różnica do samego shorta -24.0% (t=-3.2)
+  D1: cena nad EMA20 — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 64  cel  38%  średnia   +2.6%  mediana  -53.6%  t=  0.4
+      short gdy BTC w górę                 n= 90  cel  53%  średnia  +27.4%  mediana  +96.4%  t=  2.9
+      long gdy BTC w górę                  n= 90  cel  14%  średnia  -30.8%  mediana  -53.6%  t= -5.2
+      long gdy BTC w dół                   n= 64  cel  38%  średnia   +2.6%  mediana  -53.6%  t=  0.4
+      REGUŁA: w górę=long, w dół=short     n=154  cel  24%  średnia  -16.9%  mediana  -53.6%  t= -2.9   różnica do samego shorta -34.0% (t=-3.4)
+  D1: cena nad EMA50 — BTC w górę  54% czasu
+      short gdy BTC w dół                  n= 71  cel  37%  średnia   +2.6%  mediana  -53.6%  t=  0.4
+      short gdy BTC w górę                 n= 83  cel  55%  średnia  +29.5%  mediana  +96.4%  t=  3.2
+      long gdy BTC w górę                  n= 83  cel  13%  średnia  -32.5%  mediana  -53.6%  t= -5.1
+      long gdy BTC w dół                   n= 71  cel  37%  średnia   +1.3%  mediana  -53.6%  t=  0.2
+      REGUŁA: w górę=long, w dół=short     n=154  cel  24%  średnia  -16.3%  mediana  -53.6%  t= -2.6   różnica do samego shorta -33.4% (t=-3.3)
+  D1: wzrost z 7 dni — BTC w górę  56% czasu
+      short gdy BTC w dół                  n= 68  cel  41%  średnia   +8.2%  mediana  -53.6%  t=  0.9
+      short gdy BTC w górę                 n= 86  cel  51%  średnia  +24.2%  mediana  +96.4%  t=  2.3
+      long gdy BTC w górę                  n= 86  cel  21%  średnia  -21.0%  mediana  -53.6%  t= -2.9
+      long gdy BTC w dół                   n= 68  cel  28%  średnia  -11.7%  mediana  -53.6%  t= -1.9
+      REGUŁA: w górę=long, w dół=short     n=154  cel  30%  średnia   -8.1%  mediana  -53.6%  t= -1.4   różnica do samego shorta -25.3% (t=-2.7)
+
+[NOWE, wejście +4 h, stop 10%]   baza: n=154
+  zawsze SHORT                           n=154  cel  39%  średnia   +5.5%  mediana  -53.6%  t=  1.0
+  zawsze LONG                            n=154  cel  36%  średnia   +0.6%  mediana  -53.6%  t=  0.1
+  H4: ostatnia świeca zielona — BTC w górę  44% czasu
+      short gdy BTC w dół                  n= 86  cel  38%  średnia   +4.0%  mediana  -53.6%  t=  0.6
+      short gdy BTC w górę                 n= 68  cel  40%  średnia   +7.5%  mediana  -53.6%  t=  0.8
+      long gdy BTC w górę                  n= 68  cel  31%  średnia   -5.9%  mediana  -53.6%  t= -0.8
+      long gdy BTC w dół                   n= 86  cel  40%  średnia   +5.7%  mediana  -53.6%  t=  0.8
+      REGUŁA: w górę=long, w dół=short     n=154  cel  35%  średnia   -0.4%  mediana  -53.6%  t= -0.1   różnica do samego shorta  -5.9% (t=-0.9)
+  H4: cena nad EMA20 — BTC w górę  56% czasu
+      short gdy BTC w dół                  n= 68  cel  37%  średnia   +1.5%  mediana  -53.6%  t=  0.2
+      short gdy BTC w górę                 n= 86  cel  41%  średnia   +8.7%  mediana  -53.6%  t=  1.1
+      long gdy BTC w górę                  n= 86  cel  34%  średnia   -1.9%  mediana  -53.6%  t= -0.3
+      long gdy BTC w dół                   n= 68  cel  38%  średnia   +3.8%  mediana  -53.6%  t=  0.4
+      REGUŁA: w górę=long, w dół=short     n=154  cel  35%  średnia   -0.4%  mediana  -53.6%  t= -0.1   różnica do samego shorta  -5.9% (t=-0.8)
+  H4: cena nad EMA50 — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 61  cel  43%  średnia  +10.3%  mediana  -53.6%  t=  1.3
+      short gdy BTC w górę                 n= 93  cel  37%  średnia   +2.4%  mediana  -53.6%  t=  0.3
+      long gdy BTC w górę                  n= 93  cel  37%  średnia   +2.3%  mediana  -53.6%  t=  0.4
+      long gdy BTC w dół                   n= 61  cel  34%  średnia   -2.0%  mediana  -53.6%  t= -0.2
+      REGUŁA: w górę=long, w dół=short     n=154  cel  39%  średnia   +5.5%  mediana  -53.6%  t=  1.0   różnica do samego shorta  -0.1% (t=-0.0)
+  H4: wzrost z 7 dni — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 64  cel  34%  średnia   -2.0%  mediana  -53.6%  t= -0.2
+      short gdy BTC w górę                 n= 90  cel  42%  średnia  +10.9%  mediana  -53.6%  t=  1.2
+      long gdy BTC w górę                  n= 90  cel  31%  średnia   -5.9%  mediana  -53.6%  t= -0.9
+      long gdy BTC w dół                   n= 64  cel  42%  średnia   +9.7%  mediana  -53.6%  t=  1.1
+      REGUŁA: w górę=long, w dół=short     n=154  cel  32%  średnia   -4.3%  mediana  -53.6%  t= -0.7   różnica do samego shorta  -9.8% (t=-1.3)
+  D1: ostatnia świeca zielona — BTC w górę  51% czasu
+      short gdy BTC w dół                  n= 76  cel  41%  średnia   +9.0%  mediana  -53.6%  t=  1.1
+      short gdy BTC w górę                 n= 78  cel  37%  średnia   +2.2%  mediana  -53.6%  t=  0.3
+      long gdy BTC w górę                  n= 78  cel  40%  średnia   +6.0%  mediana  -53.6%  t=  0.7
+      long gdy BTC w dół                   n= 76  cel  32%  średnia   -5.0%  mediana  -53.6%  t= -0.5
+      REGUŁA: w górę=long, w dół=short     n=154  cel  40%  średnia   +7.5%  mediana  -53.6%  t=  1.1   różnica do samego shorta  +1.9% (t= 0.3)
+  D1: cena nad EMA20 — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 65  cel  42%  średnia  +10.3%  mediana  -53.6%  t=  1.4
+      short gdy BTC w górę                 n= 89  cel  37%  średnia   +2.0%  mediana  -53.6%  t=  0.2
+      long gdy BTC w górę                  n= 89  cel  34%  średnia   -2.0%  mediana  -53.6%  t= -0.3
+      long gdy BTC w dół                   n= 65  cel  38%  średnia   +4.1%  mediana  -53.6%  t=  0.5
+      REGUŁA: w górę=long, w dół=short     n=154  cel  37%  średnia   +3.2%  mediana  -53.6%  t=  0.6   różnica do samego shorta  -2.3% (t=-0.4)
+  D1: cena nad EMA50 — BTC w górę  53% czasu
+      short gdy BTC w dół                  n= 72  cel  39%  średnia   +6.2%  mediana  -53.6%  t=  1.0
+      short gdy BTC w górę                 n= 82  cel  39%  średnia   +4.9%  mediana  -53.6%  t=  0.5
+      long gdy BTC w górę                  n= 82  cel  34%  średnia   -1.2%  mediana  -53.6%  t= -0.2
+      long gdy BTC w dół                   n= 72  cel  38%  średnia   +2.6%  mediana  -53.6%  t=  0.3
+      REGUŁA: w górę=long, w dół=short     n=154  cel  36%  średnia   +2.2%  mediana  -53.6%  t=  0.5   różnica do samego shorta  -3.3% (t=-0.4)
+  D1: wzrost z 7 dni — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 64  cel  42%  średnia   +9.7%  mediana  -53.6%  t=  1.3
+      short gdy BTC w górę                 n= 90  cel  37%  średnia   +2.6%  mediana  -53.6%  t=  0.3
+      long gdy BTC w górę                  n= 90  cel  33%  średnia   -2.6%  mediana  -53.6%  t= -0.4
+      long gdy BTC w dół                   n= 64  cel  39%  średnia   +5.0%  mediana  -53.6%  t=  0.6
+      REGUŁA: w górę=long, w dół=short     n=154  cel  37%  średnia   +2.5%  mediana  -53.6%  t=  0.4   różnica do samego shorta  -3.0% (t=-0.4)
+
+[NOWE, wejście +1 h, stop 10%]   baza: n=154
+  zawsze SHORT                           n=154  cel  32%  średnia   -4.3%  mediana  -53.6%  t= -0.8
+  zawsze LONG                            n=154  cel  44%  średnia  +13.2%  mediana  -53.6%  t=  1.7
+  H4: ostatnia świeca zielona — BTC w górę  42% czasu
+      short gdy BTC w dół                  n= 89  cel  33%  średnia   -4.7%  mediana  -53.6%  t= -0.7
+      short gdy BTC w górę                 n= 65  cel  32%  średnia   -3.6%  mediana  -53.6%  t= -0.5
+      long gdy BTC w górę                  n= 65  cel  40%  średnia   +6.4%  mediana  -53.6%  t=  0.9
+      long gdy BTC w dół                   n= 89  cel  47%  średnia  +18.2%  mediana  -53.6%  t=  1.8
+      REGUŁA: w górę=long, w dół=short     n=154  cel  36%  średnia   -0.0%  mediana  -53.6%  t= -0.0   różnica do samego shorta  +4.2% (t= 0.8)
+  H4: cena nad EMA20 — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 61  cel  34%  średnia   -2.0%  mediana  -53.6%  t= -0.2
+      short gdy BTC w górę                 n= 93  cel  31%  średnia   -5.8%  mediana  -53.6%  t= -0.8
+      long gdy BTC w górę                  n= 93  cel  44%  średnia  +13.5%  mediana  -53.6%  t=  1.6
+      long gdy BTC w dół                   n= 61  cel  44%  średnia  +12.8%  mediana  -53.6%  t=  1.1
+      REGUŁA: w górę=long, w dół=short     n=154  cel  40%  średnia   +7.4%  mediana  -53.6%  t=  1.4   różnica do samego shorta +11.7% (t= 1.3)
+  H4: cena nad EMA50 — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 61  cel  36%  średnia   +0.5%  mediana  -53.6%  t=  0.1
+      short gdy BTC w górę                 n= 93  cel  30%  średnia   -7.4%  mediana  -53.6%  t= -1.0
+      long gdy BTC w górę                  n= 93  cel  47%  średnia  +18.4%  mediana  -53.6%  t=  1.8
+      long gdy BTC w dół                   n= 61  cel  39%  średnia   +5.4%  mediana  -53.6%  t=  0.5
+      REGUŁA: w górę=long, w dół=short     n=154  cel  43%  średnia  +11.3%  mediana  -53.6%  t=  2.0   różnica do samego shorta +15.5% (t= 1.6)
+  H4: wzrost z 7 dni — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 62  cel  34%  średnia   -2.8%  mediana  -53.6%  t= -0.4
+      short gdy BTC w górę                 n= 92  cel  32%  średnia   -5.3%  mediana  -53.6%  t= -0.6
+      long gdy BTC w górę                  n= 92  cel  47%  średnia  +17.5%  mediana  -53.6%  t=  1.8
+      long gdy BTC w dół                   n= 62  cel  40%  średnia   +6.9%  mediana  -53.6%  t=  0.7
+      REGUŁA: w górę=long, w dół=short     n=154  cel  42%  średnia   +9.3%  mediana  -53.6%  t=  1.7   różnica do samego shorta +13.6% (t= 1.3)
+  D1: ostatnia świeca zielona — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 61  cel  30%  średnia   -7.7%  mediana  -53.6%  t= -0.8
+      short gdy BTC w górę                 n= 93  cel  34%  średnia   -2.0%  mediana  -53.6%  t= -0.3
+      long gdy BTC w górę                  n= 93  cel  46%  średnia  +15.8%  mediana  -53.6%  t=  1.7
+      long gdy BTC w dół                   n= 61  cel  41%  średnia   +9.4%  mediana  -53.6%  t=  0.8
+      REGUŁA: w górę=long, w dół=short     n=154  cel  40%  średnia   +6.4%  mediana  -53.6%  t=  1.1   różnica do samego shorta +10.7% (t= 1.1)
+  D1: cena nad EMA20 — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 64  cel  33%  średnia   -2.9%  mediana  -53.6%  t= -0.4
+      short gdy BTC w górę                 n= 90  cel  32%  średnia   -5.3%  mediana  -53.6%  t= -0.7
+      long gdy BTC w górę                  n= 90  cel  48%  średnia  +19.1%  mediana  -53.6%  t=  1.8
+      long gdy BTC w dół                   n= 64  cel  39%  średnia   +5.0%  mediana  -53.6%  t=  0.5
+      REGUŁA: w górę=long, w dół=short     n=154  cel  42%  średnia  +10.0%  mediana  -53.6%  t=  1.5   różnica do samego shorta +14.2% (t= 1.4)
+  D1: cena nad EMA50 — BTC w górę  55% czasu
+      short gdy BTC w dół                  n= 69  cel  32%  średnia   -4.4%  mediana  -53.6%  t= -0.5
+      short gdy BTC w górę                 n= 85  cel  33%  średnia   -4.2%  mediana  -53.6%  t= -0.6
+      long gdy BTC w górę                  n= 85  cel  49%  średnia  +21.6%  mediana  +38.5%  t=  2.3
+      long gdy BTC w dół                   n= 69  cel  38%  średnia   +2.9%  mediana  -53.6%  t=  0.3
+      REGUŁA: w górę=long, w dół=short     n=154  cel  42%  średnia  +10.0%  mediana  -53.6%  t=  1.5   różnica do samego shorta +14.2% (t= 1.6)
+  D1: wzrost z 7 dni — BTC w górę  59% czasu
+      short gdy BTC w dół                  n= 63  cel  37%  średnia   +1.2%  mediana  -53.6%  t=  0.2
+      short gdy BTC w górę                 n= 91  cel  30%  średnia   -8.0%  mediana  -53.6%  t= -0.9
+      long gdy BTC w górę                  n= 91  cel  44%  średnia  +13.3%  mediana  -53.6%  t=  1.4
+      long gdy BTC w dół                   n= 63  cel  44%  średnia  +13.1%  mediana  -53.6%  t=  1.4
+      REGUŁA: w górę=long, w dół=short     n=154  cel  41%  średnia   +8.4%  mediana  -53.6%  t=  1.5   różnica do samego shorta +12.6% (t= 1.2)
+
+[NOWE, wejście +3 dni, stop 10%]   baza: n=154
+  zawsze SHORT                           n=154  cel  39%  średnia   +4.8%  mediana  -53.6%  t=  0.8
+  zawsze LONG                            n=154  cel  32%  średnia   -5.3%  mediana  -53.6%  t= -1.0
+  H4: ostatnia świeca zielona — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 82  cel  32%  średnia   -6.0%  mediana  -53.6%  t= -0.7
+      short gdy BTC w górę                 n= 72  cel  47%  średnia  +17.2%  mediana  -53.6%  t=  2.1
+      long gdy BTC w górę                  n= 72  cel  25%  średnia  -16.1%  mediana  -53.6%  t= -2.1
+      long gdy BTC w dół                   n= 82  cel  38%  średnia   +4.2%  mediana  -53.6%  t=  0.5
+      REGUŁA: w górę=long, w dół=short     n=154  cel  29%  średnia  -10.7%  mediana  -53.6%  t= -1.8   różnica do samego shorta -15.6% (t=-2.2)
+  H4: cena nad EMA20 — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 82  cel  33%  średnia   -4.2%  mediana  -53.6%  t= -0.5
+      short gdy BTC w górę                 n= 72  cel  46%  średnia  +15.1%  mediana  -53.6%  t=  1.8
+      long gdy BTC w górę                  n= 72  cel  31%  średnia   -7.8%  mediana  -53.6%  t= -1.1
+      long gdy BTC w dół                   n= 82  cel  33%  średnia   -3.2%  mediana  -53.6%  t= -0.4
+      REGUŁA: w górę=long, w dół=short     n=154  cel  32%  średnia   -5.9%  mediana  -53.6%  t= -1.0   różnica do samego shorta -10.7% (t=-1.6)
+  H4: cena nad EMA50 — BTC w górę  53% czasu
+      short gdy BTC w dół                  n= 72  cel  33%  średnia   -3.6%  mediana  -53.6%  t= -0.4
+      short gdy BTC w górę                 n= 82  cel  44%  średnia  +12.3%  mediana  -53.6%  t=  1.7
+      long gdy BTC w górę                  n= 82  cel  34%  średnia   -1.3%  mediana  -53.6%  t= -0.2
+      long gdy BTC w dół                   n= 72  cel  29%  średnia   -9.9%  mediana  -53.6%  t= -1.2
+      REGUŁA: w górę=long, w dół=short     n=154  cel  34%  średnia   -2.4%  mediana  -53.6%  t= -0.5   różnica do samego shorta  -7.2% (t=-1.1)
+  H4: wzrost z 7 dni — BTC w górę  53% czasu
+      short gdy BTC w dół                  n= 72  cel  36%  średnia   +0.6%  mediana  -53.6%  t=  0.1
+      short gdy BTC w górę                 n= 82  cel  41%  średnia   +8.6%  mediana  -53.6%  t=  1.0
+      long gdy BTC w górę                  n= 82  cel  37%  średnia   +2.3%  mediana  -53.6%  t=  0.3
+      long gdy BTC w dół                   n= 72  cel  26%  średnia  -14.0%  mediana  -53.6%  t= -1.8
+      REGUŁA: w górę=long, w dół=short     n=154  cel  36%  średnia   +1.5%  mediana  -53.6%  t=  0.3   różnica do samego shorta  -3.3% (t=-0.5)
+  D1: ostatnia świeca zielona — BTC w górę  52% czasu
+      short gdy BTC w dół                  n= 74  cel  46%  średnia  +15.3%  mediana  -53.6%  t=  1.4
+      short gdy BTC w górę                 n= 80  cel  32%  średnia   -4.9%  mediana  -53.6%  t= -0.7
+      long gdy BTC w górę                  n= 80  cel  38%  średnia   +3.7%  mediana  -53.6%  t=  0.5
+      long gdy BTC w dół                   n= 74  cel  26%  średnia  -15.1%  mediana  -53.6%  t= -1.9
+      REGUŁA: w górę=long, w dół=short     n=154  cel  42%  średnia   +9.3%  mediana  -53.6%  t=  1.5   różnica do samego shorta  +4.5% (t= 0.7)
+  D1: cena nad EMA20 — BTC w górę  53% czasu
+      short gdy BTC w dół                  n= 73  cel  37%  średnia   +1.9%  mediana  -53.6%  t=  0.2
+      short gdy BTC w górę                 n= 81  cel  41%  średnia   +7.5%  mediana  -53.6%  t=  0.9
+      long gdy BTC w górę                  n= 81  cel  32%  średnia   -4.4%  mediana  -53.6%  t= -0.6
+      long gdy BTC w dół                   n= 73  cel  32%  średnia   -6.3%  mediana  -53.6%  t= -0.8
+      REGUŁA: w górę=long, w dół=short     n=154  cel  34%  średnia   -1.4%  mediana  -53.6%  t= -0.3   różnica do samego shorta  -6.3% (t=-0.8)
+  D1: cena nad EMA50 — BTC w górę  53% czasu
+      short gdy BTC w dół                  n= 72  cel  39%  średnia   +4.7%  mediana  -53.6%  t=  0.6
+      short gdy BTC w górę                 n= 82  cel  39%  średnia   +4.9%  mediana  -53.6%  t=  0.6
+      long gdy BTC w górę                  n= 82  cel  33%  średnia   -3.2%  mediana  -53.6%  t= -0.4
+      long gdy BTC w dół                   n= 72  cel  31%  średnia   -7.8%  mediana  -53.6%  t= -1.1
+      REGUŁA: w górę=long, w dół=short     n=154  cel  36%  średnia   +0.5%  mediana  -53.6%  t=  0.1   różnica do samego shorta  -4.3% (t=-0.6)
+  D1: wzrost z 7 dni — BTC w górę  51% czasu
+      short gdy BTC w dół                  n= 75  cel  36%  średnia   +0.4%  mediana  -53.6%  t=  0.0
+      short gdy BTC w górę                 n= 79  cel  42%  średnia   +9.1%  mediana  -53.6%  t=  1.0
+      long gdy BTC w górę                  n= 79  cel  32%  średnia   -5.0%  mediana  -53.6%  t= -0.6
+      long gdy BTC w dół                   n= 75  cel  32%  średnia   -5.6%  mediana  -53.6%  t= -0.7
+      REGUŁA: w górę=long, w dół=short     n=154  cel  34%  średnia   -2.4%  mediana  -53.6%  t= -0.4   różnica do samego shorta  -7.2% (t=-0.9)
+
+======================================================================================================================================================
+Odporność: wejście +24 h, inne stopy
+======================================================================================================================================================
+
+[NOWE, wejście +24 h, stop 5%]   baza: n=154
+  zawsze SHORT                           n=154  cel  32%  średnia  +11.2%  mediana  -28.6%  t=  2.1
+  zawsze LONG                            n=154  cel  15%  średnia   -9.9%  mediana  -28.6%  t= -2.7
+  H4: ostatnia świeca zielona — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 82  cel  27%  średnia   +4.9%  mediana  -28.6%  t=  0.7
+      short gdy BTC w górę                 n= 72  cel  38%  średnia  +18.3%  mediana  -28.6%  t=  2.8
+      long gdy BTC w górę                  n= 72  cel  11%  średnia  -14.7%  mediana  -28.6%  t= -3.2
+      long gdy BTC w dół                   n= 82  cel  18%  średnia   -5.7%  mediana  -28.6%  t= -1.0
+      REGUŁA: w górę=long, w dół=short     n=154  cel  19%  średnia   -4.2%  mediana  -28.6%  t= -1.1   różnica do samego shorta -15.4% (t=-3.2)
+  H4: cena nad EMA20 — BTC w górę  48% czasu
+      short gdy BTC w dół                  n= 80  cel  22%  średnia   -0.5%  mediana  -28.6%  t= -0.1
+      short gdy BTC w górę                 n= 74  cel  42%  średnia  +23.8%  mediana  -28.6%  t=  3.5
+      long gdy BTC w górę                  n= 74  cel  15%  średnia  -10.0%  mediana  -28.6%  t= -1.9
+      long gdy BTC w dół                   n= 80  cel  15%  średnia   -9.9%  mediana  -28.6%  t= -2.1
+      REGUŁA: w górę=long, w dół=short     n=154  cel  19%  średnia   -5.1%  mediana  -28.6%  t= -1.6   różnica do samego shorta -16.2% (t=-2.9)
+  H4: cena nad EMA50 — BTC w górę  55% czasu
+      short gdy BTC w dół                  n= 70  cel  21%  średnia   -1.8%  mediana  -28.6%  t= -0.3
+      short gdy BTC w górę                 n= 84  cel  40%  średnia  +22.0%  mediana  -28.6%  t=  2.7
+      long gdy BTC w górę                  n= 84  cel  14%  średnia  -10.7%  mediana  -28.6%  t= -2.2
+      long gdy BTC w dół                   n= 70  cel  16%  średnia   -9.0%  mediana  -28.6%  t= -1.6
+      REGUŁA: w górę=long, w dół=short     n=154  cel  18%  średnia   -6.7%  mediana  -28.6%  t= -1.7   różnica do samego shorta -17.9% (t=-2.7)
+  H4: wzrost z 7 dni — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 62  cel  24%  średnia   +1.6%  mediana  -28.6%  t=  0.2
+      short gdy BTC w górę                 n= 92  cel  37%  średnia  +17.6%  mediana  -28.6%  t=  2.4
+      long gdy BTC w górę                  n= 92  cel  11%  średnia  -15.0%  mediana  -28.6%  t= -3.2
+      long gdy BTC w dół                   n= 62  cel  21%  średnia   -2.4%  mediana  -28.6%  t= -0.4
+      REGUŁA: w górę=long, w dół=short     n=154  cel  16%  średnia   -8.3%  mediana  -28.6%  t= -2.0   różnica do samego shorta -19.5% (t=-2.7)
+  D1: ostatnia świeca zielona — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 81  cel  28%  średnia   +6.9%  mediana  -28.6%  t=  1.2
+      short gdy BTC w górę                 n= 73  cel  36%  średnia  +15.9%  mediana  -28.6%  t=  2.1
+      long gdy BTC w górę                  n= 73  cel  16%  średnia   -8.1%  mediana  -28.6%  t= -1.5
+      long gdy BTC w dół                   n= 81  cel  14%  średnia  -11.6%  mediana  -28.6%  t= -2.5
+      REGUŁA: w górę=long, w dół=short     n=154  cel  23%  średnia   -0.2%  mediana  -28.6%  t= -0.1   różnica do samego shorta -11.4% (t=-2.0)
+  D1: cena nad EMA20 — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 64  cel  20%  średnia   -3.2%  mediana  -28.6%  t= -0.5
+      short gdy BTC w górę                 n= 90  cel  40%  średnia  +21.4%  mediana  -28.6%  t=  2.8
+      long gdy BTC w górę                  n= 90  cel   8%  średnia  -18.9%  mediana  -28.6%  t= -4.6
+      long gdy BTC w dół                   n= 64  cel  25%  średnia   +2.6%  mediana  -28.6%  t=  0.4
+      REGUŁA: w górę=long, w dół=short     n=154  cel  13%  średnia  -12.4%  mediana  -28.6%  t= -2.9   różnica do samego shorta -23.5% (t=-3.3)
+  D1: cena nad EMA50 — BTC w górę  54% czasu
+      short gdy BTC w dół                  n= 71  cel  20%  średnia   -4.0%  mediana  -28.6%  t= -0.7
+      short gdy BTC w górę                 n= 83  cel  42%  średnia  +24.1%  mediana  -28.6%  t=  3.3
+      long gdy BTC w górę                  n= 83  cel   8%  średnia  -18.1%  mediana  -28.6%  t= -3.5
+      long gdy BTC w dół                   n= 71  cel  23%  średnia   -0.4%  mediana  -28.6%  t= -0.1
+      REGUŁA: w górę=long, w dół=short     n=154  cel  14%  średnia  -11.6%  mediana  -28.6%  t= -2.7   różnica do samego shorta -22.7% (t=-3.3)
+  D1: wzrost z 7 dni — BTC w górę  56% czasu
+      short gdy BTC w dół                  n= 68  cel  24%  średnia   +0.8%  mediana  -28.6%  t=  0.1
+      short gdy BTC w górę                 n= 86  cel  38%  średnia  +19.4%  mediana  -28.6%  t=  2.3
+      long gdy BTC w górę                  n= 86  cel  13%  średnia  -12.6%  mediana  -28.6%  t= -2.5
+      long gdy BTC w dół                   n= 68  cel  18%  średnia   -6.5%  mediana  -28.6%  t= -1.2
+      REGUŁA: w górę=long, w dół=short     n=154  cel  18%  średnia   -6.7%  mediana  -28.6%  t= -1.6   różnica do samego shorta -17.9% (t=-2.5)
+
+[NOWE, wejście +24 h, bez stopu (likwidacja ~19%)]   baza: n=154
+  zawsze SHORT                           n=154  cel  58%  średnia  +16.5%  mediana  +96.4%  t=  1.8
+  zawsze LONG                            n=154  cel  38%  średnia  -22.6%  mediana  -98.6%  t= -2.5
+  H4: ostatnia świeca zielona — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 82  cel  52%  średnia   +4.2%  mediana  +96.4%  t=  0.3
+      short gdy BTC w górę                 n= 72  cel  65%  średnia  +30.6%  mediana  +96.4%  t=  2.9
+      long gdy BTC w górę                  n= 72  cel  33%  średnia  -32.8%  mediana  -98.6%  t= -3.2
+      long gdy BTC w dół                   n= 82  cel  43%  średnia  -13.6%  mediana  -98.6%  t= -1.1
+      REGUŁA: w górę=long, w dół=short     n=154  cel  44%  średnia  -13.1%  mediana  -98.6%  t= -1.7   różnica do samego shorta -29.6% (t=-2.9)
+  H4: cena nad EMA20 — BTC w górę  48% czasu
+      short gdy BTC w dół                  n= 80  cel  51%  średnia   +1.9%  mediana  +96.4%  t=  0.2
+      short gdy BTC w górę                 n= 74  cel  66%  średnia  +32.3%  mediana  +96.4%  t=  2.8
+      long gdy BTC w górę                  n= 74  cel  31%  średnia  -37.2%  mediana  -98.6%  t= -3.4
+      long gdy BTC w dół                   n= 80  cel  45%  średnia   -9.0%  mediana  -98.6%  t= -0.8
+      REGUŁA: w górę=long, w dół=short     n=154  cel  42%  średnia  -16.9%  mediana  -98.6%  t= -2.7   różnica do samego shorta -33.4% (t=-3.1)
+  H4: cena nad EMA50 — BTC w górę  55% czasu
+      short gdy BTC w dół                  n= 70  cel  51%  średnia   +1.7%  mediana  +96.4%  t=  0.1
+      short gdy BTC w górę                 n= 84  cel  64%  średnia  +28.9%  mediana  +96.4%  t=  2.4
+      long gdy BTC w górę                  n= 84  cel  32%  średnia  -33.5%  mediana  -98.6%  t= -2.8
+      long gdy BTC w dół                   n= 70  cel  46%  średnia   -9.5%  mediana  -98.6%  t= -0.7
+      REGUŁA: w górę=long, w dół=short     n=154  cel  41%  średnia  -17.5%  mediana  -98.6%  t= -2.3   różnica do samego shorta -34.1% (t=-2.6)
+  H4: wzrost z 7 dni — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 62  cel  52%  średnia   +2.0%  mediana  +96.4%  t=  0.1
+      short gdy BTC w górę                 n= 92  cel  63%  średnia  +26.3%  mediana  +96.4%  t=  2.2
+      long gdy BTC w górę                  n= 92  cel  33%  średnia  -32.8%  mediana  -98.6%  t= -2.9
+      long gdy BTC w dół                   n= 62  cel  47%  średnia   -7.4%  mediana  -98.6%  t= -0.5
+      REGUŁA: w górę=long, w dół=short     n=154  cel  40%  średnia  -18.8%  mediana  -98.6%  t= -2.0   różnica do samego shorta -35.3% (t=-2.4)
+  D1: ostatnia świeca zielona — BTC w górę  47% czasu
+      short gdy BTC w dół                  n= 81  cel  53%  średnia   +5.5%  mediana  +96.4%  t=  0.5
+      short gdy BTC w górę                 n= 73  cel  64%  średnia  +28.8%  mediana  +96.4%  t=  2.4
+      long gdy BTC w górę                  n= 73  cel  32%  średnia  -36.4%  mediana  -98.6%  t= -3.3
+      long gdy BTC w dół                   n= 81  cel  44%  średnia  -10.1%  mediana  -98.6%  t= -1.0
+      REGUŁA: w górę=long, w dół=short     n=154  cel  43%  średnia  -14.4%  mediana  -98.6%  t= -2.4   różnica do samego shorta -30.9% (t=-2.8)
+  D1: cena nad EMA20 — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 64  cel  47%  średnia   -7.2%  mediana  -98.6%  t= -0.7
+      short gdy BTC w górę                 n= 90  cel  67%  średnia  +33.4%  mediana  +96.4%  t=  3.1
+      long gdy BTC w górę                  n= 90  cel  29%  średnia  -40.0%  mediana  -98.6%  t= -4.0
+      long gdy BTC w dół                   n= 64  cel  52%  średnia   +1.9%  mediana  +96.4%  t=  0.2
+      REGUŁA: w górę=long, w dół=short     n=154  cel  36%  średnia  -26.4%  mediana  -98.6%  t= -3.4   różnica do samego shorta -42.9% (t=-3.1)
+  D1: cena nad EMA50 — BTC w górę  54% czasu
+      short gdy BTC w dół                  n= 71  cel  46%  średnia   -6.1%  mediana  -98.6%  t= -0.6
+      short gdy BTC w górę                 n= 83  cel  69%  średnia  +35.9%  mediana  +96.4%  t=  3.2
+      long gdy BTC w górę                  n= 83  cel  28%  średnia  -42.8%  mediana  -98.6%  t= -4.1
+      long gdy BTC w dół                   n= 71  cel  51%  średnia   +1.0%  mediana  +96.4%  t=  0.1
+      REGUŁA: w górę=long, w dół=short     n=154  cel  36%  średnia  -25.9%  mediana  -98.6%  t= -3.1   różnica do samego shorta -42.4% (t=-3.0)
+  D1: wzrost z 7 dni — BTC w górę  56% czasu
+      short gdy BTC w dół                  n= 68  cel  54%  średnia   +7.5%  mediana  +96.4%  t=  0.6
+      short gdy BTC w górę                 n= 86  cel  62%  średnia  +23.7%  mediana  +96.4%  t=  1.8
+      long gdy BTC w górę                  n= 86  cel  34%  średnia  -30.5%  mediana  -98.6%  t= -2.4
+      long gdy BTC w dół                   n= 68  cel  44%  średnia  -12.6%  mediana  -98.6%  t= -0.9
+      REGUŁA: w górę=long, w dół=short     n=154  cel  43%  średnia  -13.7%  mediana  -98.6%  t= -1.4   różnica do samego shorta -30.3% (t=-2.0)
+
+======================================================================================================================================================
+Odporność: podział na okresy (wejście +24 h, stop 10%)
+======================================================================================================================================================
+
+[NOWE start 2023-2024]   baza: n=30
+  zawsze SHORT                           n= 30  cel  50%  średnia  +21.4%  mediana  +21.4%  t=  2.7
+  zawsze LONG                            n= 30  cel  20%  średnia  -23.6%  mediana  -53.6%  t= -2.9
+  H4: ostatnia świeca zielona — BTC w górę  43% czasu
+      short gdy BTC w dół                  n= 17  cel  41%  średnia   +8.2%  mediana  -53.6%  t=  0.5
+      short gdy BTC w górę                 n= 13  cel  62%  średnia  +38.7%  mediana  +96.4%  t=  2.0
+      long gdy BTC w górę                  n= 13  cel  23%  średnia  -19.0%  mediana  -53.6%  t= -1.5
+      long gdy BTC w dół                   n= 17  cel  18%  średnia  -27.1%  mediana  -53.6%  t= -2.1
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  33%  średnia   -3.6%  mediana  -53.6%  t= -0.3   różnica do samego shorta -25.0% (t=-1.7)
+  H4: cena nad EMA20 — BTC w górę  50% czasu
+      short gdy BTC w dół                  n= 15  cel  40%  średnia   +6.4%  mediana  -53.6%  t=  0.9
+      short gdy BTC w górę                 n= 15  cel  60%  średnia  +36.4%  mediana  +96.4%  t=  2.5
+      long gdy BTC w górę                  n= 15  cel   7%  średnia  -43.6%  mediana  -53.6%  t= -4.3
+      long gdy BTC w dół                   n= 15  cel  33%  średnia   -3.6%  mediana  -53.6%  t= -0.3
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  23%  średnia  -18.6%  mediana  -53.6%  t= -2.3   różnica do samego shorta -40.0% (t=-3.0)
+  H4: cena nad EMA50 — BTC w górę  57% czasu
+      short gdy BTC w dół                  n= 13  cel  38%  średnia   +4.1%  mediana  -53.6%  t=  0.5
+      short gdy BTC w górę                 n= 17  cel  59%  średnia  +34.6%  mediana  +96.4%  t=  2.7
+      long gdy BTC w górę                  n= 17  cel  12%  średnia  -36.0%  mediana  -53.6%  t= -2.9
+      long gdy BTC w dół                   n= 13  cel  31%  średnia   -7.4%  mediana  -53.6%  t= -0.6
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  23%  średnia  -18.6%  mediana  -53.6%  t= -2.0   różnica do samego shorta -40.0% (t=-2.8)
+  H4: wzrost z 7 dni — BTC w górę  67% czasu
+      short gdy BTC w dół                  n= 10  cel  30%  średnia   -8.6%  mediana  -53.6%  t= -0.4
+      short gdy BTC w górę                 n= 20  cel  60%  średnia  +36.4%  mediana  +96.4%  t=  2.9
+      long gdy BTC w górę                  n= 20  cel  15%  średnia  -31.1%  mediana  -53.6%  t= -3.0
+      long gdy BTC w dół                   n= 10  cel  30%  średnia   -8.6%  mediana  -53.6%  t= -0.8
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  20%  średnia  -23.6%  mediana  -53.6%  t= -2.3   różnica do samego shorta -45.0% (t=-3.1)
+  D1: ostatnia świeca zielona — BTC w górę  40% czasu
+      short gdy BTC w dół                  n= 18  cel  44%  średnia  +13.1%  mediana  -53.6%  t=  1.7
+      short gdy BTC w górę                 n= 12  cel  58%  średnia  +33.9%  mediana  +96.4%  t=  2.0
+      long gdy BTC w górę                  n= 12  cel   8%  średnia  -41.1%  mediana  -53.6%  t= -3.3
+      long gdy BTC w dół                   n= 18  cel  28%  średnia  -11.9%  mediana  -53.6%  t= -1.3
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  30%  średnia   -8.6%  mediana  -53.6%  t= -1.0   różnica do samego shorta -30.0% (t=-2.2)
+  D1: cena nad EMA20 — BTC w górę  77% czasu
+      short gdy BTC w dół                  n=  7 (za mało)
+      short gdy BTC w górę                 n= 23  cel  52%  średnia  +24.7%  mediana  +96.4%  t=  2.5
+      long gdy BTC w górę                  n= 23  cel  17%  średnia  -27.5%  mediana  -53.6%  t= -2.4
+      long gdy BTC w dół                   n=  7 (za mało)
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  23%  średnia  -18.6%  mediana  -53.6%  t= -1.6   różnica do samego shorta -40.0% (t=-2.4)
+  D1: cena nad EMA50 — BTC w górę  80% czasu
+      short gdy BTC w dół                  n=  6 (za mało)
+      short gdy BTC w górę                 n= 24  cel  54%  średnia  +27.6%  mediana  +96.4%  t=  2.6
+      long gdy BTC w górę                  n= 24  cel  17%  średnia  -28.6%  mediana  -53.6%  t= -2.9
+      long gdy BTC w dół                   n=  6 (za mało)
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  20%  średnia  -23.6%  mediana  -53.6%  t= -2.3   różnica do samego shorta -45.0% (t=-3.0)
+  D1: wzrost z 7 dni — BTC w górę  60% czasu
+      short gdy BTC w dół                  n= 12  cel  33%  średnia   -3.6%  mediana  -53.6%  t= -0.2
+      short gdy BTC w górę                 n= 18  cel  61%  średnia  +38.1%  mediana  +96.4%  t=  2.5
+      long gdy BTC w górę                  n= 18  cel  17%  średnia  -28.6%  mediana  -53.6%  t= -2.5
+      long gdy BTC w dół                   n= 12  cel  25%  średnia  -16.1%  mediana  -53.6%  t= -1.8
+      REGUŁA: w górę=long, w dół=short     n= 30  cel  23%  średnia  -18.6%  mediana  -53.6%  t= -2.0   różnica do samego shorta -40.0% (t=-2.8)
+
+[NOWE start 2025-2026]   baza: n=124
+  zawsze SHORT                           n=124  cel  46%  średnia  +16.1%  mediana  -53.6%  t=  2.1
+  zawsze LONG                            n=124  cel  25%  średnia  -15.3%  mediana  -53.6%  t= -2.5
+  H4: ostatnia świeca zielona — BTC w górę  48% czasu
+      short gdy BTC w dół                  n= 65  cel  45%  średnia  +13.3%  mediana  -53.6%  t=  1.2
+      short gdy BTC w górę                 n= 59  cel  47%  średnia  +19.1%  mediana  -53.6%  t=  2.1
+      long gdy BTC w górę                  n= 59  cel  20%  średnia  -23.1%  mediana  -53.6%  t= -3.2
+      long gdy BTC w dół                   n= 65  cel  29%  średnia   -8.2%  mediana  -53.6%  t= -1.0
+      REGUŁA: w górę=long, w dół=short     n=124  cel  33%  średnia   -4.0%  mediana  -53.6%  t= -0.7   różnica do samego shorta -20.1% (t=-3.1)
+  H4: cena nad EMA20 — BTC w górę  48% czasu
+      short gdy BTC w dół                  n= 65  cel  42%  średnia   +8.7%  mediana  -53.6%  t=  0.9
+      short gdy BTC w górę                 n= 59  cel  51%  średnia  +24.2%  mediana  +96.4%  t=  2.6
+      long gdy BTC w górę                  n= 59  cel  19%  średnia  -25.6%  mediana  -53.6%  t= -3.4
+      long gdy BTC w dół                   n= 65  cel  31%  średnia   -5.9%  mediana  -53.6%  t= -0.8
+      REGUŁA: w górę=long, w dół=short     n=124  cel  31%  średnia   -7.6%  mediana  -53.6%  t= -1.7   różnica do samego shorta -23.7% (t=-3.4)
+  H4: cena nad EMA50 — BTC w górę  54% czasu
+      short gdy BTC w dół                  n= 57  cel  42%  średnia   +9.6%  mediana  -53.6%  t=  0.9
+      short gdy BTC w górę                 n= 67  cel  49%  średnia  +21.6%  mediana  +36.5%  t=  1.9
+      long gdy BTC w górę                  n= 67  cel  19%  średnia  -23.0%  mediana  -53.6%  t= -2.9
+      long gdy BTC w dół                   n= 57  cel  32%  średnia   -6.2%  mediana  -53.6%  t= -0.9
+      REGUŁA: w górę=long, w dół=short     n=124  cel  30%  średnia   -8.0%  mediana  -53.6%  t= -1.4   różnica do samego shorta -24.1% (t=-2.5)
+  H4: wzrost z 7 dni — BTC w górę  58% czasu
+      short gdy BTC w dół                  n= 52  cel  42%  średnia   +9.9%  mediana  -53.6%  t=  0.9
+      short gdy BTC w górę                 n= 72  cel  49%  średnia  +20.6%  mediana   -8.6%  t=  1.9
+      long gdy BTC w górę                  n= 72  cel  18%  średnia  -25.1%  mediana  -53.6%  t= -3.0
+      long gdy BTC w dół                   n= 52  cel  35%  średnia   -1.7%  mediana  -53.6%  t= -0.2
+      REGUŁA: w górę=long, w dół=short     n=124  cel  28%  średnia  -10.5%  mediana  -53.6%  t= -1.6   różnica do samego shorta -26.5% (t=-2.4)
+  D1: ostatnia świeca zielona — BTC w górę  49% czasu
+      short gdy BTC w dół                  n= 63  cel  43%  średnia  +10.7%  mediana  -53.6%  t=  1.2
+      short gdy BTC w górę                 n= 61  cel  49%  średnia  +21.6%  mediana  +36.5%  t=  2.0
+      long gdy BTC w górę                  n= 61  cel  20%  średnia  -24.1%  mediana  -53.6%  t= -3.2
+      long gdy BTC w dół                   n= 63  cel  30%  średnia   -6.8%  mediana  -53.6%  t= -0.9
+      REGUŁA: w górę=long, w dół=short     n=124  cel  31%  średnia   -6.4%  mediana  -53.6%  t= -1.2   różnica do samego shorta -22.5% (t=-2.5)
+  D1: cena nad EMA20 — BTC w górę  54% czasu
+      short gdy BTC w dół                  n= 57  cel  37%  średnia   +1.7%  mediana  -53.6%  t=  0.2
+      short gdy BTC w górę                 n= 67  cel  54%  średnia  +28.3%  mediana  +96.4%  t=  2.3
+      long gdy BTC w górę                  n= 67  cel  13%  średnia  -32.0%  mediana  -53.6%  t= -4.7
+      long gdy BTC w dół                   n= 57  cel  39%  średnia   +4.3%  mediana  -53.6%  t=  0.6
+      REGUŁA: w górę=long, w dół=short     n=124  cel  24%  średnia  -16.5%  mediana  -53.6%  t= -2.5   różnica do samego shorta -32.6% (t=-2.7)
+  D1: cena nad EMA50 — BTC w górę  48% czasu
+      short gdy BTC w dół                  n= 65  cel  37%  średnia   +3.2%  mediana  -53.6%  t=  0.4
+      short gdy BTC w górę                 n= 59  cel  56%  średnia  +30.3%  mediana  +96.4%  t=  2.5
+      long gdy BTC w górę                  n= 59  cel  12%  średnia  -34.1%  mediana  -53.6%  t= -4.3
+      long gdy BTC w dół                   n= 65  cel  37%  średnia   +1.8%  mediana  -53.6%  t=  0.3
+      REGUŁA: w górę=long, w dół=short     n=124  cel  25%  średnia  -14.6%  mediana  -53.6%  t= -2.0   różnica do samego shorta -30.6% (t=-2.6)
+  D1: wzrost z 7 dni — BTC w górę  55% czasu
+      short gdy BTC w dół                  n= 56  cel  43%  średnia  +10.7%  mediana  -53.6%  t=  1.0
+      short gdy BTC w górę                 n= 68  cel  49%  średnia  +20.5%  mediana   -8.6%  t=  1.6
+      long gdy BTC w górę                  n= 68  cel  22%  średnia  -19.0%  mediana  -53.6%  t= -2.2
+      long gdy BTC w dół                   n= 56  cel  29%  średnia  -10.7%  mediana  -53.6%  t= -1.5
+      REGUŁA: w górę=long, w dół=short     n=124  cel  31%  średnia   -5.6%  mediana  -53.6%  t= -0.8   różnica do samego shorta -21.7% (t=-1.9)
+
+======================================================================================================================================================
+Kontrola: STARE kontrakty (perp po spocie), wejście +24 h, stop 10%
+======================================================================================================================================================
+
+[STARE, wejście +24 h, stop 10%]   baza: n=89
+  zawsze SHORT                           n= 89  cel  31%  średnia   -4.4%  mediana  -53.6%  t= -0.7
+  zawsze LONG                            n= 89  cel  31%  średnia   -7.6%  mediana  -53.6%  t= -1.0
+  H4: ostatnia świeca zielona — BTC w górę  46% czasu
+      short gdy BTC w dół                  n= 48  cel  29%  średnia   -8.1%  mediana  -53.6%  t= -0.9
+      short gdy BTC w górę                 n= 41  cel  34%  średnia   -0.1%  mediana  -53.6%  t= -0.0
+      long gdy BTC w górę                  n= 41  cel  29%  średnia   -9.7%  mediana  -53.6%  t= -0.9
+      long gdy BTC w dół                   n= 48  cel  33%  średnia   -5.9%  mediana  -53.6%  t= -0.5
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  29%  średnia   -8.9%  mediana  -53.6%  t= -1.2   różnica do samego shorta  -4.4% (t=-0.5)
+  H4: cena nad EMA20 — BTC w górę  40% czasu
+      short gdy BTC w dół                  n= 53  cel  30%  średnia   -6.8%  mediana  -53.6%  t= -0.8
+      short gdy BTC w górę                 n= 36  cel  33%  średnia   -1.0%  mediana  -53.6%  t= -0.1
+      long gdy BTC w górę                  n= 36  cel  25%  średnia  -16.1%  mediana  -53.6%  t= -1.3
+      long gdy BTC w dół                   n= 53  cel  36%  średnia   -1.9%  mediana  -53.6%  t= -0.2
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  28%  średnia  -10.5%  mediana  -53.6%  t= -1.4   różnica do samego shorta  -6.1% (t=-0.7)
+  H4: cena nad EMA50 — BTC w górę  46% czasu
+      short gdy BTC w dół                  n= 48  cel  27%  średnia  -11.3%  mediana  -53.6%  t= -1.3
+      short gdy BTC w górę                 n= 41  cel  37%  średnia   +3.6%  mediana  -53.6%  t=  0.3
+      long gdy BTC w górę                  n= 41  cel  27%  średnia  -13.4%  mediana  -53.6%  t= -1.1
+      long gdy BTC w dół                   n= 48  cel  35%  średnia   -2.8%  mediana  -53.6%  t= -0.2
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  27%  średnia  -12.2%  mediana  -53.6%  t= -1.6   różnica do samego shorta  -7.8% (t=-0.8)
+  H4: wzrost z 7 dni — BTC w górę  45% czasu
+      short gdy BTC w dół                  n= 49  cel  24%  średnia  -15.2%  mediana  -53.6%  t= -1.7
+      short gdy BTC w górę                 n= 40  cel  40%  średnia   +8.8%  mediana  -53.6%  t=  0.7
+      long gdy BTC w górę                  n= 40  cel  25%  średnia  -16.1%  mediana  -53.6%  t= -1.4
+      long gdy BTC w dół                   n= 49  cel  37%  średnia   -0.7%  mediana  -53.6%  t= -0.1
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  25%  średnia  -15.6%  mediana  -53.6%  t= -2.1   różnica do samego shorta -11.2% (t=-1.1)
+  D1: ostatnia świeca zielona — BTC w górę  48% czasu
+      short gdy BTC w dół                  n= 46  cel  28%  średnia   -9.2%  mediana  -53.6%  t= -1.1
+      short gdy BTC w górę                 n= 43  cel  35%  średnia   +0.6%  mediana  -53.6%  t=  0.1
+      long gdy BTC w górę                  n= 43  cel  35%  średnia   -1.3%  mediana  -53.6%  t= -0.1
+      long gdy BTC w dół                   n= 46  cel  28%  średnia  -13.6%  mediana  -53.6%  t= -1.5
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  31%  średnia   -5.3%  mediana  -53.6%  t= -0.9   różnica do samego shorta  -0.9% (t=-0.1)
+  D1: cena nad EMA20 — BTC w górę  46% czasu
+      short gdy BTC w dół                  n= 48  cel  25%  średnia  -14.4%  mediana  -53.6%  t= -1.6
+      short gdy BTC w górę                 n= 41  cel  39%  średnia   +7.2%  mediana  -53.6%  t=  0.7
+      long gdy BTC w górę                  n= 41  cel  27%  średnia  -13.4%  mediana  -53.6%  t= -1.3
+      long gdy BTC w dół                   n= 48  cel  35%  średnia   -2.8%  mediana  -53.6%  t= -0.2
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  26%  średnia  -13.9%  mediana  -53.6%  t= -2.1   różnica do samego shorta  -9.5% (t=-1.2)
+  D1: cena nad EMA50 — BTC w górę  56% czasu
+      short gdy BTC w dół                  n= 39  cel  28%  średnia  -11.3%  mediana  -53.6%  t= -1.1
+      short gdy BTC w górę                 n= 50  cel  34%  średnia   +0.9%  mediana  -53.6%  t=  0.1
+      long gdy BTC w górę                  n= 50  cel  28%  średnia  -11.6%  mediana  -53.6%  t= -1.3
+      long gdy BTC w dół                   n= 39  cel  36%  średnia   -2.6%  mediana  -53.6%  t= -0.2
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  28%  średnia  -11.5%  mediana  -53.6%  t= -1.7   różnica do samego shorta  -7.0% (t=-0.9)
+  D1: wzrost z 7 dni — BTC w górę  45% czasu
+      short gdy BTC w dół                  n= 49  cel  24%  średnia  -15.2%  mediana  -53.6%  t= -1.7
+      short gdy BTC w górę                 n= 40  cel  40%  średnia   +8.8%  mediana  -53.6%  t=  0.7
+      long gdy BTC w górę                  n= 40  cel  22%  średnia  -19.8%  mediana  -53.6%  t= -2.0
+      long gdy BTC w dół                   n= 49  cel  39%  średnia   +2.3%  mediana  -53.6%  t=  0.2
+      REGUŁA: w górę=long, w dół=short     n= 89  cel  24%  średnia  -17.3%  mediana  -53.6%  t= -2.5   różnica do samego shorta -12.9% (t=-1.4)
+
+======================================================================================================================================================
+Kontrola różnicy: SHORT gdy BTC w górę minus SHORT gdy BTC w dół (NOWE, wejście +24 h, stop 10%); błąd liczony po miesiącach startu kontraktu
+======================================================================================================================================================
+  kontrakty rozłożone na 32 miesięcy startu; największy miesiąc ma 13 kontraktów
+  H4: cena nad EMA20               różnica  +18.4 pp   bootstrap po miesiącach: 90% przedział [  +0.8;  +36.7], różnica > 0 w 96% prób
+  D1: cena nad EMA20               różnica  +24.8 pp   bootstrap po miesiącach: 90% przedział [  +2.0;  +46.9], różnica > 0 w 96% prób
+  D1: cena nad EMA50               różnica  +26.9 pp   bootstrap po miesiącach: 90% przedział [  +7.0;  +48.1], różnica > 0 w 99% prób
+  D1: ostatnia świeca zielona      różnica  +12.4 pp   bootstrap po miesiącach: 90% przedział [  -7.8;  +30.3], różnica > 0 w 85% prób
+  D1 EMA20, short gdy BTC w górę: suma wyników 2466 pp; 3 najlepsze miesiące (2025-01, 2025-05, 2025-03) dają 1671 pp; bez nich średnia +11.7% na transakcję (n=68)
+  rozkład po latach startu (short gdy BTC w górę / w dół, D1 EMA20):
+    2023: w górę n=  3 śr.   -3.6%   w dół n=  0 śr.   +nan%
+    2024: w górę n= 20 śr.  +28.9%   w dół n=  7 śr.  +10.7%
+    2025: w górę n= 57 śr.  +33.2%   w dół n= 44 śr.   +0.9%
+    2026: w górę n= 10 śr.   +0.4%   w dół n= 13 śr.   +4.1%

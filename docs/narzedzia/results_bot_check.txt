@@ -1,0 +1,5 @@
+Bot (nlbot.engine, replay, reguła hindsight) kontra test (newperp_exit.sim), stop 10%, wejście +24 h, bez funding
+
+wariant A (bitget_short_a): bot n=154 średnia +17.11%; test n=154 średnia +17.11%; wspólne 154, max różnica 0.000000 pp, inne rodzaje wyjścia 0, tylko w bocie 0, tylko w teście 0
+wariant H (bitget_short_trail15): bot n=154 średnia +20.88%; test n=154 średnia +20.88%; wspólne 154, max różnica 0.000000 pp, inne rodzaje wyjścia 0, tylko w bocie 0, tylko w teście 0
+wariant J (bitget_short_tp1_be): bot n=154 średnia +12.15%; test n=154 średnia +12.15%; wspólne 154, max różnica 0.000000 pp, inne rodzaje wyjścia 0, tylko w bocie 0, tylko w teście 0

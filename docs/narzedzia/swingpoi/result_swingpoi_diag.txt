@@ -1,0 +1,44 @@
+== DIAGNOSTYKA (bufor 0,1%, TP 2R, każdy retest, bez filtra trendu i z filtrem EMA50 H4): netto, brutto (bez kosztów), lustro (odwrócony kierunek, te same dystanse), placebo (losowy kierunek)
+dowolna strefa (baza)          trend=bez  netto N11659 -0.158R t-7.8 w 32% brutto -0.038R | lustro netto N11557 -0.057R t-2.5 w 35% brutto +0.062R | śr. ryzyko 2.11% ceny, śr. trzymanie 17 h
+dowolna strefa (baza)          trend=z  netto N 5992 -0.119R t-3.9 w 34% brutto +0.021R | lustro netto N 5898 -0.128R t-4.2 w 34% brutto +0.011R | śr. ryzyko 1.81% ceny, śr. trzymanie 14 h
+SW (swing H4)                  trend=bez  netto N 7878 -0.151R t-6.1 w 32% brutto -0.040R | lustro netto N 8064 -0.032R t-1.2 w 36% brutto +0.078R | śr. ryzyko 2.26% ceny, śr. trzymanie 20 h
+SW (swing H4)                  trend=z  netto N 3002 -0.128R t-3.2 w 33% brutto -0.001R | lustro netto N 3040 -0.086R t-2.2 w 35% brutto +0.042R | śr. ryzyko 1.98% ceny, śr. trzymanie 18 h
+POI (strefa jak we wskaźniku)  trend=bez  netto N 8278 -0.169R t-8.0 w 32% brutto -0.040R | lustro netto N 8248 -0.059R t-2.5 w 36% brutto +0.069R | śr. ryzyko 1.96% ceny, śr. trzymanie 15 h
+POI (strefa jak we wskaźniku)  trend=z  netto N 4115 -0.122R t-3.9 w 34% brutto +0.024R | lustro netto N 4049 -0.139R t-4.1 w 34% brutto +0.008R | śr. ryzyko 1.73% ceny, śr. trzymanie 12 h
+SW ∩ POI (nakładają się)       trend=bez  netto N 2085 -0.186R t-4.3 w 30% brutto -0.088R | lustro netto N 2158 +0.046R t+0.9 w 38% brutto +0.141R | śr. ryzyko 2.53% ceny, śr. trzymanie 26 h
+SW ∩ POI (nakładają się)       trend=z  netto N  479 -0.151R t-2.1 w 32% brutto -0.044R | lustro netto N  500 -0.091R t-1.2 w 34% brutto +0.018R | śr. ryzyko 2.32% ceny, śr. trzymanie 26 h
+SW + RV≥2 (swing wolumenowy)   trend=bez  netto N 2262 -0.187R t-4.6 w 30% brutto -0.091R | lustro netto N 2357 +0.060R t+1.3 w 39% brutto +0.153R | śr. ryzyko 2.62% ceny, śr. trzymanie 29 h
+SW + RV≥2 (swing wolumenowy)   trend=z  netto N  443 -0.237R t-3.2 w 29% brutto -0.133R | lustro netto N  476 +0.076R t+0.9 w 39% brutto +0.182R | śr. ryzyko 2.40% ceny, śr. trzymanie 30 h
+
+== BTC osobno (bufor 0,1%, TP 2R, każdy retest)
+dowolna strefa (baza)          trend=bez  cała N  493 -0.233R t-4.1 w 32% | 2025 N  248 -0.304R t-3.9 w 30% | 2026 N  245 -0.160R t-2.0 w 35%
+dowolna strefa (baza)          trend=z  cała N  289 -0.174R t-2.3 w 35% | 2025 N  144 -0.154R t-1.3 w 35% | 2026 N  145 -0.195R t-1.9 w 34%
+SW (swing H4)                  trend=bez  cała N  370 -0.308R t-4.4 w 29% | 2025 N  188 -0.407R t-4.2 w 27% | 2026 N  182 -0.205R t-2.1 w 32%
+SW (swing H4)                  trend=z  cała N  160 -0.355R t-3.1 w 28% | 2025 N   82 -0.386R t-2.3 w 27% | 2026 N   78 -0.322R t-2.2 w 29%
+POI (strefa jak we wskaźniku)  trend=bez  cała N  364 -0.193R t-2.7 w 34% | 2025 N  184 -0.157R t-1.5 w 35% | 2026 N  180 -0.230R t-2.3 w 33%
+POI (strefa jak we wskaźniku)  trend=z  cała N  195 -0.069R t-0.7 w 38% | 2025 N  101 -0.111R t-0.8 w 37% | 2026 N   94 -0.024R t-0.2 w 40%
+SW ∩ POI (nakładają się)       trend=bez  cała N  120 -0.308R t-2.5 w 28% | 2025 N   63 -0.305R t-1.7 w 29% | 2026 N   57 -0.311R t-1.9 w 28%
+SW ∩ POI (nakładają się)       trend=z  cała N   36 -0.151R t-0.6 w 33% | 2025 N   20 -0.365R t-1.2 w 25% | 2026    -   
+
+== po parach: SW ∩ POI, trend z EMA50 H4, bufor 0,5%, TP 3R
+  BTCUSDT    N   32 +0.045R t+0.1 w 34%
+  ETHUSDT    N   28 -0.349R t-1.3 w 21%
+  SOLUSDT    N   20 +0.312R t+0.7 w 35%
+  XRPUSDT       -   
+  NEARUSDT   N   20 -0.396R t-1.2 w 20%
+  IOTXUSDT   N   21 -0.033R t-0.1 w 29%
+  ENAUSDT       -   
+  PEPEUSDT      -   
+  DOGEUSDT   N   21 +0.059R t+0.1 w 29%
+  STRKUSDT      -   
+  ZETAUSDT   N   20 +0.121R t+0.3 w 30%
+  ADAUSDT       -   
+  ALGOUSDT      -   
+  SUIUSDT       -   
+  XLMUSDT    N   20 -0.266R t-0.8 w 20%
+  WLDUSDT    N   20 +0.274R t+0.6 w 35%
+  WOOUSDT    N   26 -0.457R t-1.7 w 15%
+  UNIUSDT    N   30 -0.144R t-0.5 w 23%
+  SYNUSDT    N   28 +0.076R t+0.2 w 29%
+  BNBUSDT    N   28 -0.064R t-0.2 w 25%
+  LINKUSDT   N   21 -0.718R t-2.8 w 10%

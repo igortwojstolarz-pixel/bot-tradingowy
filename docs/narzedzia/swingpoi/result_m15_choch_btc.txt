@@ -1,0 +1,42 @@
+stop low  bufor 0.1% | TF H1    | bez trendu | 1R: N214 -0.16 | 2R: N160 -0.32 | 3R: N138 -0.47 | 5R: N121 -0.50
+stop low  bufor 0.1% | TF H1    | z trendem  | 1R: N 87 -0.03 | 2R: N 77 -0.01 | 3R: N 70 -0.19 | 5R: N 62 +0.06
+stop low  bufor 0.1% | TF H4    | bez trendu | 1R: N149 -0.15 | 2R: N121 -0.12 | 3R: N100 -0.26 | 5R: N 80 -0.59
+stop low  bufor 0.1% | TF H4    | z trendem  | 1R: N 36 +0.01 | 2R: N 32 +0.20 | 3R: N 32 +0.15 | 5R: N 28 +0.28
+stop low  bufor 0.1% | TF H1+H4 | bez trendu | 1R: N248 -0.18 | 2R: N179 -0.28 | 3R: N148 -0.38 | 5R: N115 -0.38
+stop low  bufor 0.1% | TF H1+H4 | z trendem  | 1R: N103 -0.04 | 2R: N 90 +0.13 | 3R: N 78 +0.07 | 5R: N 63 +0.40
+stop low  bufor 0.5% | TF H1    | bez trendu | 1R: N175 -0.27 | 2R: N132 -0.47 | 3R: N110 -0.53 | 5R: N 99 -0.48
+stop low  bufor 0.5% | TF H1    | z trendem  | 1R: N 80 -0.07 | 2R: N 67 -0.16 | 3R: N 57 -0.06 | 5R: N 48 -0.02
+stop low  bufor 0.5% | TF H4    | bez trendu | 1R: N128 -0.19 | 2R: N101 -0.20 | 3R: N 80 -0.35 | 5R: N 63 -0.28
+stop low  bufor 0.5% | TF H4    | z trendem  | 1R: N 33 +0.01 | 2R: N 29 +0.18 | 3R: N 27 +0.43 | 5R: N 23 +0.42
+stop low  bufor 0.5% | TF H1+H4 | bez trendu | 1R: N199 -0.23 | 2R: N143 -0.37 | 3R: N114 -0.44 | 5R: N 91 -0.37
+stop low  bufor 0.5% | TF H1+H4 | z trendem  | 1R: N 94 -0.05 | 2R: N 76 +0.04 | 3R: N 62 +0.23 | 5R: N 46 +0.55
+stop zone bufor 0.1% | TF H1    | bez trendu | 1R: N176 -0.20 | 2R: N123 -0.41 | 3R: N104 -0.48 | 5R: N 91 -0.33
+stop zone bufor 0.1% | TF H1    | z trendem  | 1R: N 76 +0.05 | 2R: N 60 -0.18 | 3R: N 55 -0.05 | 5R: N 46 +0.24
+stop zone bufor 0.1% | TF H4    | bez trendu | 1R: N 99 -0.39 | 2R: N 82 -0.34 | 3R: N 68 -0.23 | 5R: N 59 -0.15
+stop zone bufor 0.1% | TF H4    | z trendem  | 1R: N 32 +0.05 | 2R: N 26 +0.11 | 3R: N 25 +0.23 | 5R: N 23 +0.17
+stop zone bufor 0.1% | TF H1+H4 | bez trendu | 1R: N164 -0.29 | 2R: N120 -0.40 | 3R: N 98 -0.34 | 5R: N 85 -0.29
+stop zone bufor 0.1% | TF H1+H4 | z trendem  | 1R: N 89 +0.05 | 2R: N 61 +0.07 | 3R: N 54 +0.22 | 5R: N 45 +0.56
+stop zone bufor 0.5% | TF H1    | bez trendu | 1R: N147 -0.25 | 2R: N102 -0.39 | 3R: N 90 -0.45 | 5R: N 83 -0.41
+stop zone bufor 0.5% | TF H1    | z trendem  | 1R: N 68 -0.07 | 2R: N 56 -0.22 | 3R: N 47 -0.07 | 5R: N 43 +0.08
+stop zone bufor 0.5% | TF H4    | bez trendu | 1R: N 91 -0.33 | 2R: N 68 -0.37 | 3R: N 56 -0.28 | 5R: N 53 -0.20
+stop zone bufor 0.5% | TF H4    | z trendem  | 1R: N 31 -0.01 | 2R: N 26 +0.15 | 3R: N 23 +0.00 | 5R: N 22 -0.06
+stop zone bufor 0.5% | TF H1+H4 | bez trendu | 1R: N140 -0.24 | 2R: N 99 -0.26 | 3R: N 78 -0.44 | 5R: N 68 -0.22
+stop zone bufor 0.5% | TF H1+H4 | z trendem  | 1R: N 81 -0.01 | 2R: N 58 +0.02 | 3R: N 47 +0.20 | 5R: N 42 +0.40
+
+komórek 96 | dodatnich netto (koszt 0,18%): 31 | dodatnich netto przy koszcie 0,10%: 40 | z t>=2: 0 | z t<=-2: 34
+5 najlepszych (N>=40):
+  stop zone buf 0.1% TF h1+h4 trend True cel 5R | cała N  45 +0.56R (brutto +0.74) t+1.5 cel  22% ryz. 1.62% | I połowa N  23 +1.02R (brutto +1.19) t+2.1 cel  26% ryz. 1.72% | II połowa N  22 +0.08R (brutto +0.27) t+0.2 cel  18% ryz. 1.53%
+  stop low buf 0.5% TF h1+h4 trend True cel 5R | cała N  46 +0.55R (brutto +0.72) t+1.4 cel  22% ryz. 1.59% | I połowa N  24 +1.21R (brutto +1.37) t+2.3 cel  29% ryz. 1.55% | II połowa N  22 -0.17R (brutto +0.01) t-0.4 cel  14% ryz. 1.63%
+  stop low buf 0.1% TF h1+h4 trend True cel 5R | cała N  63 +0.40R (brutto +0.63) t+1.2 cel  25% ryz. 1.14% | I połowa N  33 +0.98R (brutto +1.20) t+2.2 cel  33% ryz. 1.08% | II połowa N  30 -0.23R (brutto +0.00) t-0.6 cel  17% ryz. 1.20%
+  stop zone buf 0.5% TF h1+h4 trend True cel 5R | cała N  42 +0.40R (brutto +0.54) t+1.1 cel  19% ryz. 2.02% | I połowa N  21 +0.92R (brutto +1.05) t+1.9 cel  24% ryz. 2.12% | II połowa N  21 -0.12R (brutto +0.03) t-0.3 cel  14% ryz. 1.93%
+  stop zone buf 0.1% TF h1 trend True cel 5R | cała N  46 +0.24R (brutto +0.43) t+0.7 cel  20% ryz. 1.39% | I połowa N  25 +0.57R (brutto +0.76) t+1.1 cel  24% ryz. 1.43% | II połowa N  21 -0.16R (brutto +0.04) t-0.3 cel  14% ryz. 1.34%
+średni brutto wszystkich komórek: 0.038 R; średni netto: -0.116 R
+
+=== wariant główny wg procedury (stop za dołkiem od dotknięcia + 0,1%, strefy H1+H4, cel 2R, zgodnie z trendem H4)
+cel 1R: cała N 103 -0.04R (brutto +0.17) t-0.4 cel  58% ryz. 1.11% | I połowa N  56 -0.06R (brutto +0.14) t-0.4 cel  57% ryz. 1.06% | II połowa N  47 -0.01R (brutto +0.19) t-0.1 cel  60% ryz. 1.18% | koszt 0,10%: N 103 +0.05R (brutto +0.17) t+0.5 cel  58% ryz. 1.11%
+cel 2R: cała N  90 +0.13R (brutto +0.33) t+0.8 cel  44% ryz. 1.10% | I połowa N  50 +0.17R (brutto +0.38) t+0.8 cel  46% ryz. 1.05% | II połowa N  40 +0.07R (brutto +0.28) t+0.3 cel  42% ryz. 1.17% | koszt 0,10%: N  90 +0.21R (brutto +0.33) t+1.4 cel  44% ryz. 1.10%
+   long: N  48 +0.04R (brutto +0.25) t+0.2 cel  42% ryz. 1.02%
+   short: N  42 +0.23R (brutto +0.43) t+1.0 cel  48% ryz. 1.20%
+   strefy h1: N  69 +0.10R (brutto +0.30) t+0.5 cel  43% ryz. 1.10%
+   strefy h4: N  21 +0.23R (brutto +0.43) t+0.6 cel  48% ryz. 1.11%
+cel 3R: cała N  78 +0.07R (brutto +0.28) t+0.3 cel  32% ryz. 1.13% | I połowa N  44 +0.34R (brutto +0.55) t+1.2 cel  39% ryz. 1.07% | II połowa N  34 -0.28R (brutto -0.06) t-1.0 cel  24% ryz. 1.20% | koszt 0,10%: N  78 +0.15R (brutto +0.28) t+0.8 cel  32% ryz. 1.13%

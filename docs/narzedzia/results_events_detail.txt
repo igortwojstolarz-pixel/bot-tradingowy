@@ -1,0 +1,36 @@
+
+== ruch2ATR (TF ≥ 1H): odkrycie vs potwierdzenie (t odporne na klastry)
+12H h= 1 | odkr n= 105 adj   0.50% t=  1.4 netto   0.40% | potw n= 220 adj  -0.67% t= -1.2 netto  -0.74%
+12H h= 4 | odkr n=  96 adj   2.00% t=  2.1 netto   1.93% | potw n= 201 adj  -0.50% t= -0.5 netto  -0.51%
+12H h=12 | odkr n=  87 adj   3.44% t=  2.1 netto   3.41% | potw n= 181 adj   2.07% t=  1.3 netto   2.23%
+12H h=24 | odkr n=  83 adj   3.32% t=  1.6 netto   3.42% | potw n= 170 adj   2.21% t=  1.0 netto   2.63%
+1D  h= 1 | odkr n=  65 adj   1.08% t=  0.9 netto   1.01% | potw n=  90 adj   1.07% t=  1.0 netto   1.03%
+1D  h= 4 | odkr n=  59 adj   1.81% t=  1.2 netto   1.84% | potw n=  75 adj   5.25% t=  2.6 netto   5.50%
+1D  h=12 | odkr n=  53 adj   5.04% t=  2.5 netto   5.35% | potw n=  69 adj  10.35% t=  2.3 netto  11.57%
+1D  h=24 | odkr n=  50 adj   2.86% t=  1.1 netto   3.75% | potw n=  64 adj  13.88% t=  1.5 netto  16.37%
+1H  h= 1 | odkr n=1880 adj   0.06% t=  1.5 netto  -0.04% | potw n=2067 adj   0.05% t=  0.7 netto  -0.05%
+1H  h= 4 | odkr n=1787 adj   0.08% t=  1.2 netto  -0.02% | potw n=1994 adj   0.03% t=  0.3 netto  -0.07%
+1H  h=12 | odkr n=1661 adj   0.34% t=  3.5 netto   0.24% | potw n=1866 adj   0.18% t=  1.3 netto   0.08%
+1H  h=24 | odkr n=1475 adj   0.34% t=  2.3 netto   0.24% | potw n=1675 adj   0.02% t=  0.1 netto  -0.07%
+4H  h= 1 | odkr n= 430 adj   0.11% t=  0.9 netto   0.01% | potw n= 755 adj   0.07% t=  0.4 netto  -0.03%
+4H  h= 4 | odkr n= 414 adj   0.50% t=  2.2 netto   0.40% | potw n= 728 adj  -0.07% t= -0.2 netto  -0.18%
+4H  h=12 | odkr n= 375 adj   0.64% t=  1.5 netto   0.54% | potw n= 667 adj  -0.16% t= -0.3 netto  -0.28%
+4H  h=24 | odkr n= 349 adj   0.76% t=  1.4 netto   0.67% | potw n= 604 adj   0.55% t=  0.9 netto   0.37%
+
+== wybicie20 (TF ≥ 1H): odkrycie vs potwierdzenie (t odporne na klastry)
+12H h= 1 | odkr n= 948 adj   0.28% t=  2.0 netto   0.19% | potw n=1668 adj   0.16% t=  1.0 netto   0.08%
+12H h= 4 | odkr n= 708 adj   0.51% t=  1.7 netto   0.43% | potw n=1276 adj   0.34% t=  1.2 netto   0.30%
+12H h=12 | odkr n= 499 adj   0.74% t=  1.2 netto   0.70% | potw n= 905 adj   0.73% t=  1.3 netto   0.72%
+12H h=24 | odkr n= 336 adj   1.13% t=  1.1 netto   1.18% | potw n= 645 adj   1.92% t=  2.0 netto   1.99%
+1D  h= 1 | odkr n= 551 adj   0.56% t=  2.0 netto   0.49% | potw n= 802 adj   0.67% t=  2.2 netto   0.62%
+1D  h= 4 | odkr n= 420 adj   0.98% t=  1.7 netto   0.99% | potw n= 614 adj   1.70% t=  2.8 netto   1.75%
+1D  h=12 | odkr n= 283 adj   3.43% t=  3.0 netto   3.59% | potw n= 447 adj   2.98% t=  2.5 netto   3.11%
+1D  h=24 | odkr n= 200 adj   5.94% t=  3.0 netto   6.51% | potw n= 326 adj   3.37% t=  1.7 netto   3.67%
+1H  h= 1 | odkr n=10233 adj  -0.01% t= -0.8 netto  -0.11% | potw n=13878 adj  -0.01% t= -0.4 netto  -0.11%
+1H  h= 4 | odkr n=8013 adj  -0.02% t= -0.6 netto  -0.11% | potw n=10946 adj  -0.02% t= -0.6 netto  -0.12%
+1H  h=12 | odkr n=5715 adj   0.01% t=  0.2 netto  -0.09% | potw n=7859 adj   0.02% t=  0.4 netto  -0.07%
+1H  h=24 | odkr n=4024 adj  -0.01% t= -0.1 netto  -0.11% | potw n=5463 adj  -0.09% t= -1.0 netto  -0.19%
+4H  h= 1 | odkr n=2682 adj   0.01% t=  0.2 netto  -0.09% | potw n=5189 adj   0.03% t=  0.6 netto  -0.06%
+4H  h= 4 | odkr n=2070 adj   0.11% t=  1.1 netto   0.02% | potw n=3963 adj   0.24% t=  2.2 netto   0.15%
+4H  h=12 | odkr n=1456 adj   0.09% t=  0.4 netto   0.00% | potw n=2839 adj   0.08% t=  0.4 netto   0.01%
+4H  h=24 | odkr n=1022 adj  -0.11% t= -0.3 netto  -0.18% | potw n=1955 adj  -0.06% t= -0.2 netto  -0.15%

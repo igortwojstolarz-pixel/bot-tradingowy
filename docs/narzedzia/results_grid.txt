@@ -1,0 +1,165 @@
+
+=================== 1m (świece BTC:80000 ETH:80000 SOL:80000) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep       3534 | SL 1ATR/TP 3R        exc  0.059 t= 2.4 p99=4.1 | zgodnie -> -1.283  | -0.008 (SL 12.0%/TP 15%) / -0.009 (SL 12.0%/TP 9%)
+rejection   1302 | SL 0.5ATR/TP 1.5R    exc  0.095 t= 3.0 p99=3.7 | zgodnie -> -2.516  | -0.010 (SL 12.0%/TP 15%) / -0.007 (SL 12.0%/TP 15%)
+bos         2658 | SL 1ATR/TP 12R       exc -0.178 t=-3.5 p99=3.5 | odwrotnie -> -1.213  | -0.010 (SL 12.0%/TP 15%) / -0.006 (SL 9.0%/TP 5%)
+choch       2788 | SL 2.0%/TP 15%       exc -0.029 t=-2.2 p99=3.6 | odwrotnie -> -0.011  | -0.014 (SL 12.0%/TP 9%) / -0.003 (SL 12.0%/TP 15%)
+engulf      4498 | SL 1.5ATR/TP 12R     exc -0.063 t=-1.7 p99=3.0 | odwrotnie -> -0.856  | -0.008 (SL 12.0%/TP 15%) / -0.009 (SL 12.0%/TP 15%)
+hammer      4155 | SL 5.0%/TP 5%        exc  0.010 t= 2.0 p99=3.4 | zgodnie -> -0.010  | -0.004 (SL 12.0%/TP 15%) / -0.013 (SL 12.0%/TP 15%)
+fakey       2833 | SL 3.5ATR/TP 1.5R    exc  0.048 t= 2.3 p99=3.3 | zgodnie -> -0.313  | -0.011 (SL 12.0%/TP 9%) / -0.006 (SL 12.0%/TP 15%)
+double      1614 | SL 0.5ATR/TP 1R      exc -0.042 t=-1.7 p99=3.4 | odwrotnie -> -3.038  | -0.004 (SL 12.0%/TP 15%) / -0.012 (SL 12.0%/TP 9%)
+baza        4602 | SL 8ATR/TP 1R        exc  0.034 t= 2.4 p99=3.6 | zgodnie -> -0.148  | -0.005 (SL 12.0%/TP 15%) / -0.012 (SL 12.0%/TP 9%)
+
+=================== 5m (świece BTC:80000 ETH:80000 SOL:80000) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep       3786 | SL 8ATR/TP 1R        exc  0.034 t= 2.2 p99=3.5 | zgodnie -> -0.051  | -0.004 (SL 12.0%/TP 9%) / -0.011 (SL 12.0%/TP 21%)
+rejection   1709 | SL 1.5ATR/TP 3R      exc -0.100 t=-3.0 p99=3.5 | odwrotnie -> -0.398  | -0.013 (SL 12.0%/TP 9%) / 0.014 (SL 3.0%/TP 5%)
+bos         2562 | SL 0.5ATR/TP 1.5R    exc -0.051 t=-2.4 p99=3.5 | odwrotnie -> -1.394  | -0.005 (SL 12.0%/TP 15%) / -0.010 (SL 12.0%/TP 9%)
+choch       2660 | SL 0.5ATR/TP 1.5R    exc -0.034 t=-1.6 p99=3.2 | odwrotnie -> -1.416  | -0.006 (SL 12.0%/TP 9%) / -0.009 (SL 12.0%/TP 9%)
+engulf      4514 | SL 2.5ATR/TP 2R      exc -0.061 t=-3.3 p99=3.4 | odwrotnie -> -0.212  | -0.011 (SL 12.0%/TP 21%) / -0.004 (SL 3.0%/TP 9%)
+hammer      4242 | SL 0.5ATR/TP 2R      exc -0.056 t=-3.0 p99=3.7 | odwrotnie -> -1.257  | -0.004 (SL 12.0%/TP 9%) / -0.012 (SL 12.0%/TP 9%)
+fakey       3272 | SL 0.5%/TP 1%        exc  0.028 t= 1.3 p99=3.4 | zgodnie -> -0.170  | -0.013 (SL 12.0%/TP 9%) / -0.002 (SL 3.0%/TP 9%)
+double      1674 | SL 1.5ATR/TP 2R      exc -0.065 t=-2.2 p99=3.1 | odwrotnie -> -0.415  | -0.009 (SL 12.0%/TP 21%) / -0.005 (SL 2.0%/TP 5%)
+baza        4761 | SL 5ATR/TP 3R        exc  0.038 t= 2.0 p99=3.9 | zgodnie -> -0.061  | -0.009 (SL 12.0%/TP 9%) / -0.006 (SL 12.0%/TP 9%)
+
+=================== 15m (świece BTC:70113 ETH:70113 SOL:70113) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep       3336 | SL 5ATR/TP 1.5R      exc -0.044 t=-2.3 p99=3.6 | odwrotnie -> -0.019  | -0.003 (SL 12ATR/TP 12R) / 0.013 (SL 8ATR/TP 12R)
+rejection   1546 | SL 1.0%/TP 1%        exc -0.086 t=-3.4 p99=3.5 | odwrotnie -> -0.016  | 0.023 (SL 12ATR/TP 3R) / 0.047 (SL 2.0%/TP 30%)
+bos         2236 | SL 2.0%/TP 15%       exc  0.063 t= 1.9 p99=3.3 | zgodnie -> 0.050  | 0.115 (SL 1.0%/TP 21%) / -0.020 (SL 12.0%/TP 9%)
+choch       2283 | SL 1.5ATR/TP 1.5R    exc -0.051 t=-2.2 p99=3.2 | odwrotnie -> -0.157  | -0.018 (SL 12.0%/TP 9%) / 0.030 (SL 3.0%/TP 21%)
+engulf      3962 | SL 1.5ATR/TP 1R      exc -0.034 t=-2.2 p99=3.4 | odwrotnie -> -0.174  | 0.047 (SL 1.0%/TP 21%) / 0.033 (SL 1.0%/TP 21%)
+hammer      3663 | SL 5ATR/TP 5R        exc  0.037 t= 1.5 p99=3.5 | zgodnie -> 0.034  | 0.050 (SL 5ATR/TP 12R) / 0.048 (SL 1.0%/TP 21%)
+fakey       2939 | SL 3.0%/TP 15%       exc  0.076 t= 3.3 p99=3.3 | zgodnie -> 0.085 <<< PRZEKRACZA SZUM | 0.085 (SL 3.0%/TP 15%) / -0.017 (SL 1.0%/TP 21%)
+double      1455 | SL 1ATR/TP 5R        exc  0.095 t= 2.1 p99=3.5 | zgodnie -> -0.253  | 0.080 (SL 5ATR/TP 5R) / 0.013 (SL 2.0%/TP 21%)
+baza        4161 | SL 1.0%/TP 15%       exc  0.098 t= 2.8 p99=3.5 | zgodnie -> 0.085  | 0.097 (SL 1.0%/TP 21%) / -0.014 (SL 12.0%/TP 9%)
+
+=================== 30m (świece BTC:52576 ETH:52576 SOL:52576) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep       2507 | SL 0.5%/TP 3%        exc -0.106 t=-2.8 p99=3.3 | odwrotnie -> -0.058  | 0.042 (SL 12ATR/TP 12R) / 0.074 (SL 1.0%/TP 9%)
+rejection   1131 | SL 1.0%/TP 1%        exc -0.110 t=-3.7 p99=3.4 | odwrotnie -> 0.007 <<< PRZEKRACZA SZUM | 0.040 (SL 2.0%/TP 30%) / 0.137 (SL 1.0%/TP 15%)
+bos         1707 | SL 5.0%/TP 30%       exc  0.095 t= 3.3 p99=3.3 | zgodnie -> 0.116  | 0.191 (SL 1.0%/TP 15%) / -0.037 (SL 12ATR/TP 8R)
+choch       1675 | SL 0.5ATR/TP 12R     exc -0.198 t=-3.1 p99=3.2 | odwrotnie -> -0.165  | 0.003 (SL 12ATR/TP 12R) / 0.066 (SL 1.0%/TP 15%)
+engulf      2967 | SL 2.5ATR/TP 5R      exc  0.077 t= 2.4 p99=3.6 | zgodnie -> 0.070  | 0.190 (SL 1.0%/TP 21%) / 0.001 (SL 8ATR/TP 12R)
+hammer      2753 | SL 1.0%/TP 2%        exc -0.046 t=-1.9 p99=4.1 | odwrotnie -> -0.028  | 0.052 (SL 2.0%/TP 21%) / 0.044 (SL 5ATR/TP 12R)
+fakey       2266 | SL 1ATR/TP 1R        exc  0.070 t= 3.3 p99=3.4 | zgodnie -> -0.132  | 0.098 (SL 1.0%/TP 21%) / 0.063 (SL 2.0%/TP 30%)
+double      1039 | SL 5ATR/TP 1R        exc  0.101 t= 3.3 p99=3.4 | zgodnie -> 0.059  | 0.311 (SL 1.5ATR/TP 12R) / 0.030 (SL 12ATR/TP 12R)
+baza        3132 | SL 2.5ATR/TP 2R      exc  0.060 t= 2.7 p99=3.4 | zgodnie -> -0.008  | 0.142 (SL 1.0%/TP 21%) / 0.040 (SL 1.0%/TP 21%)
+
+=================== 1H (świece BTC:52568 ETH:52568 SOL:47190) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep       2421 | SL 3.5ATR/TP 1R      exc  0.032 t= 1.6 p99=3.6 | zgodnie -> -0.005  | 0.117 (SL 2.0%/TP 30%) / 0.099 (SL 5ATR/TP 12R)
+rejection   1158 | SL 1.5ATR/TP 1.5R    exc -0.126 t=-3.8 p99=3.8 | odwrotnie -> 0.064 <<< PRZEKRACZA SZUM | 0.096 (SL 5ATR/TP 12R) / 0.323 (SL 1.0%/TP 21%)
+bos         1634 | SL 3.5ATR/TP 3R      exc  0.077 t= 2.2 p99=3.8 | zgodnie -> 0.063  | 0.178 (SL 3.5ATR/TP 12R) / 0.069 (SL 5ATR/TP 12R)
+choch       1617 | SL 5.0%/TP 5%        exc -0.037 t=-1.5 p99=3.1 | odwrotnie -> 0.017  | 0.114 (SL 1.0%/TP 15%) / 0.149 (SL 5ATR/TP 12R)
+engulf      2842 | SL 3.5ATR/TP 1R      exc -0.028 t=-1.5 p99=4.3 | odwrotnie -> -0.008  | 0.132 (SL 5ATR/TP 12R) / 0.156 (SL 1.0%/TP 21%)
+hammer      2651 | SL 3.0%/TP 9%        exc -0.051 t=-1.8 p99=3.5 | odwrotnie -> 0.072  | 0.089 (SL 2.0%/TP 30%) / 0.159 (SL 2.0%/TP 30%)
+fakey       2209 | SL 0.5ATR/TP 1.5R    exc -0.074 t=-3.1 p99=3.7 | odwrotnie -> -0.190  | 0.157 (SL 5ATR/TP 12R) / 0.073 (SL 8ATR/TP 12R)
+double      1032 | SL 5ATR/TP 1R        exc -0.050 t=-1.6 p99=3.4 | odwrotnie -> 0.025  | 0.259 (SL 1.5ATR/TP 12R) / 0.226 (SL 3.5ATR/TP 12R)
+baza        3029 | SL 8ATR/TP 5R        exc  0.077 t= 3.4 p99=3.8 | zgodnie -> 0.139  | 0.252 (SL 2.5ATR/TP 12R) / 0.021 (SL 5ATR/TP 12R)
+
+=================== 4H (świece BTC:13016 ETH:13016 SOL:11798) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep        599 | SL 2.5ATR/TP 12R     exc -0.184 t=-1.9 p99=3.3 | odwrotnie -> 0.410  | 0.122 (SL 3.5ATR/TP 12R) / 0.410 (SL 2.5ATR/TP 12R)
+rejection    294 | SL 0.5%/TP 5%        exc -0.374 t=-2.9 p99=3.7 | odwrotnie -> 0.110  | 0.131 (SL 8ATR/TP 12R) / 0.423 (SL 5ATR/TP 12R)
+bos          407 | SL 1.5ATR/TP 5R      exc  0.199 t= 2.3 p99=3.5 | zgodnie -> 0.194  | 0.818 (SL 2.0%/TP 30%) / 0.334 (SL 2.5ATR/TP 12R)
+choch        421 | SL 0.5%/TP 1%        exc  0.093 t= 1.8 p99=3.4 | zgodnie -> -0.345  | 0.291 (SL 3.5ATR/TP 12R) / 0.265 (SL 2.5ATR/TP 12R)
+engulf       706 | SL 5ATR/TP 12R       exc  0.102 t= 1.5 p99=3.5 | zgodnie -> 0.328  | 0.462 (SL 2.0%/TP 30%) / 0.396 (SL 1.0%/TP 21%)
+hammer       658 | SL 0.5%/TP 3%        exc -0.229 t=-3.2 p99=3.3 | odwrotnie -> 0.002  | 0.195 (SL 3.5ATR/TP 12R) / 0.418 (SL 1.0%/TP 21%)
+fakey        562 | SL 1.5ATR/TP 2R      exc  0.105 t= 2.1 p99=3.4 | zgodnie -> 0.011  | 0.246 (SL 3.5ATR/TP 12R) / 0.298 (SL 3.5ATR/TP 12R)
+double       239 | SL 9.0%/TP 30%       exc -0.152 t=-1.7 p99=3.3 | odwrotnie -> 0.197  | 0.323 (SL 1.0%/TP 21%) / 0.622 (SL 2.0%/TP 30%)
+baza         740 | SL 1ATR/TP 5R        exc  0.176 t= 2.8 p99=3.8 | zgodnie -> 0.135  | 0.303 (SL 3.5ATR/TP 12R) / 0.232 (SL 2.5ATR/TP 12R)
+
+=================== 12H (świece BTC:4338 ETH:4338 SOL:3933) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep        197 | SL 3.0%/TP 15%       exc -0.396 t=-3.3 p99=3.6 | odwrotnie -> 0.337  | 0.130 (SL 8ATR/TP 12R) / 0.524 (SL 1.0%/TP 15%)
+rejection     96 | SL 2.0%/TP 5%        exc -0.328 t=-2.4 p99=3.6 | odwrotnie -> 0.335  | 0.570 (SL 1ATR/TP 12R) / 0.779 (SL 0.5%/TP 9%)
+bos          131 | SL 0.5ATR/TP 8R      exc  0.515 t= 2.2 p99=3.2 | zgodnie -> 1.067  | 1.587 (SL 1.0%/TP 21%) / 0.228 (SL 0.5ATR/TP 12R)
+choch        138 | SL 1.0%/TP 9%        exc  0.471 t= 2.5 p99=3.4 | zgodnie -> 0.422  | 0.813 (SL 1.0%/TP 21%) / 0.245 (SL 1.5ATR/TP 12R)
+engulf       237 | SL 2.0%/TP 9%        exc -0.313 t=-2.8 p99=3.5 | odwrotnie -> 0.412  | 0.485 (SL 2.5ATR/TP 8R) / 0.745 (SL 2.0%/TP 21%)
+hammer       218 | SL 1.0%/TP 9%        exc  0.436 t= 2.7 p99=3.4 | zgodnie -> 0.506  | 1.019 (SL 1.0%/TP 21%) / 0.216 (SL 2.0%/TP 21%)
+fakey        182 | SL 0.5ATR/TP 3R      exc  0.187 t= 1.7 p99=3.4 | zgodnie -> 0.191  | 0.692 (SL 1.5ATR/TP 12R) / 0.269 (SL 2.0%/TP 30%)
+double        73 | SL 0.5%/TP 2%        exc  0.342 t= 1.9 p99=3.4 | zgodnie -> 0.101  | 1.130 (SL 0.5ATR/TP 12R) / 0.474 (SL 3.0%/TP 30%)
+baza         208 | SL 12ATR/TP 12R      exc -0.138 t=-1.7 p99=3.5 | odwrotnie -> 0.215  | 0.488 (SL 2.0%/TP 30%) / 0.438 (SL 1.0%/TP 15%)
+
+=================== 1D (świece BTC:2710 ETH:2679 SOL:1966) ===================
+grupa       n   | NADWYŻKA patternu nad rzutem monetą: najlepsza komórka, śr.R, t, p99 permutacji | kierunek -> śr.R netto w tej komórce | najlepsza netto (zgodnie / odwrotnie)
+sweep        116 | SL 5ATR/TP 3R        exc -0.248 t=-2.0 p99=3.5 | odwrotnie -> 0.294  | 0.315 (SL 8ATR/TP 12R) / 1.032 (SL 1ATR/TP 12R)
+rejection  n=53 za mało
+bos           84 | SL 2.0%/TP 30%       exc  0.952 t= 2.4 p99=3.5 | zgodnie -> 1.617  | 1.617 (SL 2.0%/TP 30%) / 0.614 (SL 1.0%/TP 15%)
+choch         82 | SL 1.0%/TP 15%       exc  0.585 t= 2.2 p99=3.1 | zgodnie -> 0.266  | 0.706 (SL 2.0%/TP 30%) / 0.820 (SL 8ATR/TP 12R)
+engulf       137 | SL 0.5ATR/TP 5R      exc  0.372 t= 2.3 p99=3.5 | zgodnie -> 0.579  | 0.702 (SL 2.0%/TP 30%) / 0.473 (SL 8ATR/TP 12R)
+hammer       128 | SL 1ATR/TP 1R        exc -0.172 t=-2.0 p99=3.4 | odwrotnie -> 0.151  | 0.650 (SL 5ATR/TP 12R) / 1.071 (SL 1.5ATR/TP 12R)
+fakey        102 | SL 1.0%/TP 1%        exc  0.147 t= 2.1 p99=3.2 | zgodnie -> -0.453  | 0.573 (SL 1ATR/TP 12R) / 0.802 (SL 5ATR/TP 12R)
+double     n=41 za mało
+baza         126 | SL 3.0%/TP 3%        exc -0.167 t=-2.0 p99=3.6 | odwrotnie -> 0.062  | 0.664 (SL 5ATR/TP 12R) / 0.646 (SL 1.0%/TP 21%)
+
+######## Średni wynik netto w R wg SZEROKOŚCI STOPU – LOSOWY KIERUNEK (rzut monetą, średnia po patternach i celach)
+stop            1m      5m     15m     30m      1H      4H     12H      1D
+0.5 ATR     -2.787  -1.356  -0.637  -0.416  -0.257  -0.132   0.040  -0.018
+1 ATR       -1.396  -0.663  -0.303  -0.191  -0.097  -0.034   0.070   0.104
+1.5 ATR     -0.938  -0.439  -0.187  -0.108  -0.043  -0.006   0.082   0.124
+2.5 ATR     -0.558  -0.258  -0.096  -0.046   0.009   0.062   0.066   0.078
+3.5 ATR     -0.388  -0.177  -0.058  -0.026   0.020   0.090   0.062   0.087
+5 ATR       -0.262  -0.122  -0.032  -0.011   0.034   0.091   0.074   0.140
+8 ATR       -0.158  -0.084  -0.021   0.002   0.037   0.091   0.048   0.170
+12 ATR      -0.094  -0.067  -0.013   0.004   0.029   0.074   0.026   0.153
+0.5%        -0.164  -0.202  -0.151  -0.164  -0.156  -0.271  -0.237  -0.508
+1.0%        -0.075  -0.092  -0.052  -0.037  -0.030  -0.077  -0.046  -0.201
+2.0%        -0.045  -0.042  -0.025  -0.017   0.006   0.006   0.041  -0.012
+3.0%        -0.033  -0.024  -0.019  -0.014   0.011   0.016   0.053  -0.004
+5.0%        -0.022  -0.021  -0.014  -0.004   0.016   0.032   0.035   0.024
+9.0%        -0.011  -0.012  -0.013  -0.012   0.006   0.008   0.003  -0.015
+12.0%       -0.009  -0.008  -0.008  -0.008   0.004   0.014  -0.003   0.007
+
+######## Średni wynik netto w R wg SZEROKOŚCI STOPU – ZAWSZE LONG
+stop            1m      5m     15m     30m      1H      4H     12H      1D
+0.5 ATR     -2.796  -1.388  -0.660  -0.436  -0.277  -0.164   0.020  -0.022
+1 ATR       -1.443  -0.703  -0.345  -0.207  -0.115  -0.022   0.074   0.150
+1.5 ATR     -1.015  -0.480  -0.224  -0.126  -0.059   0.005   0.144   0.248
+2.5 ATR     -0.666  -0.299  -0.132  -0.058   0.017   0.097   0.121   0.311
+3.5 ATR     -0.516  -0.208  -0.103  -0.042   0.044   0.144   0.140   0.334
+5 ATR       -0.410  -0.150  -0.080  -0.020   0.074   0.158   0.143   0.472
+8 ATR       -0.316  -0.109  -0.063  -0.002   0.083   0.177   0.142   0.556
+12 ATR      -0.239  -0.090  -0.046  -0.000   0.068   0.167   0.158   0.521
+0.5%        -0.344  -0.255  -0.200  -0.185  -0.185  -0.334  -0.226  -0.518
+1.0%        -0.215  -0.144  -0.103  -0.052  -0.045  -0.087  -0.077  -0.209
+2.0%        -0.130  -0.079  -0.075  -0.037   0.006   0.029   0.031   0.016
+3.0%        -0.091  -0.055  -0.070  -0.034   0.013   0.021   0.052  -0.023
+5.0%        -0.055  -0.039  -0.058  -0.018   0.030   0.028   0.034  -0.009
+9.0%        -0.031  -0.022  -0.047  -0.022   0.018   0.006  -0.011  -0.040
+12.0%       -0.024  -0.016  -0.035  -0.015   0.021   0.016  -0.045   0.005
+
+######## Średni wynik netto w R wg SZEROKOŚCI STOPU – ZAWSZE SHORT
+stop            1m      5m     15m     30m      1H      4H     12H      1D
+0.5 ATR     -2.779  -1.325  -0.614  -0.397  -0.238  -0.099   0.059  -0.015
+1 ATR       -1.349  -0.623  -0.260  -0.174  -0.078  -0.045   0.065   0.058
+1.5 ATR     -0.860  -0.399  -0.151  -0.090  -0.027  -0.017   0.020  -0.000
+2.5 ATR     -0.449  -0.216  -0.060  -0.034   0.001   0.026   0.011  -0.154
+3.5 ATR     -0.261  -0.146  -0.013  -0.010  -0.004   0.037  -0.017  -0.160
+5 ATR       -0.114  -0.095   0.016  -0.002  -0.007   0.025   0.006  -0.193
+8 ATR       -0.001  -0.059   0.021   0.007  -0.010   0.006  -0.046  -0.217
+12 ATR       0.051  -0.044   0.021   0.009  -0.009  -0.019  -0.105  -0.215
+0.5%         0.016  -0.148  -0.103  -0.142  -0.128  -0.207  -0.248  -0.498
+1.0%         0.064  -0.041  -0.001  -0.023  -0.015  -0.067  -0.014  -0.193
+2.0%         0.041  -0.005   0.024   0.004   0.006  -0.017   0.052  -0.041
+3.0%         0.024   0.007   0.031   0.006   0.009   0.011   0.055   0.015
+5.0%         0.011  -0.003   0.029   0.009   0.001   0.036   0.037   0.057
+9.0%         0.009  -0.002   0.022  -0.001  -0.007   0.010   0.016   0.011
+12.0%        0.007  -0.001   0.019  -0.001  -0.013   0.012   0.040   0.009
+
+######## Komórka użytkownika: SL 9% / TP 21% (netto R; średnia po patternach)  [rzut monetą | zawsze long | zawsze short | liczba sygnałów]
+1m     -0.011 |  -0.031 |   0.009 | 27984
+5m     -0.011 |  -0.022 |  -0.001 | 29180
+15m    -0.011 |  -0.048 |   0.026 | 25581
+30m    -0.006 |  -0.018 |   0.006 | 19177
+1H      0.024 |   0.040 |   0.008 | 18593
+4H      0.026 |   0.022 |   0.030 | 4626
+12H     0.019 |  -0.034 |   0.072 | 1480
+1D     -0.006 |  -0.062 |   0.050 | 775
+
+######## Wyniki powyżej szumu (|t| > p99 permutacji i dodatnie netto): 3 z 72 testów (przy 1% fałszywych alarmów spodziewane ~0.7)
+15m fakey zgodnie SL 3.0%/TP 15%: nadwyżka 0.076R t=3.3 (p99 3.3), netto 0.085R, n=2939
+30m rejection odwrotnie SL 1.0%/TP 1%: nadwyżka -0.110R t=-3.7 (p99 3.4), netto 0.007R, n=1131
+1H rejection odwrotnie SL 1.5ATR/TP 1.5R: nadwyżka -0.126R t=-3.8 (p99 3.8), netto 0.064R, n=1158

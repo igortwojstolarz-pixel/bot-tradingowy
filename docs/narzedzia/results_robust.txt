@@ -1,0 +1,34 @@
+--- Gładkość względem N (long+short, ryzyko 1%, G=2, opłata 0,12%, funding 0,01%/8h), od 2021-01-01 ---
+12H N=10                 CAGR    23% zmienność    35% Sharpe  0.77 maks.DD   -32% Calmar  0.73 | lata 21:19% 22:18% 23:71% 24:43% 25:-14% 26:16%
+12H N=20                 CAGR    23% zmienność    33% Sharpe  0.78 maks.DD   -30% Calmar  0.76 | lata 21:23% 22:20% 23:38% 24:21% 25:-12% 26:56%
+12H N=30                 CAGR    28% zmienność    31% Sharpe  0.94 maks.DD   -28% Calmar  1.00 | lata 21:22% 22:23% 23:52% 24:45% 25:-11% 26:47%
+12H N=40                 CAGR    25% zmienność    30% Sharpe  0.90 maks.DD   -27% Calmar  0.95 | lata 21:29% 22:10% 23:39% 24:27% 25:-1% 26:54%
+12H N=55                 CAGR    21% zmienność    27% Sharpe  0.83 maks.DD   -27% Calmar  0.77 | lata 21:28% 22:4% 23:30% 24:12% 25:7% 26:48%
+12H N=70                 CAGR    18% zmienność    25% Sharpe  0.78 maks.DD   -27% Calmar  0.66 | lata 21:24% 22:-0% 23:25% 24:11% 25:5% 26:47%
+12H N=100                CAGR     9% zmienność    23% Sharpe  0.50 maks.DD   -29% Calmar  0.32 | lata 21:3% 22:-0% 23:14% 24:9% 25:1% 26:31%
+12H N=150                CAGR    10% zmienność    19% Sharpe  0.56 maks.DD   -24% Calmar  0.39 | lata 21:3% 22:4% 23:6% 24:22% 25:-4% 26:29%
+12H N=200                CAGR     3% zmienność    17% Sharpe  0.24 maks.DD   -22% Calmar  0.12 | lata 21:-9% 22:6% 23:5% 24:15% 25:-6% 26:6%
+1D N=10                  CAGR    20% zmienność    23% Sharpe  0.92 maks.DD   -25% Calmar  0.82 | lata 21:39% 22:6% 23:38% 24:32% 25:-11% 26:25%
+1D N=20                  CAGR    20% zmienność    22% Sharpe  0.93 maks.DD   -24% Calmar  0.84 | lata 21:43% 22:1% 23:22% 24:35% 25:-5% 26:30%
+1D N=30                  CAGR    18% zmienność    21% Sharpe  0.91 maks.DD   -25% Calmar  0.72 | lata 21:33% 22:-7% 23:23% 24:29% 25:2% 26:34%
+1D N=40                  CAGR    13% zmienność    20% Sharpe  0.72 maks.DD   -30% Calmar  0.43 | lata 21:16% 22:-5% 23:15% 24:23% 25:2% 26:30%
+1D N=55                  CAGR    12% zmienność    18% Sharpe  0.71 maks.DD   -24% Calmar  0.49 | lata 21:8% 22:3% 23:19% 24:31% 25:-9% 26:23%
+1D N=70                  CAGR     9% zmienność    16% Sharpe  0.61 maks.DD   -30% Calmar  0.30 | lata 21:5% 22:3% 23:2% 24:35% 25:-8% 26:23%
+1D N=100                 CAGR     3% zmienność    14% Sharpe  0.29 maks.DD   -24% Calmar  0.13 | lata 21:-5% 22:2% 23:1% 24:29% 25:-7% 26:4%
+1D N=150                 CAGR     2% zmienność    11% Sharpe  0.22 maks.DD   -21% Calmar  0.08 | lata 21:0% 22:2% 23:0% 24:26% 25:-7% 26:-8%
+1D N=200                 CAGR     3% zmienność    10% Sharpe  0.36 maks.DD   -23% Calmar  0.13 | lata 21:1% 22:8% 23:9% 24:20% 25:-7% 26:-9%
+
+--- Okres sprzed 2021 (poza próbą użytą do wyboru N): BTC+ETH, D1, 2019-08-01 .. 2020-12-31 ---
+BTC kup-i-trzymaj        CAGR   102% zmienność    62% Sharpe  1.46 maks.DD   -56% Calmar  1.82 | lata 19:-32% 20:298%
+BTC+ETH równo ważone     CAGR   134% zmienność    65% Sharpe  1.64 maks.DD   -54% Calmar  2.47 | lata 19:-31% 20:384%
+1D N=20 long+short       CAGR    18% zmienność     8% Sharpe  2.11 maks.DD    -5% Calmar  3.61 | lata 19:-2% 20:29%
+1D N=55 long+short       CAGR     8% zmienność     6% Sharpe  1.24 maks.DD    -4% Calmar  2.11 | lata 19:-0% 20:11%
+1D N=100 long+short      CAGR     3% zmienność     6% Sharpe  0.64 maks.DD    -4% Calmar  0.96 | lata 19:-2% 20:7%
+
+--- Tylko BTC (jedna para), 1D i 12H, od 2021 ---
+BTC 12H N=20             CAGR     2% zmienność     6% Sharpe  0.30 maks.DD    -7% Calmar  0.22 | lata 21:-3% 22:2% 23:3% 24:2% 25:-2% 26:7%
+BTC 12H N=55             CAGR     2% zmienność     5% Sharpe  0.41 maks.DD    -7% Calmar  0.26 | lata 21:-1% 22:-3% 23:9% 24:2% 25:-2% 26:7%
+BTC 12H N=100            CAGR     2% zmienność     4% Sharpe  0.45 maks.DD    -6% Calmar  0.31 | lata 21:-1% 22:-0% 23:7% 24:2% 25:-1% 26:5%
+BTC 1D N=20              CAGR     1% zmienność     4% Sharpe  0.30 maks.DD    -8% Calmar  0.13 | lata 21:0% 22:-2% 23:3% 24:5% 25:-6% 26:6%
+BTC 1D N=55              CAGR     2% zmienność     3% Sharpe  0.55 maks.DD    -5% Calmar  0.37 | lata 21:1% 22:0% 23:3% 24:5% 25:0% 26:2%
+BTC 1D N=100             CAGR     0% zmienność     3% Sharpe  0.17 maks.DD    -6% Calmar  0.08 | lata 21:-1% 22:1% 23:-2% 24:8% 25:-1% 26:-1%

@@ -1,0 +1,34 @@
+
+#####  cel 4R: wyzwoleń 560
+
+=== wybór I → test II | baza trening N274 skuteczność 19% netto -0.19R | baza test N286 skuteczność 18% netto -0.28R
+filtr | TRENING N, skut., netto | TEST N, skut., netto
+  trend   =1      | N  80  32% +0.41R | N  67  19% -0.26R
+  imp     =0      | N  28  32% +0.47R | N  45  22% -0.11R
+  rngatr  >med       1.689 | N 136  26% +0.17R | N 162  17% -0.32R
+  lvdist  <=med     0.1527 | N 137  25% +0.10R | N 143  15% -0.46R
+  us      =1      | N  99  24% +0.05R | N 103  19% -0.22R
+  vrat    >med       1.931 | N 137  24% +0.07R | N 150  16% -0.35R
+  body    <=med     0.7452 | N 137  23% +0.04R | N 127  14% -0.50R
+  spike   =1      | N 131  23% +0.02R | N 150  16% -0.35R
+  pen     <=med     0.6575 | N 137  23% -0.04R | N 177  15% -0.44R
+  room    <=med       1.38 | N 138  22% +0.02R | N 142  19% -0.20R
+  share   >med      0.2787 | N 137  22% -0.08R | N 160  19% -0.27R
+  tf      =1      | N  84  21% -0.08R | N 123  16% -0.37R
+  -> 5 najlepszych (wg skuteczności na treningu): test średnio skut. 19%, netto -0.27R | filtrów 43, z testem skut.>=35% i netto>0: 0 | korelacja skut. trening-test -0.07
+
+=== wybór II → test I | baza trening N286 skuteczność 18% netto -0.28R | baza test N274 skuteczność 19% netto -0.19R
+filtr | TRENING N, skut., netto | TEST N, skut., netto
+  eu      =1      | N  64  27% +0.18R | N  46  15% -0.47R
+  risk    <=med    0.01008 | N 143  24% -0.08R | N 125  21% -0.22R
+  ab      <=med       2230 | N 143  23% -0.03R | N 144  22% -0.10R
+  width   <=med    0.01173 | N 143  22% -0.13R | N 142  20% -0.17R
+  imp     =0      | N  45  22% -0.11R | N  28  32% +0.47R
+  srcrv   >med       3.071 | N 140  22% -0.12R | N 130  20% -0.12R
+  nt      >med           2 | N 113  22% -0.07R | N  56  12% -0.44R
+  asia    =0      | N 193  22% -0.09R | N 185  21% -0.14R
+  pen     >med      0.5188 | N 143  22% -0.11R | N 168  20% -0.14R
+  rngatr  <=med      1.736 | N 143  22% -0.16R | N 144  12% -0.53R
+  vrat    <=med      2.111 | N 143  21% -0.19R | N 151  18% -0.29R
+  lvdist  >med      0.1537 | N 143  21% -0.11R | N 136  14% -0.47R
+  -> 5 najlepszych (wg skuteczności na treningu): test średnio skut. 22%, netto -0.10R | filtrów 43, z testem skut.>=35% i netto>0: 0 | korelacja skut. trening-test -0.05

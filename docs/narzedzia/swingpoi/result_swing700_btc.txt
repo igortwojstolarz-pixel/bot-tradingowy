@@ -1,0 +1,60 @@
+
+=== swing z zasad wskaźnika, próg 700 BTC, grupowanie 5 świec, TF H1 | znaczniki w całym zbiorze: H1 low 428 high 333, H4 low 157 high 120 | sygnałów odbicia w oknie 27.12.2025–11.12.2026: 546 (long 321, short 225)
+-- bez filtra trendu
+   cel 1R: N 303 -0.25R (brutto -0.07) t-5.2 w 47%
+   cel 2R: N 215 -0.35R (brutto -0.16) t-3.6 w 28%
+   cel 3R: N 175 -0.52R (brutto -0.33) t-4.4 w 17%
+   cel 5R: N 151 -0.45R (brutto -0.26) t-2.8 w 14%
+   cel 7R: N 145 -0.88R (brutto -0.70) t-9.1 w  7%
+   cel 2R, tylko long: N 156 -0.33R (brutto -0.13) t-3.8 w 29%
+   cel 2R, tylko short: N 146 -0.20R (brutto -0.01) t-1.6 w 33%
+   (kierunek odwrócony, cel 2R: N 195 -0.05R (brutto +0.13) t-0.6 w 37%)
+-- z trendem EMA50 H4
+   cel 1R: N 152 -0.28R (brutto -0.09) t-3.6 w 45%
+   cel 2R: N 118 -0.28R (brutto -0.08) t-1.9 w 31%
+   cel 3R: N 110 -0.31R (brutto -0.10) t-1.7 w 23%
+   cel 5R: N  94 -0.34R (brutto -0.13) t-1.7 w 16%
+   cel 7R: N  91 -0.15R (brutto +0.06) t-0.6 w 16%
+   cel 2R, tylko long: N  57 -0.38R (brutto -0.16) t-2.3 w 28%
+   cel 2R, tylko short: N  65 -0.30R (brutto -0.12) t-1.6 w 29%
+   (kierunek odwrócony, cel 2R: N 116 -0.23R (brutto -0.04) t-1.7 w 32%)
+
+=== swing z zasad wskaźnika, próg 700 BTC, grupowanie 5 świec, TF H4 | znaczniki w całym zbiorze: H1 low 428 high 333, H4 low 157 high 120 | sygnałów odbicia w oknie 27.12.2025–11.12.2026: 269 (long 159, short 110)
+-- bez filtra trendu
+   cel 1R: N 152 -0.23R (brutto -0.08) t-2.5 w 46%
+   cel 2R: N 111 -0.13R (brutto +0.03) t-0.9 w 34%
+   cel 3R: N  90 -0.31R (brutto -0.14) t-1.7 w 23%
+   cel 5R: N  77 -0.36R (brutto -0.18) t-1.7 w 21%
+   cel 7R: N  75 -0.18R (brutto -0.00) t-0.6 w 21%
+   cel 2R, tylko long: N  83 -0.17R (brutto -0.01) t-1.1 w 34%
+   cel 2R, tylko short: N  61 -0.12R (brutto +0.01) t-0.6 w 34%
+   (kierunek odwrócony, cel 2R: N  97 +0.12R (brutto +0.26) t+0.8 w 43%)
+-- z trendem EMA50 H4
+   cel 1R: N  53 -0.23R (brutto -0.09) t-1.5 w 45%
+   cel 2R: N  47 -0.08R (brutto +0.06) t-0.4 w 36%
+   cel 3R: N  42 -0.06R (brutto +0.09) t-0.2 w 31%
+   cel 5R: N  37 -0.18R (brutto -0.01) t-0.6 w 27%
+   cel 7R: N  36 -0.15R (brutto +0.02) t-0.4 w 28%
+   cel 2R, tylko long: N  28 -0.02R (brutto +0.14) t-0.1 w 39%
+   cel 2R, tylko short: N  21 -0.11R (brutto +0.00) t-0.3 w 33%
+   (kierunek odwrócony, cel 2R: N  46 +0.03R (brutto +0.17) t+0.1 w 39%)
+
+=== swing z zasad wskaźnika, próg 700 BTC, grupowanie 5 świec, TF BOTH | znaczniki w całym zbiorze: H1 low 428 high 333, H4 low 157 high 120 | sygnałów odbicia w oknie 27.12.2025–11.12.2026: 753 (long 443, short 310)
+-- bez filtra trendu
+   cel 1R: N 275 -0.20R (brutto -0.04) t-3.3 w 48%
+   cel 2R: N 168 -0.31R (brutto -0.15) t-2.6 w 29%
+   cel 3R: N 140 -0.52R (brutto -0.35) t-4.5 w 18%
+   cel 5R: N 122 -0.55R (brutto -0.38) t-3.5 w 15%
+   cel 7R: N 116 -0.72R (brutto -0.55) t-5.4 w 11%
+   cel 2R, tylko long: N 144 -0.35R (brutto -0.17) t-3.5 w 28%
+   cel 2R, tylko short: N 132 -0.11R (brutto +0.06) t-0.8 w 36%
+   (kierunek odwrócony, cel 2R: N 164 +0.04R (brutto +0.21) t+0.3 w 41%)
+-- z trendem EMA50 H4
+   cel 1R: N 172 -0.23R (brutto -0.06) t-3.1 w 47%
+   cel 2R: N 116 -0.15R (brutto +0.04) t-1.0 w 35%
+   cel 3R: N 101 -0.11R (brutto +0.09) t-0.6 w 29%
+   cel 5R: N  83 -0.13R (brutto +0.07) t-0.5 w 23%
+   cel 7R: N  84 +0.02R (brutto +0.22) t+0.1 w 23%
+   cel 2R, tylko long: N  61 -0.32R (brutto -0.11) t-2.3 w 31%
+   cel 2R, tylko short: N  64 -0.14R (brutto +0.03) t-0.7 w 34%
+   (kierunek odwrócony, cel 2R: N 131 -0.24R (brutto -0.06) t-1.9 w 31%)

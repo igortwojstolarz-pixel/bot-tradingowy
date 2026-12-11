@@ -1,0 +1,64 @@
+
+=========== 1m (BTC:80000 ETH:80000 SOL:80000) ===========
+kup-i-trzymaj (arytm. roczny): BTC -272%/rok ETH -261%/rok SOL -284%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    | 18605/rok  -0.11% t=-23.5 win 22% śr.18 św. | -2058% (-2035/-2082) | BTC -2095% ETH -2004% SOL -2076%
+  55    |  9317/rok  -0.11% t=-13.0 win 25% śr.23 św. | -1004% (-1056/-952) | BTC -1149% ETH -941% SOL -923%
+ 100    |  6417/rok  -0.11% t=-10.6 win 25% śr.23 św. |  -707% (-710/-703) | BTC -738% ETH -693% SOL -690%
+ 200    |  4061/rok  -0.12% t=-8.6 win 25% śr.22 św. |  -500% (-466/-534) | BTC -479% ETH -465% SOL -557%
+
+=========== 5m (BTC:80000 ETH:80000 SOL:80000) ===========
+kup-i-trzymaj (arytm. roczny): BTC -38%/rok ETH -33%/rok SOL -37%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    |  3348/rok  -0.11% t=-12.3 win 27% śr.20 św. |  -371% (-389/-354) | BTC -395% ETH -337% SOL -382%
+  55    |  1627/rok  -0.11% t=-7.3 win 29% śr.29 św. |  -187% (-216/-157) | BTC -227% ETH -148% SOL -185%
+ 100    |  1080/rok  -0.12% t=-5.3 win 29% śr.32 św. |  -125% (-159/-90) | BTC -158% ETH -73% SOL -143%
+ 200    |   686/rok  -0.09% t=-3.0 win 31% śr.35 św. |   -63% (-86/-39) | BTC -67% ETH -32% SOL -89%
+
+=========== 15m (BTC:70113 ETH:70113 SOL:70113) ===========
+kup-i-trzymaj (arytm. roczny): BTC -25%/rok ETH -30%/rok SOL -36%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    |  1080/rok  -0.08% t=-3.9 win 33% śr.21 św. |   -85% (-43/-128) | BTC -148% ETH -57% SOL -51%
+  55    |   522/rok  -0.03% t=-0.8 win 36% śr.34 św. |   -14% (-43/15) | BTC -51% ETH -0% SOL 8%
+ 100    |   349/rok  -0.01% t=-0.2 win 35% śr.39 św. |    -3% (-15/9) | BTC -31% ETH 5% SOL 17%
+ 200    |   232/rok  -0.04% t=-0.7 win 36% śr.39 św. |   -10% (-16/-4) | BTC -29% ETH 1% SOL -1%
+
+=========== 30m (BTC:52576 ETH:52576 SOL:52576) ===========
+kup-i-trzymaj (arytm. roczny): BTC 4%/rok ETH -12%/rok SOL -6%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    |   526/rok  -0.06% t=-1.7 win 35% śr.23 św. |   -30% (-61/1) | BTC -42% ETH 24% SOL -72%
+  55    |   250/rok  -0.01% t=-0.2 win 36% śr.35 św. |    -2% (-40/35) | BTC -11% ETH 6% SOL -2%
+ 100    |   178/rok  -0.09% t=-1.2 win 35% śr.38 św. |   -17% (-37/3) | BTC -17% ETH -3% SOL -31%
+ 200    |   113/rok   0.05% t= 0.5 win 36% śr.40 św. |     6% (2/10) | BTC -1% ETH 21% SOL -2%
+
+=========== 1H (BTC:52568 ETH:52568 SOL:47190) ===========
+kup-i-trzymaj (arytm. roczny): BTC 28%/rok ETH 27%/rok SOL 21%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    |   259/rok  -0.01% t=-0.1 win 35% śr.23 św. |    -2% (1/-6) | BTC -35% ETH 9% SOL 21%
+  55    |   127/rok   0.02% t= 0.2 win 35% śr.35 św. |     3% (4/1) | BTC -21% ETH 9% SOL 21%
+ 100    |    84/rok   0.21% t= 1.4 win 37% śr.39 św. |    18% (27/9) | BTC 4% ETH 18% SOL 33%
+ 200    |    56/rok   0.38% t= 1.9 win 38% śr.40 św. |    21% (23/19) | BTC 7% ETH 20% SOL 39%
+
+=========== 4H (BTC:13016 ETH:13016 SOL:11798) ===========
+kup-i-trzymaj (arytm. roczny): BTC 11%/rok ETH 17%/rok SOL 21%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    |    64/rok   0.39% t= 1.5 win 36% śr.23 św. |    25% (21/29) | BTC 11% ETH 16% SOL 50%
+  55    |    31/rok   1.21% t= 2.5 win 40% śr.35 św. |    38% (37/38) | BTC 29% ETH 22% SOL 65%
+ 100    |    23/rok   1.35% t= 2.3 win 40% śr.35 św. |    31% (36/25) | BTC 14% ETH 16% SOL 64%
+ 200    |    15/rok   2.12% t= 2.8 win 41% śr.41 św. |    31% (36/26) | BTC 21% ETH 26% SOL 48%
+
+=========== 12H (BTC:4338 ETH:4338 SOL:3933) ===========
+kup-i-trzymaj (arytm. roczny): BTC 11%/rok ETH 17%/rok SOL 21%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    |    21/rok   2.57% t= 2.7 win 40% śr.24 św. |    54% (75/33) | BTC 13% ETH 33% SOL 122%
+  55    |    10/rok   5.05% t= 2.9 win 45% śr.34 św. |    52% (74/30) | BTC 15% ETH 58% SOL 86%
+ 100    |     7/rok   5.05% t= 2.6 win 46% śr.39 św. |    37% (47/26) | BTC 22% ETH 46% SOL 43%
+ 200    |     5/rok   4.95% t= 2.0 win 47% śr.45 św. |    23% (41/6) | BTC -0% ETH 25% SOL 48%
+
+=========== 1D (BTC:2710 ETH:2679 SOL:1966) ===========
+kup-i-trzymaj (arytm. roczny): BTC 39%/rok ETH 85%/rok SOL 22%/rok
+N świec | pary razem: transakcji/rok, śr. netto %/transakcja, t, win, śr. czas (świece) | zwrot roczny netto % (bez dźwigni) 1.poł/2.poł | wg par: roczny netto %
+  20    |    10/rok   6.64% t= 3.1 win 45% śr.24 św. |    66% (79/52) | BTC 32% ETH 74% SOL 100%
+  55    |     5/rok   7.94% t= 3.4 win 55% śr.37 św. |    41% (43/39) | BTC 30% ETH 55% SOL 38%
+ 100    |     4/rok   5.02% t= 1.9 win 47% śr.40 św. |    18% (18/19) | BTC 9% ETH 25% SOL 23%
+ 200    |     2/rok  10.20% t= 2.4 win 55% śr.47 św. |    25% (34/16) | BTC 19% ETH 16% SOL 45%

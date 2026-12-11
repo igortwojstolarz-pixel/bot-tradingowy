@@ -1,0 +1,4 @@
+cel 4R | podzbiorów (1–2 filtry) ocenianych ~1596; z skutecznością >=35% w OBU połowach (N>=15 w każdej): 0
+po losowym przetasowaniu wyników: średnio 0.05 podzbiorów >=35% w obu połowach (min 0 , max 2 )
+cel 5R | podzbiorów (1–2 filtry) ocenianych ~1596; z skutecznością >=35% w OBU połowach (N>=15 w każdej): 0
+po losowym przetasowaniu wyników: średnio 0.0 podzbiorów >=35% w obu połowach (min 0 , max 0 )

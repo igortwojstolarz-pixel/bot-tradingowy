@@ -1,0 +1,6 @@
+{
+  "name": "bitget_short_a",
+  "exchange": "bitget",
+  "opis": "Short po 24 h od startu kontraktu, stop 10%, cel 20% ceny (+100% depozytu przy 5x), do 30 dni. Wariant A z testu.",
+  "tp2": 0.20, "stop": 0.10
+}

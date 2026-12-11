@@ -1,0 +1,14 @@
+bitget_short_a: reguła listingu "hindsight", koszty wliczone, funding NIE wliczony
+  wszystkie                                  n=154 średnia  +17.1% mediana  -53.6% zysk>0  47%
+  grupa przy wejściu: brak spot w chwili wejścia n= 28 średnia   -5.4% mediana  -53.6% zysk>0  32%
+  grupa przy wejściu: start razem ze spotem  n=126 średnia  +22.1% mediana  +66.4% zysk>0  51%
+
+bitget_short_a: reguła listingu "strict", koszty wliczone, funding NIE wliczony
+  wszystkie                                  n=126 średnia  +22.1% mediana  +66.4% zysk>0  51%
+  grupa przy wejściu: start razem ze spotem  n=126 średnia  +22.1% mediana  +66.4% zysk>0  51%
+
+bitget_short_a: reguła listingu "allow_no_spot_yet", koszty wliczone, funding NIE wliczony
+  wszystkie                                  n=251 średnia  +11.3% mediana  -53.6% zysk>0  43%
+  grupa przy wejściu: brak spot w chwili wejścia n=125 średnia   +0.4% mediana  -53.6% zysk>0  36%
+  grupa przy wejściu: start razem ze spotem  n=126 średnia  +22.1% mediana  +66.4% zysk>0  51%
+

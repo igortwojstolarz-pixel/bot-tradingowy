@@ -1,0 +1,6 @@
+{
+  "name": "bitget_short_trail15",
+  "exchange": "bitget",
+  "opis": "Ten sam wejście i stop 10%, ale bez celu: trailing 15% od dołka (wariant H z testu).",
+  "tp2": null, "trail": 0.15, "trail_start": true
+}

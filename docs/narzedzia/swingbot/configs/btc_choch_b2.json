@@ -1,0 +1,10 @@
+{
+  "name": "btc_choch_b2",
+  "opis": "Te same wejścia; TP1 na 2R (50%), reszta do 7R, po TP1 stop za potwierdzonym swingiem H1 z buforem 0,5% (nigdy na wejście, nigdy szerzej).",
+  "tp1_r": 2,
+  "tp1_frac": 0.5,
+  "tp2_r": 7,
+  "after": "trail_h1",
+  "trail_buf": 0.005,
+  "abs_budget_s": 240
+}
