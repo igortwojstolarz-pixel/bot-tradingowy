@@ -93,14 +93,16 @@ class Bitget(Exchange):
         return self.cache.get(('oi', symbol), 30, f)
 
 class BingX(Exchange):
-    """SZKIELET, NIETESTOWANY: host open-api.bingx.com nie jest dodany w Ustawienia > Możliwości, więc żaden kod
-    poniżej nie był uruchomiony. Endpointy z dokumentacji (publiczne, bez podpisu, wymagany parametr timestamp):
-      lista kontraktów   GET /openApi/swap/v2/quote/contracts
-      świece             GET /openApi/swap/v3/quote/klines   (symbol, interval, startTime, endTime, limit do 1440)
-      funding            GET /openApi/swap/v2/quote/fundingRate (startTime, endTime, limit do 1000)
-      open interest      bieżący (historia niezweryfikowana)
-    Do sprawdzenia po dodaniu hosta: pole z datą startu kontraktu (ccxt czyta 'timeOnline'), głębokość świec,
-    obecność wycofanych par, format symbolu (np. BTC-USDT), sposób oznaczania akcji tokenizowanych."""
+    """SZKIELET: adapter jeszcze niezaimplementowany, ale API sprawdzone (11.12.2026, host open-api.bingx.com, dane publiczne
+    bez klucza, wymagany parametr timestamp). Zweryfikowane fakty:
+      lista kontraktów   GET /openApi/swap/v2/quote/contracts  -> pole launchTime (data startu, ms), status (1 = aktywny, 25 = NC*),
+                         symbol BTC-USDT; prefiks NC* (NCSK akcje, NCFX waluty, NCCO surowce) to tradfi, nie krypto; brak kontraktów wycofanych (offTime=0 u wszystkich)
+      świece             GET /openApi/swap/v3/quote/klines (symbol, interval, startTime, endTime, limit do 1440), zwraca listę słowników
+                         {open, high, low, close, volume, time}; 1h od startu kontraktu działa wstecz do stycznia 2025 (BTC: 700 dni),
+                         15m tylko ok. 90-120 dni, 5m tylko ok. 30-60 dni
+      funding            GET /openApi/swap/v2/quote/fundingRate (symbol, startTime, endTime, limit do 1000) -> fundingRate, fundingTime
+      open interest      GET /openApi/swap/v2/quote/openInterest (symbol) -> tylko bieżący
+    Do zrobienia: klasa z tymi metodami, mapowanie symbolu BASE-USDT <-> BASEUSDT, ścieżka ceny tylko z 1H."""
     name = 'bingx'
     def __init__(self, limiter=None, cache=None): self.lim = limiter or RateLimiter(); self.cache = cache or TTLCache()
     def _nope(self): raise NotImplementedError('Adapter BingX nie jest zaimplementowany (brak dostępu do hosta, nietestowany).')

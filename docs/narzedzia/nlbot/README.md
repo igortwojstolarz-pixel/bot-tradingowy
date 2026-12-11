@@ -34,6 +34,6 @@ Pola konfiguracji (domyślne w `nlbot/engine.py`): `entry_offset_h`, `stop`, `tp
 ## Ograniczenia
 - Wynik +17% (wszystkie 154) i +22% (126 kontraktów, które w chwili wejścia mają spot w ±1 dzień) pochodzi z backtestu na danych Bitget i jest niepotwierdzony poza próbą; funding nie jest w tych liczbach. Na jednym kontrakcie (AXISUSDT) funding zjadł około 37% depozytu w 1,6 doby.
 - Open interest z Bitget to tylko bieżący snapshot, historii nie ma; dlatego log do przodu.
-- Adapter BingX to szkielet: host niedodany, nic nie uruchomione (`bots/bingx_short_a.json` jest wyłączony).
+- Adapter BingX to szkielet: API sprawdzone (daty startu `launchTime`, świece 1H od startu, funding), ale klasa jeszcze niezaimplementowana (`bots/bingx_short_a.json` jest wyłączony).
 - Wejście spóźnione i przesunięcie ceny przy małej płynności nie są modelowane poza stałym poślizgiem 0,3% na stronę.
 - Nie jest to rada finansowa.
