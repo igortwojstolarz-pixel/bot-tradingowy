@@ -1,0 +1,12 @@
+zdarzeń w ostatnich ~88 dniach 120 symboli 98
+z historią funding: 120
+
+wyjście po 24h: short bez funding: N 120 +1.56% t+1.2; średni realizowany funding -2.72% (mediana -1.42%, 10%/90%: -6.95/+0.03)
+   wynik shorta z realizowanym funding: śr -1.17%  mediana -5.43%  wygr 48%  N 120
+   OI ≥ +15%: N 120 śr z funding -1.17%  bez funding +1.56%
+   OI ≥ +33%: N 64 śr z funding -1.04%  bez funding +2.45%
+
+wyjście po 48h: short bez funding: N 120 +1.30% t+0.9; średni realizowany funding -4.15% (mediana -2.08%, 10%/90%: -11.05/+0.06)
+   wynik shorta z realizowanym funding: śr -2.85%  mediana -10.66%  wygr 41%  N 120
+   OI ≥ +15%: N 120 śr z funding -2.85%  bez funding +1.30%
+   OI ≥ +33%: N 64 śr z funding -2.60%  bez funding +2.13%
