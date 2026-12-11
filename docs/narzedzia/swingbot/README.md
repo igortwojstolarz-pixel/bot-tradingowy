@@ -1,0 +1,26 @@
+# swingbot (papier, BTC)
+
+Bot wejść według zasad użytkownika (strefy swingu z absorpcją ≥700 BTC) z wyzwalaczem CHoCH na M15, filtrem trendu EMA50 H4 i potwierdzeniem (wolumen ≥2× MA20 albo świeca impulsowa). Silnik daje te same wyzwolenia i te same wyniki co badania (Wynik 8, 9 i 12 w `claude/skaner-swing-poi-strategia.md`).
+
+Tylko papier, publiczne dane Bitget, brak kluczy. Wiele botów w jednym procesie dzieli dane (`Hub`), każdy ma własny katalog, stan i blokadę, tak jak w `nlbot`.
+
+    cd docs/narzedzia
+    python3 run_swingbot.py --configs swingbot/configs --out out_swingbot --once
+    python3 run_swingbot.py --configs swingbot/configs --out out_swingbot --loop 300
+    python3 run_swingbot.py --configs swingbot/configs --out out_swingbot --status
+    python3 swingbot/sim_live.py --start 2026-01-23T12:00 --end 2026-02-04T00:00 --out /tmp/sim --fresh
+
+| plik | rola |
+|---|---|
+| `engine.py` | czysta logika: strefy, wyzwalacze, ocena A/B/C, wielkość pozycji i dźwignia, prowadzenie pozycji, wynik w R |
+| `data.py` | świece i transakcje z Bitget, absorpcja w strefie, opcjonalnie pliki godzinowe CryptoHFTData (szybki zimny start) |
+| `runner.py` | `Hub` (wspólne dane) i `Bot` (stan, wejścia, prowadzenie, polecenia nadzorcy, dane doradcze) |
+| `postmortem.py` | cechy wejścia, MAE/MFE, przyczyna wyniku, zestawienia |
+| `sim_live.py` | test całego toru na wybranym fragmencie historii |
+| `check_equivalence.py`, `replay.py` | zgodność silnika z badaniami i odtworzenie historii |
+| `SUPERVISOR.md` | procedura nadzorcy i polecenia |
+| `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1) |
+
+Pierwsze uruchomienie liczy absorpcję dla stref z okna (`zone_life_days`) i do tego czasu nie wchodzi w pozycje (`require_warm`). Wyzwolenia sprzed pierwszego przebiegu są traktowane jako historia. Spóźnione sygnały (powyżej `max_entry_lag_min`) są pomijane i zapisywane jako „przegapione”.
+
+Wyniki botów nie są dowodem skuteczności: wszystkie liczby w badaniach pochodzą z jednej próby BTC (27.12.2025–11.12.2026), z wyborem wariantów po obejrzeniu danych. Dopiero wynik w przód (bez zmian zasad) coś rozstrzyga.

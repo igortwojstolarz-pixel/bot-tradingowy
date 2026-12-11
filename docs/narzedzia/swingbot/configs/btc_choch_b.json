@@ -1,0 +1,5 @@
+{
+  "name": "btc_choch_b",
+  "opis": "Te same wejścia; prowadzenie: TP1 na 2R (50%), reszta do 7R, stop zostaje (procedura pkt 8 bez przesuwania).",
+  "tp1_r": 2, "tp1_frac": 0.5, "tp2_r": 7, "after": "orig"
+}
