@@ -8,11 +8,11 @@ from swingbot.runner import load_config, Bot, Hub
 def ms(s): return int(dt.datetime.fromisoformat(s).replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--start'); ap.add_argument('--end'); ap.add_argument('--out'); ap.add_argument('--zone-days', type=int, default=14)
-    ap.add_argument('--configs', default='swingbot/configs'); ap.add_argument('--step-min', type=int, default=15); ap.add_argument('--fresh', action='store_true')
+    ap.add_argument('--configs', default='swingbot/configs'); ap.add_argument('--step-min', type=int, default=15); ap.add_argument('--fresh', action='store_true'); ap.add_argument('--manage-tf', default='m15', help="prowadzenie pozycji: m15 (domyślnie w teście) albo 1m (świece minutowe z API, tylko gdy API zwraca M1 z tego okresu)")
     a = ap.parse_args()
     if a.fresh: shutil.rmtree(a.out, ignore_errors=True)
     cfgs = [load_config(f) for f in sorted(glob.glob(os.path.join(a.configs, '*.json')))]
-    for c in cfgs: c.update(zone_life_days=a.zone_days, advisors=[], max_entry_lag_min=20, abs_budget_s=3600)
+    for c in cfgs: c.update(zone_life_days=a.zone_days, advisors=[], max_entry_lag_min=20, abs_budget_s=3600, manage_tf=a.manage_tf)
     ex = get_exchange('bitget'); ex.lim = RateLimiter(8); hub = Hub(ex, os.path.join(a.out, '_shared'), a.zone_days, True, 0); bots = [Bot(c, a.out, hub) for c in cfgs]
     now = ms(a.start); end = ms(a.end)
     while now <= end:

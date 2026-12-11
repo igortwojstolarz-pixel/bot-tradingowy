@@ -171,12 +171,12 @@ def h1_swings_confirmed(s1, t_now):
         if lo is not None and hi is not None: break
     return lo, hi
 
-def advance(cfg, pos, bars, s1=None):
-    """Prowadzi pozycję po zamkniętych świecach M15 (t, o, h, l, c, v). Stop przed celem przy remisie, luka za stopem = otwarcie.
+def advance(cfg, pos, bars, s1=None, step=MIN15):
+    """Prowadzi pozycję po zamkniętych świecach (t, o, h, l, c, v) o długości step (domyślnie M15, na żywo M1). Stop przed celem przy remisie, luka za stopem = otwarcie.
     Zwraca listę zdarzeń. Zasady: TP1 zamyka tp1_frac; po TP1 stop zostaje (after='orig') albo idzie za potwierdzonym swingiem H1 z buforem (after='trail_h1', nigdy na wejście i nigdy dalej)."""
     ev = []; d = pos['d']; r = pos['r_px']
     for (t, o, h, l, c, v) in bars:
-        if pos['closed'] or t <= pos['last_t']: continue
+        if pos['closed'] or t <= pos['last_t'] or t < pos['entry_t']: continue
         pos['last_t'] = t
         adv = ((h - pos['entry']) if d > 0 else (pos['entry'] - l)) / r; adverse = ((pos['entry'] - l) if d > 0 else (h - pos['entry'])) / r
         if adv > pos['mfe_r']: pos['mfe_r'] = adv; pos['t_mfe'] = t
@@ -184,19 +184,19 @@ def advance(cfg, pos, bars, s1=None):
         hit_stop = (l <= pos['stop']) if d > 0 else (h >= pos['stop'])
         if hit_stop:
             px = min(o, pos['stop']) if d > 0 else max(o, pos['stop'])
-            _close(pos, t + MIN15, px, 'stop' if not pos['tp1_done'] else 'stop_po_tp1'); ev.append(dict(type='stop', t=t + MIN15, price=px)); break
+            _close(pos, t + step, px, 'stop' if not pos['tp1_done'] else 'stop_po_tp1'); ev.append(dict(type='stop', t=t + step, price=px)); break
         if pos['tp1_px'] is not None and not pos['tp1_done'] and ((h >= pos['tp1_px']) if d > 0 else (l <= pos['tp1_px'])):
-            f = cfg['tp1_frac']; pos['realized_r'] += f * cfg['tp1_r']; pos['qty_left'] -= f; pos['tp1_done'] = True; ev.append(dict(type='TP1', t=t + MIN15, price=pos['tp1_px']))
+            f = cfg['tp1_frac']; pos['realized_r'] += f * cfg['tp1_r']; pos['qty_left'] -= f; pos['tp1_done'] = True; ev.append(dict(type='TP1', t=t + step, price=pos['tp1_px']))
         if (h >= pos['tp2_px']) if d > 0 else (l <= pos['tp2_px']):
-            _close(pos, t + MIN15, pos['tp2_px'], 'tp2'); ev.append(dict(type='TP2', t=t + MIN15, price=pos['tp2_px'])); break
+            _close(pos, t + step, pos['tp2_px'], 'tp2'); ev.append(dict(type='TP2', t=t + step, price=pos['tp2_px'])); break
         if pos['tp1_done'] and cfg.get('after') == 'trail_h1' and s1 is not None:
-            lo, hi = h1_swings_confirmed(s1, t + MIN15); cand = None
+            lo, hi = h1_swings_confirmed(s1, t + step); cand = None
             if d > 0 and lo is not None: cand = lo * (1 - cfg['trail_buf'])
             if d < 0 and hi is not None: cand = hi * (1 + cfg['trail_buf'])
             if cand is not None and ((cand > pos['stop'] and cand < c) if d > 0 else (cand < pos['stop'] and cand > c)) and abs(cand - pos['entry']) / pos['entry'] > 0.0005:
-                ev.append(dict(type='stop_przesuniety', t=t + MIN15, price=cand, stary=pos['stop'])); pos['stop'] = cand
-        if t + MIN15 - pos['entry_t'] >= cfg['hold_hours'] * H:
-            _close(pos, t + MIN15, c, 'czas'); ev.append(dict(type='czas', t=t + MIN15, price=c)); break
+                ev.append(dict(type='stop_przesuniety', t=t + step, price=cand, stary=pos['stop'])); pos['stop'] = cand
+        if t + step - pos['entry_t'] >= cfg['hold_hours'] * H:
+            _close(pos, t + step, c, 'czas'); ev.append(dict(type='czas', t=t + step, price=c)); break
     return ev
 
 def _close(pos, t, px, kind):

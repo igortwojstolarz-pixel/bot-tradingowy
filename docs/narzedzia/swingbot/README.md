@@ -18,8 +18,9 @@ Tylko papier, publiczne dane Bitget, brak kluczy. Wiele botów w jednym procesie
 | `postmortem.py` | cechy wejścia, MAE/MFE, przyczyna wyniku, zestawienia |
 | `sim_live.py` | test całego toru na wybranym fragmencie historii |
 | `panel_data.py` | buduje `panel.json` (konto, pozycja, zdarzenia, transakcje, dane doradcze) dla strony podglądu |
-| `gh_run.sh` | pętla dla GitHub Actions: przebieg co 2 minuty przez ok. 19 minut, zapis stanu do gałęzi `swingbot-data` |
+| `gh_run.sh` | pętla dla GitHub Actions: krok co 2 minuty (co minutę, gdy któryś bot ma otwartą pozycję) przez ok. 19 minut, zapis stanu do gałęzi `swingbot-data` |
 | `check_equivalence.py`, `replay.py` | zgodność silnika z badaniami i odtworzenie historii |
+| `check_m1.py` | porównanie prowadzenia pozycji po świecach M1 i M15 na losowych pozycjach z ostatnich dni (publiczne dane Bitget) |
 | `SUPERVISOR.md` | procedura nadzorcy i polecenia |
 | `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1), `btc_choch_c` (TP1 1R 50% + trailing za swingiem H1, cel 20R) |
 
@@ -27,8 +28,14 @@ Pierwsze uruchomienie liczy absorpcję dla stref z okna (`zone_life_days`) i do 
 
 Wyniki botów nie są dowodem skuteczności: wszystkie liczby w badaniach pochodzą z jednej próby BTC (27.12.2025–11.12.2026), z wyborem wariantów po obejrzeniu danych. Dopiero wynik w przód (bez zmian zasad) coś rozstrzyga.
 
+## Prowadzenie pozycji na świecach M1
+- Wejścia (strefa, CHoCH, potwierdzenie, cena otwarcia następnej świecy M15) zostają na M15, tak jak w badaniach. Otwartą pozycję bot prowadzi po zamkniętych świecach minutowych (`manage_tf: "1m"` w konfiguracji; domyślnie `m15`). Stop, TP1, TP2 i przesunięcie stopu za swingiem H1 zapisują się więc w dzienniku w ciągu minuty, a nie po zamknięciu świecy M15. Świece M1 są dociągane z API tylko przy otwartej pozycji (kilka sztuk na krok, bez zapisu na dysk).
+- Długość świecy jest ustalana raz na pozycję (`tf_ms`), więc zmiana `manage_tf` nie zadziała na pozycję już otwartą.
+- Ta sama reguła remisu: gdy w jednej świecy padły stop i cel, liczy się stop. Na M1 zdarza się to znacznie rzadziej niż na M15, więc wyniki z M1 są minimalnie lepsze niż w badaniach (zachowawcze założenie M15 znika). W teście `check_m1.py` (400 losowych pozycji z 6 dni, 4 warianty) 99% pozycji kończy się identycznie, a różnice to świece z remisem stop/cel, w których M1 pokazuje TP1 przed stopem (średnia R o 0,004–0,012 wyższa). To nie jest przewaga strategii, tylko mniejsza pesymistyczna korekta symulacji.
+- Przy awarii pobierania M1 krok jest pomijany (zdarzenie `m1_błąd`), a brakujące świece są doganiane w następnym kroku; pozycja nie przechodzi na M15.
+
 ## Hosting na GitHubie i panel
-- Workflow `.github/workflows/swingbot.yml` uruchamia `gh_run.sh` co 20 minut (jedno zadanie naraz, następne rusza po poprzednim). W środku bot sprawdza rynek co 2 minuty. Nie używa żadnych sekretów, kluczy ani zleceń, tylko publicznych danych Bitget i tokenu repozytorium do zapisu gałęzi danych.
+- Workflow `.github/workflows/swingbot.yml` uruchamia `gh_run.sh` co 20 minut (jedno zadanie naraz, następne rusza po poprzednim). W środku bot sprawdza rynek co 2 minuty, a przy otwartej pozycji co minutę. Nie używa żadnych sekretów, kluczy ani zleceń, tylko publicznych danych Bitget i tokenu repozytorium do zapisu gałęzi danych.
 - Stan, dziennik i `panel.json` trafiają do gałęzi `swingbot-data` jako jeden, za każdym razem nadpisywany commit (historia repozytorium nie rośnie; pełna historia transakcji jest w `trades.csv`). Repozytorium jest publiczne, więc te dane (papierowe konto i transakcje) też są publiczne.
 - Panel (tylko podgląd, nic nie wysyła): `docs/swingbot/index.html`, adres po włączeniu GitHub Pages: `https://igortwojstolarz-pixel.github.io/bot-tradingowy/swingbot/`. Czyta `panel.json` z gałęzi danych, odświeża się co minutę, pokazuje pozycję i wykres (strefy popytu i podaży jako pasy, poziomy wejścia, stopu i celów), konto, zdarzenia, transakcje, przyczyny strat i dane doradcze. Test lokalny: `index.html?data=<adres lub plik panel.json>`.
 - Włączenie (czynności właściciela repo): scalić PR do `main`; Settings → Pages → źródło „Deploy from branch”, `main`, folder `/docs`; Actions → swingbot → Run workflow (pierwszy przebieg liczy absorpcję dla stref z 60 dni, ok. 10 minut, panel pokazuje „rozgrzewka”). Harmonogram działa dopiero po scaleniu do `main`. Wyłączenie: Actions → swingbot → menu (…) → Disable workflow.

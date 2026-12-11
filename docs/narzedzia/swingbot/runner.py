@@ -8,7 +8,7 @@ from .data import Feed, HftFiles, STEP, HOUR, MIN
 DAY = 24 * HOUR
 DEFAULTS = dict(exchange='bitget', enabled=True, account_start=1000.0, thr=700.0, group=5, tfset=['h1', 'h4'], zone_life_days=60, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05,
                 trend=True, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
-                max_entry_lag_min=10, require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6)
+                max_entry_lag_min=10, manage_tf='m15', require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6)
 def load_config(path):
     c = dict(DEFAULTS); c.update(json.load(open(path)))
     if not c.get('name'): raise SystemExit(f'Brak nazwy bota w {path}')
@@ -33,6 +33,13 @@ class Hub:
         step = STEP[gran]; t_to = int(now) // step * step; t_from = (rows[-1][0] - 3 * step) if rows else t_to - days * DAY
         new = self.feed.candles(gran, t_from, t_to); d = {r[0]: tuple(r) for r in rows}; d.update({r[0]: r for r in new})
         out = [list(d[t]) for t in sorted(d) if t >= t_to - days * DAY]; self._save(name, out); return out
+    def m1_bars(self, t_after, now):
+        """Zamknięte świece M1 po t_after (bez zapisu na dysk; kilka sztuk na krok), wspólne dla botów kroku."""
+        t_from = int(t_after) + MIN; t_to = int(now) // MIN * MIN; key = (t_from, t_to)
+        with self.lock:
+            if getattr(self, '_m1_key', None) == key: return self._m1_val
+            rows = self.feed.candles('1m', t_from, t_to) if t_to > t_from else []
+            self._m1_key = key; self._m1_val = rows; return rows
     def arrays(self):
         s1 = E.arrays(self.h1); return s1, E.resample(s1, 4), E.arrays(self.m15)
     def refresh(self, now, budget_s=600):
@@ -126,8 +133,15 @@ class Bot:
     def _manage(self, st, now):
         pos = st['position']
         if not pos or pos['closed']: return
-        s1, s4, m = self.hub.arrays(); bars = [tuple(r) for r in self.hub.m15 if r[0] > pos['last_t']]
-        for e in E.advance(self.cfg, pos, bars, s1): self.log(e['type'], czas=iso(e['t']), cena=round(e['price'], 2), **({'stary': round(e['stary'], 2)} if 'stary' in e else {}))
+        s1, s4, m = self.hub.arrays(); step = pos.setdefault('tf_ms', MIN if self.cfg.get('manage_tf') == '1m' else E.MIN15)     # długość świecy ustalona raz na pozycję
+        if step == MIN:
+            try: bars = [tuple(r) for r in self.hub.m1_bars(pos['last_t'], now)]
+            except Exception as e:
+                if st.get('m1_err') != repr(e)[:80]: self.log('m1_błąd', info=repr(e)[:150], powod='krok pominięty, świece M1 dociągnę w następnym')
+                st['m1_err'] = repr(e)[:80]; return
+            st['m1_err'] = None
+        else: bars = [tuple(r) for r in self.hub.m15 if r[0] > pos['last_t']]
+        for e in E.advance(self.cfg, pos, bars, s1, step): self.log(e['type'], czas=iso(e['t']), cena=round(e['price'], 2), **({'stary': round(e['stary'], 2)} if 'stary' in e else {}))
         if pos['closed']: self._finish(st, pos)
     def _finish(self, st, pos):
         c = self.cfg

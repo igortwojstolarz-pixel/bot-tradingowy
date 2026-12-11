@@ -5,5 +5,6 @@
   "tp1_frac": 0.5,
   "tp2_r": 7,
   "after": "orig",
-  "abs_budget_s": 240
+  "abs_budget_s": 240,
+  "manage_tf": "1m"
 }
