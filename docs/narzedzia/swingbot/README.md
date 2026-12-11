@@ -21,7 +21,7 @@ Tylko papier, publiczne dane Bitget, brak kluczy. Wiele botów w jednym procesie
 | `gh_run.sh` | pętla dla GitHub Actions: przebieg co 2 minuty przez ok. 19 minut, zapis stanu do gałęzi `swingbot-data` |
 | `check_equivalence.py`, `replay.py` | zgodność silnika z badaniami i odtworzenie historii |
 | `SUPERVISOR.md` | procedura nadzorcy i polecenia |
-| `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1) |
+| `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1), `btc_choch_c` (TP1 1R 50% + trailing za swingiem H1, cel 20R) |
 
 Pierwsze uruchomienie liczy absorpcję dla stref z okna (`zone_life_days`) i do tego czasu nie wchodzi w pozycje (`require_warm`). Wyzwolenia sprzed pierwszego przebiegu są traktowane jako historia. Spóźnione sygnały (powyżej `max_entry_lag_min`) są pomijane i zapisywane jako „przegapione”.
 

@@ -1,0 +1,10 @@
+{
+  "name": "btc_choch_c",
+  "opis": "Te same wejścia; prowadzenie: TP1 na 1R (50%), reszta z trailing stopem za potwierdzonym swingiem H1 (bufor 0,5%, nigdy na wejście, nigdy szerzej), cel daleki 20R (praktycznie sam trailing).",
+  "tp1_r": 1,
+  "tp1_frac": 0.5,
+  "tp2_r": 20,
+  "after": "trail_h1",
+  "trail_buf": 0.005,
+  "abs_budget_s": 240
+}
