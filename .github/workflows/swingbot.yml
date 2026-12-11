@@ -1,7 +1,8 @@
 name: swingbot
 
 # Papierowy bot BTC (docs/narzedzia/swingbot). Tylko publiczne dane Bitget, żadnych kluczy ani sekretów, żadnych zleceń.
-# Zadanie trwa ok. 20 minut i w środku sprawdza rynek co 2 minuty; kolejne rusza zaraz po poprzednim (jedno naraz).
+# Zadanie trwa ok. 20 minut i w środku sprawdza rynek co 2 minuty; kolejne rusza zaraz po poprzednim (jedno naraz): na końcu zadanie samo uruchamia następne,
+# bo sam harmonogram GitHuba bywa spóźniony i gubi przebiegi (cron zostaje jako zapas). Jeśli zadanie padło szybko (poniżej 10 minut), następnego nie uruchamia.
 # Stan i panel.json trafiają do gałęzi swingbot-data (jeden commit, nadpisywany). Podgląd: https://igortwojstolarz-pixel.github.io/bot-tradingowy/swingbot/
 # Harmonogram działa dopiero po scaleniu tego pliku do gałęzi main. Wyłączenie: Actions -> swingbot -> menu (...) -> Disable workflow.
 
@@ -16,6 +17,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   bot:
@@ -36,3 +38,15 @@ jobs:
           git config user.email "swingbot@users.noreply.github.com"
       - name: Bot (pętla ok. 19 minut)
         run: bash docs/narzedzia/swingbot/gh_run.sh
+      - name: Następny przebieg bez przerwy
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ github.run_started_at }}
+        run: |
+          elapsed=$(( $(date +%s) - $(date -d "$STARTED" +%s) ))
+          if [ "$elapsed" -ge 600 ]; then
+            gh workflow run swingbot.yml --ref main || echo "nie udało się uruchomić następnego przebiegu (harmonogram zadziała jako zapas)"
+          else
+            echo "zadanie trwało tylko ${elapsed}s, więc następnego nie uruchamiam"
+          fi

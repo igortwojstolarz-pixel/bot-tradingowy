@@ -46,7 +46,7 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
 <div id="tabs"></div>
 <main>
   <div class="card" id="pos"></div>
-  <div class="card"><h2>Wykres M15 (czas UTC)</h2><div id="chart"></div></div>
+  <div class="card"><h2>Wykres M15 (czas UTC)</h2><div id="chart"></div><div class="mut" style="font-size:11px;margin-top:6px">Pasy: zielone to strefy popytu (szukam longa), czerwone to strefy podaży (szukam shorta); do 10 najbliższych ważnych stref, podpis: interwał i absorpcja. Linie: wejście, stop, cele.</div></div>
   <div class="card"><h2>Konto</h2><div class="kv" id="acc"></div><div id="eq" style="margin-top:8px"></div></div>
   <div class="card"><h2>Zdarzenia <label><input type="checkbox" id="showSkip"> pokaż pominięte i przegapione</label></h2><ul id="ev"></ul></div>
   <div class="card"><h2>Transakcje</h2><div class="sc"><table id="tr"></table></div></div>
@@ -109,12 +109,32 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
       ['Wynik teraz', sgn(p.now_r) + 'R · ' + sgn(p.now_usdt) + ' USDT', p.now_r >= 0 ? 'up' : 'dn'], ['Najlepiej / najgorzej', sgn(p.mfe_r) + 'R / -' + fmt(p.mae_r) + 'R'],
       ['Ocena', p.grade], ['Dźwignia', p.lev + '×'], ['Depozyt / ryzyko', fmt(p.margin) + ' / ' + fmt(p.risk_usdt) + ' USDT']]);
   }
+  function zonesPrimitive(zones, chartRef, series) {
+    return {
+      paneViews() {
+        return [{ zOrder: () => 'bottom', renderer: () => ({ draw: target => target.useBitmapCoordinateSpace(sc => {
+          const ctx = sc.context, hr = sc.horizontalPixelRatio, vr = sc.verticalPixelRatio, W = sc.bitmapSize.width;
+          zones.forEach(z => {
+            const y1 = series.priceToCoordinate(z[2]), y2 = series.priceToCoordinate(z[1]); if (y1 == null || y2 == null) return;
+            let x0 = chartRef.timeScale().timeToCoordinate(z[4] / 1000); x0 = x0 == null ? 0 : Math.max(0, x0);
+            const top = Math.min(y1, y2) * vr, h = Math.max(2, Math.abs(y2 - y1) * vr), left = x0 * hr, sup = z[0] === 'G';
+            ctx.fillStyle = sup ? 'rgba(38,166,154,0.16)' : 'rgba(239,83,80,0.16)'; ctx.fillRect(left, top, W - left, h);
+            ctx.strokeStyle = sup ? 'rgba(38,166,154,0.7)' : 'rgba(239,83,80,0.7)'; ctx.lineWidth = Math.max(1, hr); ctx.strokeRect(left, top, W - left, h);
+            ctx.fillStyle = sup ? '#7fd6cc' : '#ff9a97'; ctx.font = Math.round(11 * hr) + 'px system-ui,sans-serif'; ctx.textBaseline = 'top';
+            const txt = z[3].toUpperCase() + (sup ? ' popyt ' : ' podaż ') + fmt(z[5], 0) + ' BTC', tw = ctx.measureText(txt).width;
+            ctx.fillText(txt, left + tw + 12 * hr > W ? W - tw - 6 * hr : left + 6 * hr, top + 3 * vr);
+          });
+        }) }) }];
+      }
+    };
+  }
   function mainChart(b) {
     const root = $('chart'); root.replaceChildren();
     chart = LightweightCharts.createChart(root, { layout: { background: { color: '#151a21' }, textColor: '#8b94a1' }, grid: { vertLines: { color: '#1d242e' }, horzLines: { color: '#1d242e' } },
       rightPriceScale: { borderColor: '#262d38' }, timeScale: { borderColor: '#262d38', timeVisible: true, secondsVisible: false }, width: root.clientWidth, height: 300 });
     const s = chart.addCandlestickSeries({ upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350' });
     s.setData(DATA.candles.map(c => ({ time: c[0] / 1000, open: c[1], high: c[2], low: c[3], close: c[4] })));
+    if (DATA.zones && DATA.zones.length && s.attachPrimitive) s.attachPrimitive(zonesPrimitive(DATA.zones, chart, s));
     const p = b.position;
     if (p) {
       const L = (price, color, title, style) => price && s.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title });

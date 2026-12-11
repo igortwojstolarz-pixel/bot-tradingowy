@@ -21,7 +21,7 @@ Tylko papier, publiczne dane Bitget, brak kluczy. Wiele botów w jednym procesie
 | `gh_run.sh` | pętla dla GitHub Actions: przebieg co 2 minuty przez ok. 19 minut, zapis stanu do gałęzi `swingbot-data` |
 | `check_equivalence.py`, `replay.py` | zgodność silnika z badaniami i odtworzenie historii |
 | `SUPERVISOR.md` | procedura nadzorcy i polecenia |
-| `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1) |
+| `configs/*.json` | warianty: `btc_choch_a` (stały cel 4R), `btc_choch_b` (TP1 2R + 7R), `btc_choch_b2` (jak b, ze stopem za swingiem H1 po TP1), `btc_choch_c` (TP1 1R 50% + trailing za swingiem H1, cel 20R) |
 
 Pierwsze uruchomienie liczy absorpcję dla stref z okna (`zone_life_days`) i do tego czasu nie wchodzi w pozycje (`require_warm`). Wyzwolenia sprzed pierwszego przebiegu są traktowane jako historia. Spóźnione sygnały (powyżej `max_entry_lag_min`) są pomijane i zapisywane jako „przegapione”.
 
@@ -30,6 +30,6 @@ Wyniki botów nie są dowodem skuteczności: wszystkie liczby w badaniach pochod
 ## Hosting na GitHubie i panel
 - Workflow `.github/workflows/swingbot.yml` uruchamia `gh_run.sh` co 20 minut (jedno zadanie naraz, następne rusza po poprzednim). W środku bot sprawdza rynek co 2 minuty. Nie używa żadnych sekretów, kluczy ani zleceń, tylko publicznych danych Bitget i tokenu repozytorium do zapisu gałęzi danych.
 - Stan, dziennik i `panel.json` trafiają do gałęzi `swingbot-data` jako jeden, za każdym razem nadpisywany commit (historia repozytorium nie rośnie; pełna historia transakcji jest w `trades.csv`). Repozytorium jest publiczne, więc te dane (papierowe konto i transakcje) też są publiczne.
-- Panel (tylko podgląd, nic nie wysyła): `docs/swingbot/index.html`, adres po włączeniu GitHub Pages: `https://igortwojstolarz-pixel.github.io/bot-tradingowy/swingbot/`. Czyta `panel.json` z gałęzi danych, odświeża się co minutę, pokazuje pozycję i wykres z poziomami, konto, zdarzenia, transakcje, przyczyny strat i dane doradcze. Test lokalny: `index.html?data=<adres lub plik panel.json>`.
+- Panel (tylko podgląd, nic nie wysyła): `docs/swingbot/index.html`, adres po włączeniu GitHub Pages: `https://igortwojstolarz-pixel.github.io/bot-tradingowy/swingbot/`. Czyta `panel.json` z gałęzi danych, odświeża się co minutę, pokazuje pozycję i wykres (strefy popytu i podaży jako pasy, poziomy wejścia, stopu i celów), konto, zdarzenia, transakcje, przyczyny strat i dane doradcze. Test lokalny: `index.html?data=<adres lub plik panel.json>`.
 - Włączenie (czynności właściciela repo): scalić PR do `main`; Settings → Pages → źródło „Deploy from branch”, `main`, folder `/docs`; Actions → swingbot → Run workflow (pierwszy przebieg liczy absorpcję dla stref z 60 dni, ok. 10 minut, panel pokazuje „rozgrzewka”). Harmonogram działa dopiero po scaleniu do `main`. Wyłączenie: Actions → swingbot → menu (…) → Disable workflow.
 - Ograniczenia: harmonogram GitHuba nie jest punktualny, a między zadaniami bywają przerwy; sygnał wykryty po więcej niż 10 minutach od otwarcia świecy jest pomijany jako „przegapione”. Przy braku aktywności w repozytorium przez 60 dni GitHub sam wyłącza harmonogram. Adresy IP GitHuba mogą być blokowane przez giełdę; pierwszy przebieg to pokaże (panel pokaże „brak danych” albo błędy w zdarzeniach).

@@ -1,0 +1,27 @@
+Warianty prowadzenia z TP1 na 1R i trailingiem (BTC, 27.12.2025-11.12.2026, te same wejscia co Wynik 8, jedna pozycja, trend H4, koszty 0,18%, odtworzenie historii silnikiem swingbota)
+a  staly 4R
+   calosc N  73 | trafione zysk  29% | brutto +0.44R | netto +0.22R (t +0.8)
+   I pol. N  41 | trafione zysk  37% | brutto +0.83R | netto +0.62R (t +1.6)
+   II pol. N  32 | trafione zysk  19% | brutto -0.06R | netto -0.29R (t -0.9)
+b  TP1 2R 50% + 7R, stop zostaje
+   calosc N  55 | trafione zysk  53% | brutto +0.75R | netto +0.51R (t +1.8)
+   I pol. N  28 | trafione zysk  61% | brutto +1.20R | netto +0.97R (t +2.3)
+   II pol. N  27 | trafione zysk  44% | brutto +0.29R | netto +0.04R (t +0.1)
+b2 TP1 2R 50% + 7R + trailing H1
+   calosc N  80 | trafione zysk  48% | brutto +0.55R | netto +0.33R (t +1.6)
+   I pol. N  44 | trafione zysk  50% | brutto +0.87R | netto +0.65R (t +2.0)
+   II pol. N  36 | trafione zysk  44% | brutto +0.15R | netto -0.06R (t -0.3)
+c  TP1 1R 50% + trailing H1, cel 9R
+   calosc N  85 | trafione zysk  49% | brutto +0.26R | netto +0.04R (t +0.3)
+   I pol. N  47 | trafione zysk  51% | brutto +0.46R | netto +0.25R (t +1.1)
+   II pol. N  38 | trafione zysk  47% | brutto +0.01R | netto -0.20R (t -1.1)
+   rodzaje wyjsc: stop_po_tp1 46, stop 36, tp2 3
+c2 TP1 1R 50% + trailing H1, cel 20R (prawie sam trailing)  [= konfiguracja btc_choch_c]
+   calosc N  85 | trafione zysk  49% | brutto +0.33R | netto +0.11R (t +0.6)
+   I pol. N  47 | trafione zysk  51% | brutto +0.46R | netto +0.25R (t +1.0)
+   II pol. N  38 | trafione zysk  47% | brutto +0.15R | netto -0.06R (t -0.2)
+c3 TP1 1R 50% + cel 7R, stop zostaje
+   calosc N  55 | trafione zysk  31% | brutto +0.60R | netto +0.36R (t +1.4)
+   I pol. N  28 | trafione zysk  43% | brutto +1.00R | netto +0.77R (t +2.0)
+   II pol. N  27 | trafione zysk  19% | brutto +0.18R | netto -0.07R (t -0.2)
+"trafione zysk" = odsetek transakcji z dodatnim wynikiem brutto (liczy tez czesciowe zamkniecie na TP1).
