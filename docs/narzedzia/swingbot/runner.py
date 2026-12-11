@@ -104,12 +104,16 @@ class Bot:
             st = self._load()
             try:
                 self.hub.refresh(now, self.cfg['abs_budget_s'])
-                self._overrides(st, now); self._manage(st, now); self._enter(st, now); self._advise(st, now)
+                self._manage(st, now); self._overrides(st, now); self._manage(st, now); self._enter(st, now); self._advise(st, now)
                 self._postmortem_enrich(now)
             except Exception as e:
                 import traceback; self.log('błąd', info=repr(e)[:300], gdzie=traceback.format_exc().splitlines()[-3][:200])
             st['last_run'] = now; self._save(st)
         return True
+    def _ref(self, pos):
+        """cena i czas odniesienia dla poleceń nadzorcy: ostatnia zamknięta świeca, którą prowadzimy pozycję (M1 albo M15)"""
+        if pos.get('last_c') is not None and pos.get('tf_ms'): return pos['last_t'] + pos['tf_ms'], pos['last_c']
+        last = self.hub.m15[-1]; return last[0] + E.MIN15, last[4]
     # ---------------------------------------------------------------- polecenia nadzorcy
     def _overrides(self, st, now):
         p = os.path.join(self.dir, 'overrides.json')
@@ -119,16 +123,18 @@ class Bot:
         for a in acts:
             if a.get('id') in st['applied']: continue
             pos = st['position']; typ = a.get('type'); st['applied'].append(a.get('id'))
+            if typ in ('close_now', 'set_stop') and a.get('ts') and (now - int(a['ts'])) > 30 * 60000:      # stare polecenie (np. po odtworzeniu stanu) nie może dotknąć nowej pozycji
+                self.log('nadzorca_polecenie_pominiete', id=a.get('id'), rodzaj=typ, powod='polecenie starsze niż 30 minut'); continue
             if typ == 'pause': st['paused_until'] = int(a.get('until_ts', now + 3600000)); self.log('nadzorca_pauza', do=iso(st['paused_until']), powod=a.get('reason'))
             elif typ == 'veto_entry': st['paused_until'] = max(st['paused_until'], int(a.get('until_ts', now + 3600000))); self.log('nadzorca_weto_wejscia', do=iso(st['paused_until']), powod=a.get('reason'))
             elif typ == 'close_now' and pos and not pos['closed']:
-                last = self.hub.m15[-1]; E._close(pos, last[0] + E.MIN15, last[4], 'nadzorca'); self.log('nadzorca_zamkniecie', cena=last[4], powod=a.get('reason')); self._finish(st, pos)
+                t_ref, px_ref = self._ref(pos); E._close(pos, t_ref, px_ref, 'nadzorca'); self.log('nadzorca_zamkniecie', cena=px_ref, powod=a.get('reason')); self._finish(st, pos)
             elif typ == 'set_stop' and pos and not pos['closed']:
-                new = float(a['price']); d = pos['d']; last_c = self.hub.m15[-1][4]
+                new = float(a['price']); d = pos['d']; last_c = self._ref(pos)[1]
                 ok = (new > pos['stop'] and new < last_c) if d > 0 else (new < pos['stop'] and new > last_c)       # tylko w stronę zysku, nigdy szerzej
                 if ok: self.log('nadzorca_stop', stary=pos['stop'], nowy=new, powod=a.get('reason')); pos['stop'] = new
                 else: self.log('nadzorca_stop_odrzucony', zadany=new, obecny=pos['stop'], powod='stop można przesuwać tylko bliżej ceny i nigdy szerzej')
-            else: self.log('nadzorca_polecenie_pominiete', id=a.get('id'), typ=typ, powod='brak pozycji albo nieznany typ')
+            else: self.log('nadzorca_polecenie_pominiete', id=a.get('id'), rodzaj=typ, powod='brak pozycji albo nieznany typ')
     # ---------------------------------------------------------------- prowadzenie pozycji
     def _manage(self, st, now):
         pos = st['position']

@@ -10,6 +10,8 @@ DANE=${DANE:-dane}
 MINUTES=${MINUTES:-19}
 PAUSE=${PAUSE:-120}
 PAUSE_POS=${PAUSE_POS:-60}
+CMD_BRANCH=${CMD_BRANCH:-feat/skaner-patternow}                   # gałąź z poleceniami nadzorcy
+CMD_DIR=${CMD_DIR:-docs/narzedzia/swingbot/commands}
 
 prepare() {
   git worktree remove --force "$DANE" 2>/dev/null; git worktree prune     # lokalne ponowne uruchomienie; w GitHub Actions katalog jest zawsze świeży
@@ -33,6 +35,14 @@ sys.exit(1)
 PY
 }
 
+polecenia() {        # polecenia nadzorcy: commands/<bot>.json z gałęzi CMD_BRANCH -> <DANE>/<bot>/overrides.json (bot wykonuje każde po id, tylko 4 bezpieczne typy)
+  git fetch -q --depth=1 origin "$CMD_BRANCH" 2>/dev/null || return 0
+  git ls-tree --name-only FETCH_HEAD "$CMD_DIR/" 2>/dev/null | grep '\.json$' | while read -r f; do
+    b=$(basename "$f" .json)
+    if [ -d "$DANE/$b" ] && git show "FETCH_HEAD:$f" > "$DANE/$b/.overrides.tmp" 2>/dev/null; then mv "$DANE/$b/.overrides.tmp" "$DANE/$b/overrides.json"; else rm -f "$DANE/$b/.overrides.tmp"; fi
+  done
+}
+
 publish() {
   ( cd "$DANE" || exit 1
     git add -A
@@ -44,6 +54,7 @@ prepare || { echo "nie udało się przygotować gałęzi danych"; exit 1; }
 end=$((SECONDS + MINUTES * 60))
 while true; do
   t0=$SECONDS
+  polecenia
   python3 "$ROOT/run_swingbot.py" --configs "$CONFIGS" --out "$DANE" --once || echo "przebieg zakończył się błędem"
   PYTHONPATH="$ROOT" python3 "$ROOT/swingbot/panel_data.py" --out "$DANE" --configs "$CONFIGS" --dest "$DANE/panel.json" || echo "panel.json nie powstał"
   publish

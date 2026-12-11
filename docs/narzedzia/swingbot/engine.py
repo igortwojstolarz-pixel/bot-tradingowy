@@ -177,7 +177,7 @@ def advance(cfg, pos, bars, s1=None, step=MIN15):
     ev = []; d = pos['d']; r = pos['r_px']
     for (t, o, h, l, c, v) in bars:
         if pos['closed'] or t <= pos['last_t'] or t < pos['entry_t']: continue
-        pos['last_t'] = t
+        pos['last_t'] = t; pos['last_c'] = c
         adv = ((h - pos['entry']) if d > 0 else (pos['entry'] - l)) / r; adverse = ((pos['entry'] - l) if d > 0 else (h - pos['entry'])) / r
         if adv > pos['mfe_r']: pos['mfe_r'] = adv; pos['t_mfe'] = t
         pos['mae_r'] = max(pos['mae_r'], adverse)
