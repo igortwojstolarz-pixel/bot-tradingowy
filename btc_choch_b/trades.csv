@@ -1,0 +1,6 @@
+wejscie,wyjscie,kierunek,cena_wejscia,stop0,rodzaj,ocena,dzwignia,depozyt,ryzyko_usdt,wynik_R_brutto,wynik_R_netto,wynik_usdt,mfe_R,mae_R,przyczyna,konto
+2026-12-13 07:00,2026-12-14 03:02,short,48295.4,48696.85,nadzorca,C,50,240.61,100.0,1.815,1.598,159.75,2.96,0.93,wyjscie_nadzorcy,1159.75
+2026-12-15 22:45,2026-12-17 10:54,short,44896.0,45896.15,nadzorca,B,20,390.45,173.96,0.746,0.672,116.97,2.41,0.78,wyjscie_nadzorcy,1276.73
+2026-12-19 21:15,2026-12-20 02:49,long,47193.1,46619.33,stop,B,30,525.06,191.51,-1.0,-1.156,-221.44,0.18,1.0,brak_kontynuacji,1055.29
+2026-12-20 06:15,2026-12-20 14:01,long,46594.0,46213.74,stop_po_tp1,C,50,258.61,105.53,0.5,0.271,28.65,2.18,1.95,TP1_potem_stop,1083.94
+2026-12-24 22:15,2026-12-26 04:53,long,48784.8,48127.42,nadzorca,C,30,268.14,108.39,1.116,0.987,107.01,2.86,0.12,wyjscie_nadzorcy,1190.95
