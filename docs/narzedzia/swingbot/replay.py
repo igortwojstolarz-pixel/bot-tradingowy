@@ -19,6 +19,11 @@ VARIANTS = {
     'T2 wejście na dotknięciu, cel 2R': dict(entry='touch', tp2_r=2),
     'T4 wejście na dotknięciu, cel 4R': dict(entry='touch', tp2_r=4),
     'T1 wejście na dotknięciu, TP1 1R 50% + trailing': dict(entry='touch', tp2_r=20, tp1_r=1, after='trail_h1'),
+    'Z2 dotknięcie, bez filtra trendu, od strefy do strefy min 2R': dict(entry='touch', trend=False, target='zone', min_room_r=2.0),
+    'Z15 dotknięcie, bez filtra trendu, od strefy do strefy min 1,5R': dict(entry='touch', trend=False, target='zone', min_room_r=1.5),
+    'Z3 dotknięcie, bez filtra trendu, od strefy do strefy min 3R': dict(entry='touch', trend=False, target='zone', min_room_r=3.0),
+    'ZT dotknięcie, bez filtra trendu, cel 3R': dict(entry='touch', trend=False, tp2_r=3),
+    'Z2T dotknięcie, trend H4, od strefy do strefy min 2R': dict(entry='touch', target='zone', min_room_r=2.0),
 }
 def simulate(cfg, trs, m15, s1, trend_only=True):
     T = m15['t']; bars_all = list(zip(T, m15['o'], m15['h'], m15['l'], m15['c'], m15['v'])); free = -1; out = []
@@ -57,6 +62,6 @@ if __name__ == '__main__':
     trs_t = TOUCH.touch_triggers(m15, ev, E.trend_fn_from_h1(s1), buf=0.001, rmin=0.003, rmax=0.05)
     print(f'wyzwoleń na dotknięciu {len(trs_t)}; z trendem H4 {sum(1 for x in trs_t if x["trend"])}')
     for nm, ch in VARIANTS.items():
-        cfg = dict(BASE, **ch); tr = simulate(cfg, trs_t if ch.get('entry') == 'touch' else trs, m15, s1)
+        cfg = dict(BASE, **ch); tr = simulate(cfg, trs_t if ch.get('entry') == 'touch' else trs, m15, s1, trend_only=ch.get('trend', True))
         a = [x for x in tr if x['t'] < SPLIT]; b = [x for x in tr if x['t'] >= SPLIT]
         print(f'{nm:48}| {line(tr)}\n{"":48}|   I połowa: {line(a)}\n{"":48}|   II połowa: {line(b)}')
