@@ -1,9 +1,11 @@
 {
   "name": "btc_touch_e",
-  "opis": "Wejście na pierwszym dotknięciu ważnej strefy swingu (bez CHoCH i bez potwierdzenia, zgodnie z trendem EMA50 H4), stop za dalszym brzegiem strefy lub za skrajnością świecy dotykającej + 0,1%. Mechaniczny zapas: cel 3R i stop początkowy. Pozycję prowadzi dalej nadzorca (Claude) z własnego osądu: może zamknąć albo przesunąć stop w stronę zysku, nigdy szerzej; każda decyzja z uzasadnieniem w dzienniku.",
+  "opis": "Wejście na pierwszym dotknięciu ważnej strefy H1/H4, w obie strony, bez filtra trendu H4 (gra od strefy do strefy). Mechaniczny zapas: cel = krawędź najbliższej przeciwnej strefy z chwili wejścia (wejście tylko gdy jest w zasięgu co najmniej 2R i nie dalej niż 10R), stop za dalszym brzegiem strefy lub skrajnością świecy dotykającej, trzymanie do 240 h. Pozycję prowadzi nadzorca (SUPERVISOR.md).",
   "entry": "touch",
+  "trend": false,
+  "target": "zone",
+  "min_room_r": 2.0,
   "tp1_r": null,
-  "tp2_r": 3,
   "after": "orig",
   "abs_budget_s": 240,
   "manage_tf": "1m"
