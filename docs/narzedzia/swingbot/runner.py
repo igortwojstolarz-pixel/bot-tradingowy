@@ -2,12 +2,12 @@
 Tylko papier: brak zleceń, brak kluczy API, wyłącznie publiczne dane Bitget. Wiele botów w jednym procesie dzieli dane (Hub); każdy ma własny stan i blokadę."""
 import os, json, time, csv, fcntl, datetime, contextlib, threading
 import numpy as np
-from . import engine as E, postmortem as PM
+from . import engine as E, postmortem as PM, touch as TOUCH
 from .data import Feed, HftFiles, STEP, HOUR, MIN
 
 DAY = 24 * HOUR
 DEFAULTS = dict(exchange='bitget', enabled=True, account_start=1000.0, thr=700.0, group=5, tfset=['h1', 'h4'], zone_life_days=60, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05,
-                trend=True, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
+                entry='choch', trend=True, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
                 max_entry_lag_min=10, manage_tf='m15', require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6)
 def load_config(path):
     c = dict(DEFAULTS); c.update(json.load(open(path)))
@@ -68,7 +68,7 @@ class Hub:
             self._save('status.json', dict(updated=now, pending=self.pending, zones_to_compute=len(todo), h1=len(self.h1), m15=len(self.m15), absorb=len(self.ab),
                                            last_h1=self.h1[-1][0] if self.h1 else None, last_m15=self.m15[-1][0] if self.m15 else None, source='hft+rest' if self.hft else 'rest'))
     def signals(self, cfg, now):
-        key = (cfg['thr'], cfg['group'], tuple(cfg['tfset']), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], int(self.m15[-1][0]) if self.m15 else 0)
+        key = (cfg['entry'], cfg['thr'], cfg['group'], tuple(cfg['tfset']), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], int(self.m15[-1][0]) if self.m15 else 0)
         with self.lock:
             if key in self.sig_cache: return self.sig_cache[key]
             s1, s4, m = self.arrays(); t_start = int(m['t'][0])
@@ -76,7 +76,8 @@ class Hub:
                 r = self.ab.get(f'{k}:{t0}'); return tuple(r) if r else None
             ev = [e for e in E.build_marks(s1, 1, absorb, cfg['thr'], cfg['group']) + E.build_marks(s4, 4, absorb, cfg['thr'], cfg['group']) if e[0] >= t_start]
             nxt = self.feed.forming_open('15m', now)
-            out = E.triggers(m, ev, E.trend_fn_from_h1(s1), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], next_open=nxt, life=cfg['zone_life_days'] * 96, tfset=tuple(cfg['tfset']))
+            if cfg['entry'] == 'touch': out = TOUCH.touch_triggers(m, ev, E.trend_fn_from_h1(s1), cfg['buf'], cfg['rmin'], cfg['rmax'], next_open=nxt, life=cfg['zone_life_days'] * 96, tfset=tuple(cfg['tfset']))
+            else: out = E.triggers(m, ev, E.trend_fn_from_h1(s1), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], next_open=nxt, life=cfg['zone_life_days'] * 96, tfset=tuple(cfg['tfset']))
             self.sig_cache[key] = (out, len(ev)); return self.sig_cache[key]
 
 class Bot:
