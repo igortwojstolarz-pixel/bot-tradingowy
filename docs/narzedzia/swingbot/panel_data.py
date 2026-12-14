@@ -29,7 +29,11 @@ def bot_panel(out, cfg, price, now):
     b.update(equity=st['equity'], n_trades=st['n_trades'], last_run=st['last_run'], paused_until=st['paused_until'], initialized=bool(st.get('initialized')))
     if cfg.get('tryb') == 'odbicia':
         rows = ODB.load(os.path.join(d, 'odbicia.csv'))
-        b['odbicia'] = dict(od=st.get('odbicia_od'), cele=cfg['cele_r'], grupy=ODB.summary(rows), otwarte=sum(1 for r in rows if not r['wynik']), ostatnie=rows[-20:][::-1])
+        acc = ODB.account(cfg, rows); since = st.get('odbicia_od') or now
+        b.update(equity=acc['equity'], n_trades=acc['n'], equity_curve=[[since, cfg['account_start']]] + acc['curve'])
+        last = [dict(r, usdt=round(acc['usdt'][r['id']], 2) if r['id'] in acc['usdt'] else None) for r in rows[-20:][::-1]]
+        b['odbicia'] = dict(od=st.get('odbicia_od'), cele=cfg['cele_r'], grupy=ODB.summary(rows), otwarte=sum(1 for r in rows if not r['wynik']), ostatnie=last,
+                            ryzyko_pct=cfg['ryzyko_pct'], na_koncie_otwarte=acc['open'], depozyt=acc['margin'], bez_pokrycia=acc['skipped'])
     p = st.get('position')
     if p and not p['closed']:
         r = p['r_px']; dr = p['d'] * (price - p['entry']) / r if price else 0.0; now_r = p['realized_r'] + p['qty_left'] * dr
@@ -38,7 +42,7 @@ def bot_panel(out, cfg, price, now):
     tr = _csv(os.path.join(d, 'trades.csv')); pm = _csv(os.path.join(d, 'postmortem.csv'))
     b['trades'] = [{k: _num(v) for k, v in r.items()} | dict(t_in=_ts(r['wejscie']), t_out=_ts(r['wyjscie'])) for r in tr[-100:]]
     pts = [[_ts(r['wyjscie']), float(r['konto'])] for r in tr if _ts(r['wyjscie'])]
-    b['equity_curve'] = [[min([st['created_at']] + [t - 1 for t, _ in pts[:1]]), cfg['account_start']]] + pts
+    if 'odbicia' not in b: b['equity_curve'] = [[min([st['created_at']] + [t - 1 for t, _ in pts[:1]]), cfg['account_start']]] + pts
     causes = {}
     for r in pm:
         c = causes.setdefault(r['cause'], [0, 0.0]); c[0] += 1; c[1] += float(r['net_r'])

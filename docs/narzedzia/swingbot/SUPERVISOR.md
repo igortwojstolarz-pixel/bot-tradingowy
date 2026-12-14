@@ -31,7 +31,7 @@ Na GitHubie: plik `commands/<bot>.json` w gałęzi `feat/skaner-patternow` (kata
 - Dokładanie do pozycji, przesuwanie stopu w złą stronę i zmiana zasad wejścia nie są poleceniami. Zasady zmienia się w konfiguracji i opisuje w dokumencie.
 
 ## Bot `btc_touch_e`: pomiar siły odbić
-Na życzenie użytkownika (13.12.2026) bot e liczy KAŻDE dotknięcie ważnej strefy H1/H4 (pierwsze, drugie, piąte) jako osobną papierową transakcję: wiele naraz, bez konta, w obie strony, trzy cele po 1/3 pozycji (1R, 2R, 3R), stop się nie rusza, limit 240 h. Wyniki są w `btc_touch_e/odbicia.csv` i w tabeli „Siła odbić” na panelu.
+Na życzenie użytkownika (13.12.2026) bot e liczy KAŻDE dotknięcie ważnej strefy H1/H4 (pierwsze, drugie, piąte) jako osobną papierową transakcję: wiele naraz, w obie strony, trzy cele po 1/3 pozycji (1R, 2R, 3R), stop się nie rusza, limit 240 h. Konto papierowe: start 1000 USDT, ryzyko 0,5% konta na dotknięcie (bywa otwartych kilkadziesiąt naraz), księgowane są tylko dotknięcia na żywo. Wyniki są w `btc_touch_e/odbicia.csv` i w tabeli „Siła odbić” na panelu.
 - Nadzorca nie ingeruje w bota e: nie ma pozycji w `state.json`, a polecenia go nie dotyczą. Pomiar ma być czysty. Gdyby w `state.json` była jeszcze pozycja otwarta przez poprzednią wersję, prowadzi ją bot mechanicznie; też bez poleceń.
 - Po pojedynczych dotknięciach nie dopisuje się wierszy do `lessons/` ani rad. W niedzielnym przeglądzie dodaje się do `lessons/rady.md` krótkie zestawienie z `odbicia.csv` według numeru dotknięcia (N, odsetek 1R/2R/3R, średnie R netto, osobno wiersze `na_zywo`), w porównaniu z czystym przypadkiem (ok. 50% / 33% / 25%).
 

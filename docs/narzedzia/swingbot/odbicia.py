@@ -1,8 +1,8 @@
-"""Tryb "odbicia" (bot btc_touch_e): pomiar siły odbić. KAŻDE dotknięcie ważnej strefy to osobna papierowa transakcja, wiele naraz, bez konta.
+"""Tryb "odbicia" (bot btc_touch_e): pomiar siły odbić. KAŻDE dotknięcie ważnej strefy to osobna papierowa transakcja, wiele naraz, ze wspólnym kontem papierowym (account()).
 Wejście, stop i numer dotknięcia z touch.py (every=True). Trzy równe części pozycji z celami cele_r (domyślnie 1R, 2R, 3R), stop się nie rusza, limit hold_hours.
 Gdy w jednej świecy M15 padły stop i cel, liczy się stop. Liczone ze świec M15, więc przerwy w działaniu niczego nie gubią. Wyniki w <bot>/odbicia.csv.
 Ten tryb nie ma pozycji w state.json, więc polecenia nadzorcy go nie dotyczą."""
-import os, csv
+import os, csv, datetime as dt
 import numpy as np
 from . import engine as E, touch as TOUCH
 
@@ -35,6 +35,27 @@ def walk(m, t_in, d, entry, stop, targets, hold_ms, step=E.MIN15):
         if hit == n: return hit, mfe, sum(targets) / n, 'cel', t_end
         if t_end - t_in >= hold_ms: return hit, mfe, total(c), 'czas', t_end
     return hit, mfe, total(last), '', None
+
+def _ms(s): return int(dt.datetime.strptime(s, '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
+
+def account(cfg, rows):
+    """konto papierowe z dotknięć na żywo (na_zywo): ryzyko = ryzyko_pct konta z chwili wejścia, depozyt wg tej samej dźwigni co w silniku, wynik netto księgowany przy zamknięciu.
+    Gdy wolny depozyt nie wystarcza, dotknięcie zostaje w pomiarze, ale nie obciąża konta. Liczone od nowa z wierszy, więc nie ma osobnego stanu."""
+    eq = float(cfg['account_start']); events = []; open_ = {}; trades = {}; curve = []; skipped = 0
+    for r in rows:
+        if not int(r['na_zywo']): continue
+        events.append((int(r['t']), 1, r['id'], r))
+        if r['wynik']: events.append((_ms(r['wyjscie']), 0, r['id'], r))
+    for t, opening, key, r in sorted(events, key=lambda e: e[:3]):          # przy tym samym czasie najpierw zamknięcia
+        if opening:
+            stop_pct = float(r['ryzyko_pct']); x = 45 / stop_pct
+            lev = min(cfg.get('max_lev', 100), max(1, int(x // 10 * 10) if x >= 10 else int(x)))
+            risk = cfg['ryzyko_pct'] * eq; margin = risk / (stop_pct / 100) / lev
+            if margin > eq - sum(m for _, m in open_.values()): skipped += 1; continue
+            open_[key] = (risk, margin)
+        elif key in open_:
+            usdt = open_.pop(key)[0] * float(r['R_netto']); eq += usdt; trades[key] = usdt; curve.append([t, round(eq, 2)])
+    return dict(equity=round(eq, 2), n=len(trades), open=len(open_), margin=round(sum(m for _, m in open_.values()), 2), skipped=skipped, curve=curve, usdt=trades)
 
 def load(path):
     return list(csv.DictReader(open(path, encoding='utf-8'))) if os.path.exists(path) else []
