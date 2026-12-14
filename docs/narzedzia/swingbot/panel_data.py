@@ -3,6 +3,7 @@
 import os, sys, json, csv, argparse, datetime as dt
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from swingbot.runner import load_config
+from swingbot import odbicia as ODB
 
 def _ts(s):
     try: return int(dt.datetime.strptime(s, '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
@@ -26,6 +27,9 @@ def bot_panel(out, cfg, price, now):
     b = dict(name=cfg['name'], opis=cfg.get('opis', ''), tp1_r=cfg.get('tp1_r'), tp2_r=cfg['tp2_r'], after=cfg['after'], account_start=cfg['account_start'], enabled=cfg['enabled'], has_state=st is not None)
     if st is None: return b
     b.update(equity=st['equity'], n_trades=st['n_trades'], last_run=st['last_run'], paused_until=st['paused_until'], initialized=bool(st.get('initialized')))
+    if cfg.get('tryb') == 'odbicia':
+        rows = ODB.load(os.path.join(d, 'odbicia.csv'))
+        b['odbicia'] = dict(od=st.get('odbicia_od'), cele=cfg['cele_r'], grupy=ODB.summary(rows), otwarte=sum(1 for r in rows if not r['wynik']), ostatnie=rows[-20:][::-1])
     p = st.get('position')
     if p and not p['closed']:
         r = p['r_px']; dr = p['d'] * (price - p['entry']) / r if price else 0.0; now_r = p['realized_r'] + p['qty_left'] * dr

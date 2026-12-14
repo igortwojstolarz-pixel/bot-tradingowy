@@ -2,12 +2,12 @@
 Tylko papier: brak zleceń, brak kluczy API, wyłącznie publiczne dane Bitget. Wiele botów w jednym procesie dzieli dane (Hub); każdy ma własny stan i blokadę."""
 import os, json, time, csv, fcntl, datetime, contextlib, threading
 import numpy as np
-from . import engine as E, postmortem as PM, touch as TOUCH
+from . import engine as E, postmortem as PM, touch as TOUCH, odbicia as ODB
 from .data import Feed, HftFiles, STEP, HOUR, MIN
 
 DAY = 24 * HOUR
 DEFAULTS = dict(exchange='bitget', enabled=True, account_start=1000.0, thr=700.0, group=5, tfset=['h1', 'h4'], zone_life_days=60, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05,
-                entry='choch', trend=True, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
+                entry='choch', trend=True, tryb=None, cele_r=[1, 2, 3], tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
                 max_entry_lag_min=10, manage_tf='m15', require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6)
 def load_config(path):
     c = dict(DEFAULTS); c.update(json.load(open(path)))
@@ -105,7 +105,10 @@ class Bot:
             st = self._load()
             try:
                 self.hub.refresh(now, self.cfg['abs_budget_s'])
-                self._manage(st, now); self._overrides(st, now); self._manage(st, now); self._enter(st, now); self._advise(st, now)
+                self._manage(st, now); self._overrides(st, now); self._manage(st, now)
+                if self.cfg['tryb'] == 'odbicia': self._odbicia(st, now)
+                else: self._enter(st, now)
+                self._advise(st, now)
                 self._postmortem_enrich(now)
             except Exception as e:
                 import traceback; self.log('błąd', info=repr(e)[:300], gdzie=traceback.format_exc().splitlines()[-3][:200])
@@ -201,6 +204,15 @@ class Bot:
             self.log('wejście', kierunek='long' if x['d'] > 0 else 'short', cena=round(x['entry'], 2), stop=round(x['stop'], 2), ryzyko_pct=round(x['risk'] * 100, 2), tp1=pos['tp1_px'], tp2=round(pos['tp2_px'], 2),
                      dzwignia=pos['lev'], depozyt=round(pos['margin'], 2), ryzyko_usdt=round(pos['risk_usdt'], 2), ocena=pos['grade'], interwal=x['tf'], spoznienie_min=round(lag, 1), absorpcja=round(x['ab']), vrat=round(x['vrat'], 2), room=round(x['room'], 1))
             break
+    # ---------------------------------------------------------------- tryb "odbicia": każde dotknięcie jako osobna transakcja (odbicia.py)
+    def _odbicia(self, st, now):
+        if self.cfg['require_warm'] and self.hub.pending: return
+        if not self.hub.m15 or self.hub.m15[-1][0] == st.get('odbicia_bar'): return
+        since = st.setdefault('odbicia_od', now)
+        with self.hub.lock: new, done = ODB.update(self.cfg, os.path.join(self.dir, 'odbicia.csv'), self.hub.h1, self.hub.m15, self.hub.ab, since, iso)
+        for r in new: self.log('dotknięcie', t=r['wejscie'], kierunek=r['kierunek'], nr=r['dotkniecie'], wejscie=r['cena_wejscia'], stop=r['stop'])
+        for r in done: self.log('odbicie_wynik', t=r['wejscie'], kierunek=r['kierunek'], nr=r['dotkniecie'], cele=r['cele'], R_netto=r['R_netto'])
+        st['odbicia_bar'] = self.hub.m15[-1][0]
     # ---------------------------------------------------------------- dane doradcze (nie zmieniają pozycji)
     def _advise(self, st, now):
         pos = st['position']
