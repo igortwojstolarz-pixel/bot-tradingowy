@@ -65,3 +65,25 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - Wynik netto przy stopie: a −1,22R, b +0,28R, b2 +0,83R, c +0,33R. Przy celu: a +3,78R, b i b2 +4,28R.
 
 **Pewność:** N = 1 (cztery boty to to samo wejście), N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-14: bot e, long od dotknięcia strefy (09:15 → 11:43 UTC)
+
+**Co się stało**
+- Świeca H1 08:00 mocno spadła (47 321 → 47 027, dołek 46 840, wolumen 2,26× średniej z 20 świec). Jej dolny knot stał się strefą wsparcia 46 840–47 027.
+- Cena była w niej od razu, więc o 09:15 bot kupił po 46 980. Stop 46 737,6 (0,52% od wejścia), cel 48 412 (5,9R), ocena B.
+- Cena dała najwyżej +0,36R. O 09:30 podeszła pod stop (0,93R), potem stała w miejscu, a o 11:43 knot zebrał stop (później dołek 46 636).
+- Wynik: −1,00R brutto, −1,35R netto (−202 USDT, konto 1000 → 798).
+
+**Czego to uczy** (jedna transakcja, to tylko opis)
+- Przy ciasnym stopie koszty są duże (0,35R). Zamiast planowanych 150 USDT (ocena B) strata to 202 USDT, czyli 20,2% konta.
+- Strefa miała 0 godzin: „pierwsze dotknięcie” było tu wejściem w trwający spadek, przeciw trendowi H4.
+- Świeca H1 09:00 zamknęła się na 46 839,1, czyli 1,2 USD pod strefą. To formalnie „zamknięcie H1 za strefą”, ale na styk, a następna świeca wróciła do strefy. Nadzorca nie zamknął. Wyjście tam dałoby ok. −0,93R netto.
+- Dane doradcze nie ostrzegły przed stopem.
+
+**Co można sprawdzić (jedna hipoteza)**
+- Hipoteza: przy wejściu od dotknięcia bufor stopu 0,5% (zamiast 0,1%) daje lepszą sumę R netto.
+- Uzasadnienie: Wąż v2.0 wymaga 0,5–1,5% bufora. Tu stop byłby na 46 550 i knot do 46 636 by go nie trafił (nie wiadomo, co dalej), koszt spadłby do ok. 0,2R, a cel byłby 3,3R.
+- Jak sprawdzić: replay na 751 dotknięciach, bufor 0,1 / 0,5 / 1,0%, cel w przeciwnej strefie (min. 2R), koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu.
+- W niedzielę 20.12 sprawdzić: co od 14.12 11:43 przez 48 h padło pierwsze, 46 550 czy 48 412.
+
+**Pewność:** N = 1 dla bota e, N < 20. Nic to nie mówi o skuteczności.
