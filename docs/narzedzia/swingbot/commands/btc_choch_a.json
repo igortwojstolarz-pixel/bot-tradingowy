@@ -1,0 +1,10 @@
+{
+ "actions": [
+  {
+   "id": "2026-12-14-0303-a",
+   "ts": 1797217356664,
+   "type": "close_now",
+   "reason": "Procedura Weza v2.0, nieudane wybicie. Swieca H1 14.12 01:00 UTC zamknela sie pod zakresem (C 47136,2; dolki zakresu 47333-47546). Nastepna swieca H1 02:00 wrocila do zakresu (O 47136,2, L 47107,0, C 47663,8, wolumen 3119 BTC wobec 2898). CHoCH H1 przeciw pozycji nie ma (brak zamkniecia nad 48017,8). To samo polecenie dla a, b, b2, c (wspolne wejscie short 13.12 07:00)."
+  }
+ ]
+}
