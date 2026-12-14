@@ -101,13 +101,13 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
     c.append(el('div', 'mut', 'Procent mówi, ile razy cena doszła do celu przed stopem (zamknięte transakcje z ok. 60 dni). Czysty przypadek dałby ok. 50% / 33% / 25%. Śr. R po kosztach 0,18%.'));
     const h = el('h2', '', 'Ostatnie dotknięcia (otwartych: ' + o.otwarte + ')'); h.style.marginTop = '16px'; c.append(h);
     const w2 = el('div', 'sc'), t2 = el('table'); w2.append(t2); c.append(w2);
-    table(t2, ['Czas', 'Kier.', 'Nr', 'Cele', 'R', 'Stan'], o.ostatnie.map(r => [when(Number(r.t)), r.kierunek, r.dotkniecie, r.cele + '/3',
-      { t: sgn(Number(r.R_netto)), cls: Number(r.R_netto) >= 0 ? 'up' : 'dn' }, r.wynik || 'trwa']));
+    table(t2, ['Czas', 'Kier.', 'Nr', 'Cele', 'R', 'USDT', 'Stan'], o.ostatnie.map(r => [when(Number(r.t)), r.kierunek, r.dotkniecie, r.cele + '/3',
+      { t: sgn(Number(r.R_netto)), cls: Number(r.R_netto) >= 0 ? 'up' : 'dn' }, r.usdt == null ? '–' : sgn(r.usdt), r.wynik || 'trwa']));
   }
   function position(b) {
     const c = $('pos'); c.replaceChildren();
-    if (b.odbicia && !b.position) { bounces(c, b); return; }
-    c.append(el('h2', '', 'Pozycja'));
+    if (b.odbicia) { bounces(c, b); if (!b.position) return; }
+    const title = el('h2', '', b.odbicia ? 'Stara transakcja (poprzednia wersja, poza nowym kontem)' : 'Pozycja'); if (b.odbicia) title.style.marginTop = '16px'; c.append(title);
     if (!b.has_state) { c.append(el('div', 'mut', 'Ten bot jeszcze nie miał żadnego przebiegu.')); return; }
     const p = b.position;
     if (!p) {
@@ -163,10 +163,10 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
   }
   function account(b) {
     if (!b.has_state) { kv($('acc'), []); $('eq').replaceChildren(); return; }
-    if (b.odbicia) { kv($('acc'), [['Tryb', 'pomiar odbić'], ['Cele', b.odbicia.cele.join('R, ') + 'R (po 1/3)'], ['Stop', 'nie rusza się']]); $('eq').replaceChildren(el('div', 'mut', 'Ten bot nie ma konta. Wyniki w R są w tabeli u góry.')); return; }
-    const ch = (b.equity - b.account_start) / b.account_start * 100;
-    kv($('acc'), [['Konto', fmt(b.equity) + ' USDT'], ['Start', fmt(b.account_start) + ' USDT'], ['Zmiana', sgn(ch, 1) + '%', ch >= 0 ? 'up' : 'dn'], ['Transakcji', String(b.n_trades)],
-      ['Cel / TP1', 'TP2 ' + b.tp2_r + 'R' + (b.tp1_r ? ' · TP1 ' + b.tp1_r + 'R' : '')], ['Prowadzenie', b.after === 'trail_h1' ? 'stop za swingiem H1 po TP1' : 'stop zostaje']]);
+    const ch = (b.equity - b.account_start) / b.account_start * 100, o = b.odbicia;
+    kv($('acc'), [['Konto', fmt(b.equity) + ' USDT'], ['Start', fmt(b.account_start) + ' USDT'], ['Zmiana', sgn(ch, 1) + '%', ch >= 0 ? 'up' : 'dn'], [o ? 'Zamkniętych' : 'Transakcji', String(b.n_trades)]].concat(o
+      ? [['Otwartych', String(o.na_koncie_otwarte)], ['Zajęty depozyt', fmt(o.depozyt) + ' USDT'], ['Ryzyko na dotknięcie', fmt(o.ryzyko_pct * 100, 1) + '% konta'], ['Cele', o.cele.join('R, ') + 'R (po 1/3)']].concat(o.bez_pokrycia ? [['Bez wolnego depozytu', String(o.bez_pokrycia)]] : [])
+      : [['Cel / TP1', 'TP2 ' + b.tp2_r + 'R' + (b.tp1_r ? ' · TP1 ' + b.tp1_r + 'R' : '')], ['Prowadzenie', b.after === 'trail_h1' ? 'stop za swingiem H1 po TP1' : 'stop zostaje']]));
     const root = $('eq'); root.replaceChildren();
     if ((b.equity_curve || []).length < 2) { root.append(el('div', 'mut', 'Krzywa konta pojawi się po pierwszej zamkniętej transakcji.')); return; }
     eqChart = LightweightCharts.createChart(root, { layout: { background: { color: '#151a21' }, textColor: '#8b94a1' }, grid: { vertLines: { color: '#1d242e' }, horzLines: { color: '#1d242e' } },

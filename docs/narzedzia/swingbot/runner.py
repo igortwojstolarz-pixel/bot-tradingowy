@@ -7,7 +7,7 @@ from .data import Feed, HftFiles, STEP, HOUR, MIN
 
 DAY = 24 * HOUR
 DEFAULTS = dict(exchange='bitget', enabled=True, account_start=1000.0, thr=700.0, group=5, tfset=['h1', 'h4'], zone_life_days=60, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05,
-                entry='choch', trend=True, tryb=None, cele_r=[1, 2, 3], tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
+                entry='choch', trend=True, tryb=None, cele_r=[1, 2, 3], ryzyko_pct=0.005, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
                 max_entry_lag_min=10, manage_tf='m15', require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6)
 def load_config(path):
     c = dict(DEFAULTS); c.update(json.load(open(path)))
@@ -209,9 +209,11 @@ class Bot:
         if self.cfg['require_warm'] and self.hub.pending: return
         if not self.hub.m15 or self.hub.m15[-1][0] == st.get('odbicia_bar'): return
         since = st.setdefault('odbicia_od', now)
-        with self.hub.lock: new, done = ODB.update(self.cfg, os.path.join(self.dir, 'odbicia.csv'), self.hub.h1, self.hub.m15, self.hub.ab, since, iso)
+        path = os.path.join(self.dir, 'odbicia.csv')
+        with self.hub.lock: new, done = ODB.update(self.cfg, path, self.hub.h1, self.hub.m15, self.hub.ab, since, iso)
+        acc = ODB.account(self.cfg, ODB.load(path))
         for r in new: self.log('dotknięcie', t=r['wejscie'], kierunek=r['kierunek'], nr=r['dotkniecie'], wejscie=r['cena_wejscia'], stop=r['stop'])
-        for r in done: self.log('odbicie_wynik', t=r['wejscie'], kierunek=r['kierunek'], nr=r['dotkniecie'], cele=r['cele'], R_netto=r['R_netto'])
+        for r in done: self.log('odbicie_wynik', t=r['wejscie'], kierunek=r['kierunek'], nr=r['dotkniecie'], cele=r['cele'], R_netto=r['R_netto'], **({'usdt': round(acc['usdt'][r['id']], 2), 'konto': acc['equity']} if r['id'] in acc['usdt'] else {}))
         st['odbicia_bar'] = self.hub.m15[-1][0]
     # ---------------------------------------------------------------- dane doradcze (nie zmieniają pozycji)
     def _advise(self, st, now):
