@@ -49,7 +49,7 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
   <div class="card"><h2>Wykres M15 (czas UTC)</h2><div id="chart"></div><div class="mut" style="font-size:11px;margin-top:6px">Pasy: zielone to strefy popytu (szukam longa), czerwone to strefy podaży (szukam shorta); do 10 najbliższych ważnych stref, podpis: interwał i absorpcja. Linie: wejście, stop, cele.</div></div>
   <div class="card"><h2>Konto</h2><div class="kv" id="acc"></div><div id="eq" style="margin-top:8px"></div></div>
   <div class="card"><h2>Zdarzenia <label><input type="checkbox" id="showSkip"> pokaż pominięte i przegapione</label></h2><ul id="ev"></ul></div>
-  <div class="card"><h2>Transakcje</h2><div class="sc"><table id="tr"></table></div></div>
+  <div class="card"><h2 id="trh">Transakcje</h2><div class="sc"><table id="tr"></table></div></div>
   <div class="card"><h2>Przyczyny wyników</h2><div class="sc"><table id="ca"></table></div><details><summary>Zestawienia automatyczne i wnioski nadzorcy</summary><pre id="lessons" style="margin-top:6px"></pre></details></div>
   <div class="card"><h2>Dane doradcze (przy otwartej pozycji)</h2><div class="sc"><table id="ad"></table></div></div>
   <div class="card"><h2>System</h2><div class="kv" id="sys"></div></div>
@@ -162,17 +162,24 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
     s.setMarkers(mk.sort((a, b) => a.time - b.time)); chart.timeScale().fitContent();
   }
   function account(b) {
+    if ($('accOld')) $('accOld').remove();
     if (!b.has_state) { kv($('acc'), []); $('eq').replaceChildren(); return; }
     const ch = (b.equity - b.account_start) / b.account_start * 100, o = b.odbicia;
     kv($('acc'), [['Konto', fmt(b.equity) + ' USDT'], ['Start', fmt(b.account_start) + ' USDT'], ['Zmiana', sgn(ch, 1) + '%', ch >= 0 ? 'up' : 'dn'], [o ? 'Zamkniętych' : 'Transakcji', String(b.n_trades)]].concat(o
       ? [['Otwartych', String(o.na_koncie_otwarte)], ['Zajęty depozyt', fmt(o.depozyt) + ' USDT'], ['Ryzyko na dotknięcie', fmt(o.ryzyko_pct * 100, 1) + '% konta'], ['Cele', o.cele.join('R, ') + 'R (po 1/3)']].concat(o.bez_pokrycia ? [['Bez wolnego depozytu', String(o.bez_pokrycia)]] : [])
       : [['Cel / TP1', 'TP2 ' + b.tp2_r + 'R' + (b.tp1_r ? ' · TP1 ' + b.tp1_r + 'R' : '')], ['Prowadzenie', b.after === 'trail_h1' ? 'stop za swingiem H1 po TP1' : 'stop zostaje']]));
+    const old = o && (b.trades || []).length ? b.trades[b.trades.length - 1] : null;
+    if (old) {
+      const d = (old.konto - b.account_start) / b.account_start * 100, box = el('div', 'kv'); box.style.marginTop = '10px';
+      kv(box, [['Poprzednia wersja (pojedyncze pozycje)', fmt(old.konto) + ' USDT'], ['Zmiana', sgn(d, 1) + '%', d >= 0 ? 'up' : 'dn'], ['Transakcji', String(b.trades.length)]]);
+      $('eq').after(box); box.id = 'accOld';
+    }
     const root = $('eq'); root.replaceChildren();
     if ((b.equity_curve || []).length < 2) { root.append(el('div', 'mut', 'Krzywa konta pojawi się po pierwszej zamkniętej transakcji.')); return; }
     eqChart = LightweightCharts.createChart(root, { layout: { background: { color: '#151a21' }, textColor: '#8b94a1' }, grid: { vertLines: { color: '#1d242e' }, horzLines: { color: '#1d242e' } },
       rightPriceScale: { borderColor: '#262d38' }, timeScale: { borderColor: '#262d38' }, width: root.clientWidth, height: 150 });
-    const l = eqChart.addLineSeries({ color: '#4c8dff', lineWidth: 2 }); const seen = new Set();
-    l.setData(b.equity_curve.map(x => ({ time: Math.floor(x[0] / 1000), value: x[1] })).filter(x => !seen.has(x.time) && seen.add(x.time)).sort((a, b) => a.time - b.time)); eqChart.timeScale().fitContent();
+    const l = eqChart.addLineSeries({ color: '#4c8dff', lineWidth: 2 }); const last = new Map(b.equity_curve.map(x => [Math.floor(x[0] / 1000), x[1]]));
+    l.setData([...last].map(([time, value]) => ({ time, value })).sort((a, b) => a.time - b.time)); eqChart.timeScale().fitContent();
   }
   function events(b) {
     const ul = $('ev'); ul.replaceChildren(); const skip = $('showSkip').checked;
@@ -181,6 +188,7 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
     if (!rows.length) ul.append(el('li', 'mut', 'brak zdarzeń'));
   }
   function trades(b) {
+    $('trh').textContent = b.odbicia ? 'Transakcje poprzedniej wersji (nie wchodzą do konta z dotknięć)' : 'Transakcje';
     table($('tr'), ['Wejście', 'Kier.', 'Ocena', 'Wynik R', 'USDT', 'Przyczyna', 'Rodzaj'], (b.trades || []).slice().reverse().map(t => [t.wejscie, t.kierunek, t.ocena,
       { t: sgn(t.wynik_R_netto), cls: t.wynik_R_netto >= 0 ? 'up' : 'dn' }, sgn(t.wynik_usdt), String(t.przyczyna).replace(/_/g, ' '), t.rodzaj]));
     const ca = Object.entries(b.causes || {}); table($('ca'), ['Przyczyna', 'N', 'Średnio R'], ca.map(([k, v]) => [k.replace(/_/g, ' '), v.n, { t: sgn(v.avg_r), cls: v.avg_r >= 0 ? 'up' : 'dn' }]));
