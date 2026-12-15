@@ -188,7 +188,7 @@ footer{max-width:980px;margin:0 auto;padding:6px 12px;font-size:11px;color:var(-
     if (!rows.length) ul.append(el('li', 'mut', 'brak zdarzeń'));
   }
   function trades(b) {
-    $('trh').textContent = b.odbicia ? 'Transakcje poprzedniej wersji (nie wchodzą do konta z dotknięć)' : 'Transakcje';
+    $('trh').textContent = b.odbicia && (b.trades || []).length ? 'Transakcje poprzedniej wersji (nie wchodzą do konta z dotknięć)' : 'Transakcje';
     table($('tr'), ['Wejście', 'Kier.', 'Ocena', 'Wynik R', 'USDT', 'Przyczyna', 'Rodzaj'], (b.trades || []).slice().reverse().map(t => [t.wejscie, t.kierunek, t.ocena,
       { t: sgn(t.wynik_R_netto), cls: t.wynik_R_netto >= 0 ? 'up' : 'dn' }, sgn(t.wynik_usdt), String(t.przyczyna).replace(/_/g, ' '), t.rodzaj]));
     const ca = Object.entries(b.causes || {}); table($('ca'), ['Przyczyna', 'N', 'Średnio R'], ca.map(([k, v]) => [k.replace(/_/g, ' '), v.n, { t: sgn(v.avg_r), cls: v.avg_r >= 0 ? 'up' : 'dn' }]));
