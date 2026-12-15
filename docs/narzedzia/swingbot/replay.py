@@ -23,6 +23,8 @@ VARIANTS = {
     'Z15 dotknięcie, bez filtra trendu, od strefy do strefy min 1,5R': dict(entry='touch', trend=False, target='zone', min_room_r=1.5),
     'Z3 dotknięcie, bez filtra trendu, od strefy do strefy min 3R': dict(entry='touch', trend=False, target='zone', min_room_r=3.0),
     'ZT dotknięcie, bez filtra trendu, cel 3R': dict(entry='touch', trend=False, tp2_r=3),
+    'Z4 dotknięcie, bez filtra trendu, cel 4R (konfiguracja e od 15.12)': dict(entry='touch', trend=False, tp2_r=4),
+    'Z2R dotknięcie, bez filtra trendu, cel 2R': dict(entry='touch', trend=False, tp2_r=2),
     'Z2T dotknięcie, trend H4, od strefy do strefy min 2R': dict(entry='touch', target='zone', min_room_r=2.0),
 }
 def simulate(cfg, trs, m15, s1, trend_only=True):

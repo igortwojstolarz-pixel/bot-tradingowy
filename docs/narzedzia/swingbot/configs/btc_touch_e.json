@@ -1,7 +1,8 @@
 {
   "name": "btc_touch_e",
-  "opis": "Zwykły bot jak a/b/b2/c/d (jedna pozycja, trend EMA50 H4, ocena A/B/C i ryzyko od oceny, stały cel 4R, prowadzenie po M1), z jedną różnicą: wejście na PIERWSZYM dotknięciu ważnej strefy H1/H4 (long z popytu, short z podaży) zamiast CHoCH M15 z potwierdzeniem. Stop za dalszym brzegiem strefy lub skrajnością świecy dotykającej + 0,1%. Konto 1000 USDT (epoka 2, od 15.12.2026). Pozycję prowadzi nadzorca (SUPERVISOR.md). Siła odbić jest mierzona osobno w bocie btc_odbicia.",
+  "opis": "Zwykły bot jak a/b/b2/c/d (jedna pozycja, ocena A/B/C i ryzyko od oceny, stały cel 4R, prowadzenie po M1), z dwiema różnicami: wejście na PIERWSZYM dotknięciu ważnej strefy H1/H4 (long z popytu, short z podaży) zamiast CHoCH M15 z potwierdzeniem oraz BEZ filtra trendu EMA50 H4 (decyzja użytkownika 15.12.2026). Stop za dalszym brzegiem strefy lub skrajnością świecy dotykającej + 0,1%. Konto 1000 USDT (epoka 2, od 15.12.2026). Pozycję nadzoruje nadzorca (SUPERVISOR.md). Siła odbić jest mierzona osobno w bocie btc_odbicia.",
   "entry": "touch",
+  "trend": false,
   "epoch": 2,
   "tp2_r": 4,
   "abs_budget_s": 240,
