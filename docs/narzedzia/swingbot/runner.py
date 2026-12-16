@@ -7,7 +7,7 @@ from .data import Feed, HftFiles, STEP, HOUR, MIN
 
 DAY = 24 * HOUR
 DEFAULTS = dict(exchange='bitget', enabled=True, account_start=1000.0, thr=700.0, group=5, tfset=['h1', 'h4'], zone_life_days=60, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05,
-                entry='choch', trend=True, tryb=None, cele_r=[1, 2, 3], ryzyko_pct=0.005, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
+                entry='choch', epoch=1, od_ms=None, trend=True, tryb=None, cele_r=[1, 2, 3], ryzyko_pct=0.005, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
                 max_entry_lag_min=10, manage_tf='m15', require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6)
 def load_config(path):
     c = dict(DEFAULTS); c.update(json.load(open(path)))
@@ -83,9 +83,25 @@ class Hub:
 class Bot:
     def __init__(self, cfg, out_dir, hub):
         self.cfg = cfg; self.hub = hub; self.dir = os.path.join(out_dir, cfg['name']); os.makedirs(self.dir, exist_ok=True); self.sp = os.path.join(self.dir, 'state.json')
+    def _fresh(self):
+        return dict(created_at=int(time.time() * 1000), epoch=int(self.cfg['epoch']), equity=float(self.cfg['account_start']), position=None, last_trig_t=0, paused_until=0, applied=[], n_trades=0, last_run=None, last_advice_t=0)
     def _load(self):
-        if os.path.exists(self.sp): return json.load(open(self.sp))
-        return dict(created_at=int(time.time() * 1000), equity=float(self.cfg['account_start']), position=None, last_trig_t=0, paused_until=0, applied=[], n_trades=0, last_run=None, last_advice_t=0)
+        if os.path.exists(self.sp): return self._epoch(json.load(open(self.sp)))
+        return self._fresh()
+    def _epoch(self, st):
+        """nowa epoka konfiguracji (`epoch` w configu większe niż w stanie): konto wraca do account_start, a pliki wyników poprzedniej epoki dostają przyrostek _epokaN (nic się nie kasuje).
+        Gdy pozycja z poprzedniej epoki jest jeszcze otwarta, bot prowadzi ją do końca i dopiero potem zaczyna od nowa."""
+        old = int(st.get('epoch', 1))
+        if old == int(self.cfg['epoch']): return st
+        if st.get('position') and not st['position'].get('closed'):
+            if not st.get('epoka_czeka'): st['epoka_czeka'] = True; self.log('reset_konta_czeka', info='pozycja z poprzedniej epoki jest otwarta: reset konta po jej zamknięciu')
+            return st
+        for f in ('trades.csv', 'postmortem.csv', 'odbicia.csv', 'advice.jsonl', 'lessons_auto.md'):
+            p = os.path.join(self.dir, f)
+            if os.path.exists(p): os.replace(p, os.path.join(self.dir, f.replace('.', f'_epoka{old}.', 1)))
+        new = self._fresh()
+        self.log('reset_konta', epoka=new['epoch'], poprzednia_epoka=old, poprzednie_konto=round(st['equity'], 2), poprzednio_transakcji=st['n_trades'], nowe_konto=new['equity'], info='pliki poprzedniej epoki zostały jako *_epoka%d.*' % old)
+        return new
     def _save(self, st): json.dump(st, open(self.sp + '.tmp', 'w'), indent=1, default=float); os.replace(self.sp + '.tmp', self.sp)
     def log(self, typ, **kw):
         row = dict(ts=iso(int(time.time() * 1000)), bot=self.cfg['name'], type=typ, **kw)
@@ -208,7 +224,7 @@ class Bot:
     def _odbicia(self, st, now):
         if self.cfg['require_warm'] and self.hub.pending: return
         if not self.hub.m15 or self.hub.m15[-1][0] == st.get('odbicia_bar'): return
-        since = st.setdefault('odbicia_od', now)
+        since = st.setdefault('odbicia_od', self.cfg.get('od_ms') or now)
         path = os.path.join(self.dir, 'odbicia.csv')
         with self.hub.lock: new, done = ODB.update(self.cfg, path, self.hub.h1, self.hub.m15, self.hub.ab, since, iso)
         acc = ODB.account(self.cfg, ODB.load(path))

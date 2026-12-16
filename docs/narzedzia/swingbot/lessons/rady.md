@@ -87,3 +87,29 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - W niedzielę 20.12 sprawdzić: co od 14.12 11:43 przez 48 h padło pierwsze, 46 550 czy 48 412.
 
 **Pewność:** N = 1 dla bota e, N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-14: bot e, short od dotknięcia strefy (16:15 → 22:34 UTC)
+
+**Co się stało**
+- Świeca H1 15:00 wyskoczyła do 47 277,6 i oddała większość ruchu (zamknięcie 46 976, wolumen 2,28× średniej z 20 świec). Jej górny knot stał się strefą oporu 46 976–47 278.
+- O 16:15 cena wróciła do strefy i bot sprzedał po 47 126. Stop 47 324,9 (0,42%), cel 45 910,7 (góra strefy wsparcia poniżej), ocena B.
+- Cena poszła najwyżej 0,60R przeciw. O 17:00 było już +3,4R, potem odbicie do ok. +1,3R (20:00) i dalszy spadek. Cel trafiony o 22:34.
+- Wynik: +6,11R brutto, +5,68R netto (+680 USDT, konto 798 → 1478). Nadzorca nie ingerował.
+
+**Czego to uczy** (jedna transakcja, to tylko opis)
+- Dwie transakcje e z 14.12 miały świeżą strefę, pierwsze dotknięcie i stop 0,1% za knotem. Long przeciw trendowi H4: −1,35R. Short zgodnie z trendem: +5,68R.
+- Zostawienie pozycji w spokoju się opłaciło: odbicie oddało ponad 2R z zysku na papierze, a cel i tak padł.
+- Seria 4 świec z deltą przeciw pozycji (18:00–18:45) była fałszywym alarmem.
+- Sprawdzenie rannej hipotezy o szerszym stopie dla longa: tu by nie pomógł. 46 550 padło (16:45, świeca M15) przed celem 48 412. To jeden przypadek, hipoteza zostaje do testu.
+
+**Co można sprawdzić (jedna hipoteza)**
+- Hipoteza: dla wejść od dotknięcia filtr zgodności z trendem H4 (EMA50) poprawia wynik netto w R.
+- Uzasadnienie: Wąż v2.0 każe grać zgodnie ze strukturą H4; bot e celowo tego nie filtruje.
+- Jak sprawdzić: replay na 751 dotknięciach, osobno zgodne i przeciwne trendowi, ten sam stop i cel, koszty 0,18%, obie połowy roku. Porównać sumę i średnią R netto. Brać pod uwagę tylko, jeśli lepiej w obu połowach.
+
+**Przy okazji: nasze zamknięcie shorta z 13.12** (pełny bilans w niedzielę 20.12)
+- Bez interwencji a trafiłby cel 46 689,6 o 11:30 (stop 48 697 nie był zagrożony): +3,78R netto zamiast +1,41R.
+- b i b2 miały cel 45 485; do 22:54 dołek to 45 500, więc jeszcze nierozstrzygnięte.
+- To jeden przypadek, nie wniosek przeciw regule „nieudane wybicie”.
+
+**Pewność:** N = 2 dla bota e, N < 20. Nic to nie mówi o skuteczności.

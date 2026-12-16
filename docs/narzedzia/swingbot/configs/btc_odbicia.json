@@ -1,0 +1,12 @@
+{
+  "name": "btc_odbicia",
+  "opis": "Pomiar siły odbić (oddzielnie od bota e): każde dotknięcie ważnej strefy H1/H4 (1., 2., 5. ...) to osobna papierowa transakcja, w obie strony, bez filtra trendu. Trzy cele po 1/3: 1R, 2R, 3R; stop za strefą lub skrajnością świecy dotykającej, nie rusza się; limit 240 h. Konto papierowe 1000 USDT, ryzyko 0,5% na dotknięcie. Bez pozycji w state.json, więc bez nadzorcy. Pomiar na żywo liczony od 14.12.2026 20:18 UTC (od_ms), tak jak wcześniej w bocie e.",
+  "tryb": "odbicia",
+  "entry": "touch",
+  "trend": false,
+  "cele_r": [1, 2, 3],
+  "account_start": 1000.0,
+  "ryzyko_pct": 0.005,
+  "od_ms": 1797279524567,
+  "abs_budget_s": 240
+}
