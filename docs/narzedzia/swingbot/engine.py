@@ -158,13 +158,24 @@ def target_ok(cfg, trig):
     if cfg.get('target') != 'zone': return True
     return trig.get('room') is not None and cfg.get('min_room_r', 2.0) <= trig['room'] < 10.0
 
+def is_flip(flip, trig):
+    """tryb góra-dół: czy sygnał jest odwróceniem na strefie, do której dotarł cel poprzedniej pozycji (ta sama krawędź strefy, przeciwny kierunek, ta sama świeca M15)"""
+    if not flip or trig['d'] != flip['d']: return False
+    edge = trig['zbot'] if trig['d'] < 0 else trig['ztop']          # short na strefie podaży: cel longa to jej dolna krawędź; long na strefie popytu: cel shorta to jej górna krawędź
+    return abs(edge - flip['px']) <= 0.01 and 0 <= trig['t'] - flip['t'] <= MIN15
+
 def new_position(cfg, trig, equity, funding=None):
     d = trig['d']; stop_frac = trig['risk']; tmult = target_mult(cfg, trig); g = grade(trig, funding) + int(tmult >= 3)
-    letter = 'A' if g >= 4 else ('B' if g >= 2 else 'C'); risk_pct = cfg['risk_by_grade'][letter]
-    risk_usdt = equity * risk_pct; notional = risk_usdt / stop_frac
-    lev = max(1, int(45 / (stop_frac * 100) // 10 * 10)) if 45 / (stop_frac * 100) >= 10 else max(1, int(45 / (stop_frac * 100)))
-    lev = min(lev, cfg.get('max_lev', 100)); margin = notional / lev
-    if margin > equity: margin = equity; notional = margin * lev; risk_usdt = notional * stop_frac
+    letter = 'A' if g >= 4 else ('B' if g >= 2 else 'C')
+    if cfg.get('margin_frac'):
+        # stały depozyt (część konta) przy stałej, małej dźwigni: pozycja = depozyt × dźwignia, ryzyko w USDT wynika z odległości stopu (ocena A/B/C tylko opisowo)
+        lev = int(cfg.get('lev_fixed', 10)); margin = equity * float(cfg['margin_frac']); notional = margin * lev; risk_usdt = notional * stop_frac
+    else:
+        risk_pct = cfg['risk_by_grade'][letter]
+        risk_usdt = equity * risk_pct; notional = risk_usdt / stop_frac
+        lev = max(1, int(45 / (stop_frac * 100) // 10 * 10)) if 45 / (stop_frac * 100) >= 10 else max(1, int(45 / (stop_frac * 100)))
+        lev = min(lev, cfg.get('max_lev', 100)); margin = notional / lev
+        if margin > equity: margin = equity; notional = margin * lev; risk_usdt = notional * stop_frac
     ent, stop = trig['entry'], trig['stop']; r = abs(ent - stop)
     pos = dict(d=d, entry=ent, stop=stop, stop0=stop, r_px=r, entry_t=trig['t'], notional=notional, margin=margin, lev=lev, risk_usdt=risk_usdt, grade=letter, grade_pts=g,
                qty_left=1.0, tp1_done=False, closed=False, exit_t=None, exit_px=None, kind=None, last_t=trig['t'] - MIN15, realized_r=0.0,
