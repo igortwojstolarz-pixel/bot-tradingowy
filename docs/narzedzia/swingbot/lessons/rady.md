@@ -183,3 +183,23 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH, podział na zgodne i przeciwne ostatniemu zamknięciu H1 za potwierdzonym fraktalem (w = 2), to samo prowadzenie, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu.
 
 **Pewność:** N = 1 (dwa boty to to samo wejście), N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-17: bot e, long od dotknięcia strefy (15:30 → 15:37 UTC)
+
+**Co się stało**
+- Świeca H1 14:00 mocno skoczyła (dołek 45 130, szczyt 46 246, wolumen 2,45× średniej). Jej dolny knot od razu stał się strefą wsparcia 45 130–45 531.
+- Cena zaraz wróciła w dół: świeca M15 15:15 spadła z 45 746 do 45 339 i weszła w strefę. O 15:30 bot kupił po 45 329. Stop 45 085 (0,54%), cel 46 303 (4R), ocena C.
+- Zysk doszedł tylko do +0,28R, a po 7 minutach knot do 45 050 zebrał stop. Jeszcze w tej samej świecy M15 cena odbiła do 45 555.
+- Wynik: −1,00R brutto, −1,34R netto (−106 USDT, konto 792 → 686). Nadzorca nie ingerował, pozycja otworzyła się i zamknęła między przeglądami.
+
+**Czego to uczy** (jedna transakcja, to tylko opis)
+- To znów układ z 14.12 09:15 i 16.12 15:15: long od strefy młodszej niż godzina, przeciw trendowi H4, szybki stop. Trzy takie wejścia to nadal za mało na regułę.
+- Kupiliśmy w trakcie mocnego spadku (korpus świecy dotykającej 79% zakresu, zakres 1,9× ATR), bez czekania na żaden znak zatrzymania.
+- Przy stopie 0,54% koszty to 0,34R, więc zamiast planowanych 79 USDT strata to 106 USDT (13% konta zamiast 10%).
+
+**Co można sprawdzić (jedna hipoteza)**
+- Hipoteza: dla wejść od dotknięcia pomijanie dotknięć silną świecą M15 przeciw pozycji poprawia wynik netto w R.
+- Uzasadnienie: taka świeca pokazuje, że strona przeciwna jeszcze nie skończyła. Wąż v2.0 każe najpierw poczekać na CHoCH M15 i potwierdzenie.
+- Jak sprawdzić: replay na 751 dotknięciach, próg ustalony przed testem: świeca dotykająca ma `body` ≤ −0,6 i `rngatr` ≥ 1,2 → pomiń. Ten sam stop i cel 4R, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu.
+
+**Pewność:** N = 2 w epoce 2 bota e, N < 20. Nic to nie mówi o skuteczności.
