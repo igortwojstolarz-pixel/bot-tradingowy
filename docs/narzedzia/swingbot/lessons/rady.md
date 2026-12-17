@@ -113,3 +113,73 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - To jeden przypadek, nie wniosek przeciw regule „nieudane wybicie”.
 
 **Pewność:** N = 2 dla bota e, N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-16: bot e, long od dotknięcia strefy (15:15 → 15:26 UTC; wpis dopisany 17.12)
+
+**Co się stało**
+- Świeca H1 14:00 spadła (43 779 → 43 425, dołek 43 233, duży wolumen). Jej dolny knot od razu stał się strefą wsparcia 43 233–43 425.
+- Cena była już w strefie, więc o 15:15 bot kupił po 43 313. Stop 43 057 (0,59%), cel 44 334 (4R), ocena B.
+- Po 11 minutach stop (wykonany po 43 036), bez żadnego ruchu w naszą stronę (MFE 0,03R). Do wieczora cena zeszła do 42 482.
+- Wynik: −1,09R brutto, −1,39R netto (−209 USDT, konto 1000 → 792). Nadzorca nie ingerował.
+
+**Czego to uczy** (jedna transakcja, to tylko opis)
+- Układ jak w longu z 14.12 09:15 (poprzednia epoka, −1,35R): strefa miała 0 godzin, kupno w trwający spadek, przeciw trendowi H4. Strefa, która właśnie powstała ze spadkowej świecy, nie pokazała jeszcze, że kogokolwiek zatrzymuje.
+- Przy ciasnym stopie koszty zjadają ok. 0,3R, więc strata jest wyraźnie większa niż planowane 150 USDT.
+
+**Co można sprawdzić (jedna hipoteza)**
+- Hipoteza: dla wejść od dotknięcia wymóg, żeby strefa miała co najmniej 1 pełną godzinę, poprawia wynik netto w R.
+- Uzasadnienie: odcina wejścia w tę samą falę, która strefę utworzyła.
+- Jak sprawdzić: replay na 751 dotknięciach, podział na wiek strefy < 1 h i ≥ 1 h, ten sam stop i cel 4R, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu.
+
+**Pewność:** N = 1 w epoce 2 bota e, N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-17: short 15.12 22:45, wspólny dla a, b, b2, c
+
+**Co się stało**
+- Cena odbiła się od oporu H4 45 321–46 157. Boty weszły w short po 44 896, stop 45 896 (1R = 1000 USD = 2,23%), ocena B.
+- Spadła do 42 482 (+2,41R) 16.12 wieczorem, potem mocno odbiła. Świeca H1 17.12 01:00 zamknęła się na 45 026, nad ostatnim niższym szczytem 44 422. To CHoCH H1 przeciw shortowi.
+- b2 i c miały już stop przesunięty nad ten szczyt i wyszły same o 01:02. a i b siedziały dalej; nadzorca zamknął je o 10:54 po 45 403,5.
+
+| bot | prowadzenie | wyjście | wynik netto |
+|---|---|---|---|
+| a | cel 4R, bez TP1 | nadzorca 10:54, CHoCH H1 | −0,58R (−100 USDT) |
+| b | TP1 na 2R, reszta do 7R | nadzorca 10:54, CHoCH H1 | +0,67R (+117 USDT) |
+| b2 | TP1 na 2R, stop za szczytem H1 | stop 44 644 o 01:02 | +1,05R (+183 USDT) |
+| c | TP1 na 1R, stop za szczytem H1 | stop 44 644 o 01:02 | +0,55R (+91 USDT) |
+| d | pominął (do przeciwnej strefy tylko 0,2R) | – | 0 |
+
+**Czego to uczy** (jedno wejście, to tylko opis)
+- +2,41R na ekranie to jeszcze nie zysk. a nic nie zabezpieczył i skończył na minusie.
+- TP1 na 2R ze stopem za szczytem H1 (b2) wypadł najlepiej. TP1 na 1R (c) wziął połowę z tego.
+- Nadzorca zareagował ok. 9 godzin po świecy z CHoCH. Wyjście od razu (ok. 45 026) dałoby ok. −0,20R w a i +0,86R w b.
+- Seria 4 świec z deltą przeciw pozycji (16.12 16:30–17:15) przyszła tuż przed dołkiem. Poprzednie takie serie (13.12, 14.12) były fałszywymi alarmami, więc to nadal nie jest reguła.
+
+**Co można sprawdzić (jedna hipoteza)**
+- Hipoteza: dla a i b automatyczne wyjście na zamknięciu pierwszej świecy H1 za ostatnim potwierdzonym szczytem (short) albo dołkiem (long) H1 (fraktal w = 2) poprawia wynik netto.
+- Uzasadnienie: procedura v2.0 to przewiduje, a dziś zależy to od tego, kiedy zajrzy nadzorca.
+- Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH, a i b z regułą i bez, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu.
+
+**Do sprawdzenia w niedzielę 20.12: co by było bez interwencji**
+- Od 17.12 10:54 przez 48 h: co padło pierwsze, stop 45 896 czy cel (a: 40 895; b: 37 895).
+- Wynik netto przy stopie: a ok. −1,07R, b ok. +0,43R. Przy celu: a ok. +3,93R, b ok. +4,43R.
+
+**Pewność:** N = 2 zamknięte wejścia w a i b, N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-17: short 17.12 09:00, wspólny dla b2 i c
+
+**Co się stało**
+- Cena ledwo dotknęła tego samego oporu (knot 45 324, trzy dolary w strefie), dała CHoCH M15 w dół z wolumenem 2,24× średniej. b2 i c weszły w short po 44 858, stop 45 370 (1,14%), ocena B.
+- Zysk doszedł tylko do +0,14R. O 10:30 duża świeca (2725 BTC) wybiła do 45 675 i o 10:31 padł stop.
+- Wynik: b2 −1,16R (−233 USDT, konto 1109), c −1,16R (−209 USDT, konto 993). a i b siedziały jeszcze w poprzednim shorcie, d pominął (brak strefy docelowej).
+
+**Czego to uczy** (jedno wejście, to tylko opis)
+- EMA50 H4 mówiła „spadki”, ale struktura H1 od siedmiu godzin mówiła „wzrosty” (CHoCH w świecy 01:00). Bot patrzy tylko na EMA50 H4.
+- Stop 45 370 stał tuż nad szczytem z 01:00 (45 368), więc zebrało go pierwsze nowe maksimum.
+- Delta była przeciw pozycji w dwóch świecach tuż przed stopem (−29%, −28%). Za mało, żeby na tym coś opierać.
+
+**Co można sprawdzić (jedna hipoteza)**
+- Hipoteza: pomijanie wejść CHoCH M15 przeciw ostatniemu przełamaniu struktury H1 (short po wzrostowym CHoCH H1, long po spadkowym) poprawia wynik netto.
+- Uzasadnienie: Wąż v2.0 każe nie grać przeciw strukturze wyższego interwału.
+- Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH, podział na zgodne i przeciwne ostatniemu zamknięciu H1 za potwierdzonym fraktalem (w = 2), to samo prowadzenie, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu.
+
+**Pewność:** N = 1 (dwa boty to to samo wejście), N < 20. Nic to nie mówi o skuteczności.
