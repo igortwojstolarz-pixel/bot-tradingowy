@@ -68,7 +68,7 @@ class Hub:
             self._save('status.json', dict(updated=now, pending=self.pending, zones_to_compute=len(todo), h1=len(self.h1), m15=len(self.m15), absorb=len(self.ab),
                                            last_h1=self.h1[-1][0] if self.h1 else None, last_m15=self.m15[-1][0] if self.m15 else None, source='hft+rest' if self.hft else 'rest'))
     def signals(self, cfg, now):
-        key = (cfg['entry'], cfg['thr'], cfg['group'], tuple(cfg['tfset']), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], int(self.m15[-1][0]) if self.m15 else 0)
+        key = (cfg['entry'], cfg.get('mode'), cfg['thr'], cfg['group'], tuple(cfg['tfset']), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], int(self.m15[-1][0]) if self.m15 else 0)
         with self.lock:
             if key in self.sig_cache: return self.sig_cache[key]
             s1, s4, m = self.arrays(); t_start = int(m['t'][0])
@@ -76,7 +76,7 @@ class Hub:
                 r = self.ab.get(f'{k}:{t0}'); return tuple(r) if r else None
             ev = [e for e in E.build_marks(s1, 1, absorb, cfg['thr'], cfg['group']) + E.build_marks(s4, 4, absorb, cfg['thr'], cfg['group']) if e[0] >= t_start]
             nxt = self.feed.forming_open('15m', now)
-            if cfg['entry'] == 'touch': out = TOUCH.touch_triggers(m, ev, E.trend_fn_from_h1(s1), cfg['buf'], cfg['rmin'], cfg['rmax'], next_open=nxt, life=cfg['zone_life_days'] * 96, tfset=tuple(cfg['tfset']))
+            if cfg['entry'] == 'touch': out = TOUCH.touch_triggers(m, ev, E.trend_fn_from_h1(s1), cfg['buf'], cfg['rmin'], cfg['rmax'], next_open=nxt, life=cfg['zone_life_days'] * 96, tfset=tuple(cfg['tfset']), every=(cfg.get('mode') == 'flip'))
             else: out = E.triggers(m, ev, E.trend_fn_from_h1(s1), cfg['buf'], cfg['stop_mode'], cfg['rmin'], cfg['rmax'], next_open=nxt, life=cfg['zone_life_days'] * 96, tfset=tuple(cfg['tfset']))
             self.sig_cache[key] = (out, len(ev)); return self.sig_cache[key]
 
@@ -185,12 +185,14 @@ class Bot:
             w = csv.DictWriter(f, fieldnames=list(t)); 
             if new: w.writeheader()
             w.writerow(t)
-        self.log('zamknięta', **t); st['position'] = None
+        self.log('zamknięta', **t); st['position'] = None; st['last_exit_t'] = int(pos['exit_t'])
+        st['flip'] = dict(d=-pos['d'], px=pos['tp2_px'], t=int(pos['exit_t'])) if (c.get('mode') == 'flip' and pos['kind'] == 'tp2') else None       # góra-dół: dojście do celu = zaproszenie do pozycji w drugą stronę na tej samej strefie
         PM.report(os.path.join(self.dir, 'postmortem.csv'), os.path.join(self.dir, 'lessons_auto.md'))
     # ---------------------------------------------------------------- wejście
     def _enter(self, st, now):
         c = self.cfg
         if st['position'] and not st['position']['closed']: return
+        if int(st.get('epoch', 1)) != int(c['epoch']): return          # epoka czeka na reset konta (stara pozycja właśnie się zamknęła): bez nowych wejść, żeby reset nie odkładał się w nieskończoność
         if now < st['paused_until']: return
         if c['require_warm'] and self.hub.pending: 
             if not st.get('warm_logged'): self.log('rozgrzewka', do_policzenia=self.hub.pending, info='wejścia wstrzymane do czasu policzenia absorpcji świec z okna stref'); st['warm_logged'] = True
@@ -205,6 +207,11 @@ class Bot:
         st['last_trig_t'] = max(x['t'] for x in new); seen = set()
         for x in new:
             lag = (now - x['t']) / 60000; key = (x['t'], x['d'])
+            if c.get('mode') == 'flip':          # góra-dół: wchodzimy na PIERWSZYM dotknięciu strefy albo odwracamy pozycję na strefie, do której właśnie dotarł cel; po stopie czekamy na NOWE dotknięcie
+                if x['t'] < st.get('last_exit_t', 0):
+                    if key not in seen: self.log('pominięte_sprzed_wyjścia', t=iso(x['t']), kierunek=x['d'], powod='dotknięcie strefy było przed zamknięciem poprzedniej pozycji')
+                    seen.add(key); continue
+                if not E.is_flip(st.get('flip'), x) and x['nt'] > 1: seen.add(key); continue          # kolejne dotknięcia tej samej strefy (poza odwróceniem) nie są sygnałem
             if c['trend'] and not x['trend']:
                 if key not in seen: self.log('pominięte_trend', t=iso(x['t']), kierunek=x['d'], powod='przeciw trendowi EMA50 H4')
                 seen.add(key); continue
@@ -216,9 +223,9 @@ class Bot:
                 seen.add(key); continue
             try: funding = self.hub.feed.funding_rate()
             except Exception: funding = None
-            pos = E.new_position(c, x, st['equity'], funding); st['position'] = pos
+            pos = E.new_position(c, x, st['equity'], funding); st['position'] = pos; flipped = E.is_flip(st.get('flip'), x); st['flip'] = None
             self.log('wejście', kierunek='long' if x['d'] > 0 else 'short', cena=round(x['entry'], 2), stop=round(x['stop'], 2), ryzyko_pct=round(x['risk'] * 100, 2), tp1=pos['tp1_px'], tp2=round(pos['tp2_px'], 2),
-                     dzwignia=pos['lev'], depozyt=round(pos['margin'], 2), ryzyko_usdt=round(pos['risk_usdt'], 2), ocena=pos['grade'], interwal=x['tf'], spoznienie_min=round(lag, 1), absorpcja=round(x['ab']), vrat=round(x['vrat'], 2), room=round(x['room'], 1))
+                     dzwignia=pos['lev'], depozyt=round(pos['margin'], 2), ryzyko_usdt=round(pos['risk_usdt'], 2), ocena=pos['grade'], interwal=x['tf'], odwrócenie=bool(flipped), spoznienie_min=round(lag, 1), absorpcja=round(x['ab']), vrat=round(x['vrat'], 2), room=round(x['room'], 1))
             break
     # ---------------------------------------------------------------- tryb "odbicia": każde dotknięcie jako osobna transakcja (odbicia.py)
     def _odbicia(self, st, now):
