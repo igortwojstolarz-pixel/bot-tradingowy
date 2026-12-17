@@ -203,3 +203,23 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - Jak sprawdzić: replay na 751 dotknięciach, próg ustalony przed testem: świeca dotykająca ma `body` ≤ −0,6 i `rngatr` ≥ 1,2 → pomiń. Ten sam stop i cel 4R, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu.
 
 **Pewność:** N = 2 w epoce 2 bota e, N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-17: bot e, long od dotknięcia strefy (16:15 → 23:33 UTC)
+
+**Co się stało**
+- Świeca H1 15:00 spadła do 45 050 i wróciła. Jej dolny knot od razu stał się strefą popytu (dołek 45 050). Po zamknięciu świecy cena wróciła do strefy.
+- O 16:15 bot kupił po 45 508,5. Stop 45 004,95 (1,11%), cel 47 522,7 (4R), ocena C, miejsce do przeciwnej strefy 2,9R.
+- Tym razem cena poszła w górę: +1,87R (szczyt 46 474 o 18:15). Potem 5 godzin w poziomie, a od 22:15 w dół. O 23:30 świeca M15 spadła do 44 500 (wolumen 3768 BTC) i o 23:33 zebrała stop.
+- Wynik: −1,00R brutto, −1,16R netto (−80 USDT, konto 686 → 606). Nadzorca nie ingerował. Po zamknięciu bot e przeszedł do epoki 3 (góra-dół, konto 1000 USDT).
+
+**Czego to uczy** (jedna transakcja, to tylko opis)
+- To pierwsza strata epoki 2, która najpierw była w dużym plusie. Dwie poprzednie kończyły się w 7–11 minut bez ruchu w naszą stronę. Ta miała 7 godzin na wyjście i go nie zrobiła, bo stały cel 4R nie zakłada częściowego zysku, a stop się nie rusza.
+- Wszystkie trzy straty epoki 2 to wejścia w strefę o wieku 0–0,25 h (opis, N 3). Próg silnej świecy przeciw pozycji (z wpisu 17.12) spełniła tylko jedna z trzech (dziś świeca dotykająca była spokojna).
+- Dane doradcze (delta) od 18:15 w większości przeciw pozycji, ale to dane doradcze, bez testu na historii.
+
+**Co można sprawdzić (jedna hipoteza)**
+- Hipoteza: dla wejść od dotknięcia zamknięcie 50% pozycji na 1R (stop reszty bez zmiany) poprawia wynik netto w R względem stałego celu 4R bez częściowego wyjścia.
+- Uzasadnienie: procedura Węża v2.0 (pkt 8) każe zamknąć połowę na pierwszym poziomie, a e w epoce 2 tego nie robił. Ta transakcja miała 1,87R w ręku, a skończyła na −1R.
+- Jak sprawdzić: `replay.py` na 751 dotknięciach, warianty: cel 4R bez TP1 (B01) i TP1 1R 50% + cel 4R, ten sam stop, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu. Przy okazji sprawdzić ten sam dodatek do trybu góra-dół (F10).
+
+**Pewność:** N = 3 w epoce 2 bota e (wszystkie straty), w epoce 3 N = 0, N < 20. Nic to nie mówi o skuteczności.
