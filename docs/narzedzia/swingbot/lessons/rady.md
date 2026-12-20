@@ -223,3 +223,33 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - Jak sprawdzić: `replay.py` na 751 dotknięciach, warianty: cel 4R bez TP1 (B01) i TP1 1R 50% + cel 4R, ten sam stop, koszty 0,18%, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu. Przy okazji sprawdzić ten sam dodatek do trybu góra-dół (F10).
 
 **Pewność:** N = 3 w epoce 2 bota e (wszystkie straty), w epoce 3 N = 0, N < 20. Nic to nie mówi o skuteczności.
+
+## 2026-12-20: long 19.12 21:15, wspólny dla a, b, b2, c, d (stop 02:49 UTC)
+
+**Co się stało**
+- Świeca H1 17:00 zrobiła sweep w dół (dołek 46 554, zamknięcie 46 823, wolumen 2,22× średniej z 20 świec). Jej dolny knot stał się strefą popytu 46 554–46 823.
+- Trzy godziny później, o 21:15, po CHoCH M15 (wolumen 2,17× średniej) pięć botów kupiło po 47 193,1. Stop 46 619,33 (1R = 573,8 USD = 1,22%), ocena B (a, b, b2, c) albo C (d), cel a 49 488, d 48 412.
+- Cena doszła najwyżej do +0,18R (ok. 47 296). Potem zsuwała się: 00:00 H1 zeszło do 46 781 (MAE 0,72R), 02:15 M15 do 46 659 (0,93R). O 02:49 knot sięgnął stopu (ok. 46 595 według MAE bota e) i cena wróciła na ok. 46 706. Dalszy brzeg strefy (46 554) się utrzymał.
+- Wynik: −1,00R brutto, −1,16R netto we wszystkich pięciu. Nadzorca nie ingerował (nie było czego: CHoCH H1 przeciw pozycji ani nieudanego wybicia).
+
+| bot | prowadzenie | wynik netto | USDT | konto | suma R netto od startu (opis) |
+|---|---|---|---|---|---|
+| a | cel 4R, bez TP1 | −1,16R | −180,68 | 861,05 | −0,33R (N 3) |
+| b | TP1 2R, reszta do 7R | −1,16R | −221,44 | 1055,29 | +1,11R (N 3) |
+| b2 | jak b, stop za swingiem H1 po TP1 | −1,16R | −192,38 | 916,80 | +0,33R (N 4) |
+| c | TP1 1R + trailing | −1,16R | −172,15 | 820,42 | −0,67R (N 4) |
+| d | cel w przeciwnej strefie | −1,16R | −115,63 | 884,37 | −1,16R (N 1) |
+
+**Czego to uczy** (jedno wspólne wejście, to tylko opis)
+- Przy MFE 0,18R żaden TP1 nie był w zasięgu (1R, 2R), więc wszystkie warianty prowadzenia wyszły tak samo. Różnica w USDT to tylko ocena (d: C, 10% konta) i saldo.
+- Stop stał 0,1% pod dołkiem od dotknięcia (46 666, świeca H1 18:00), czyli w środku strefy, 65 USD nad jej dolnym brzegiem. Knot ok. 25 USD pod stopem go zebrał, strefa jako całość wytrzymała. Wąż v2.0 (pkt 7) liczy stop od najniższego knota (46 554) z buforem 0,5–1,5%, czyli ok. 46 321–45 856 (1,85–2,83% od wejścia). Przy takim stopie MAE byłoby ok. 0,45–0,69R, a pozycja jeszcze by żyła; dalszy los nieznany. Przy większej odległości stopu mniejsza pozycja i dźwignia (a nie większa strata).
+- To druga strata z pełnym stopem 0,1% za swingiem po 17.12 10:31 (b2, c). Wtedy wybicie poszło 0,7% za stop, dziś tylko 0,05%.
+- Dane doradcze: delta przeciw pozycji w ostatnich 5 kwadransach z rzędu przed stopem, OI rosło przy spadku ceny (+221 BTC), funding +0,01%. Po fakcie trafne, ale serie 4–5 kwadransów z 13.12 i 14.12 były fałszywym alarmem, a reguła nie ma testu na historii.
+- Opis bota e (epoka 3, nie jest nadzorowany): od 19.12 18:16 trzyma long po 46 703,4 ze stopem 46 088,46 (dalszy brzeg strefy −1%). Ten sam knot go nie ruszył (MAE 0,18R), cena jest przy wejściu. Wejścia są inne (pierwsze dotknięcie vs CHoCH po 3 h), więc to nie porównanie wariantów.
+
+**Co można sprawdzić (jedna hipoteza, zapisana przed testem)**
+- Hipoteza: dla botów z wejściem CHoCH stop za dalszym brzegiem strefy (z knotem sweep) z buforem 0,5 / 1,0 / 1,5% daje lepszą średnią R netto niż stop 0,1% pod dołkiem od dotknięcia.
+- Uzasadnienie: Wąż v2.0 pkt 7 (stop za ostatnim wyraźnym dołkiem/szczytem + 0,5–1,5%, nigdy tuż pod poziomem). Dwie ostatnie straty ze stopem początkowym (17.12 10:31 b2/c i dziś pięć botów) miały stop 0,1% za swingiem, w obrębie strefy.
+- Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH (warianty a i b2), stop obecny vs trzy bufory za dalszym brzegiem strefy, dwa warianty celu (4R liczone od nowego stopu oraz ta sama cena celu co dziś), koszty 0,18% (przy szerszym stopie koszt w R jest mniejszy), wejścia z nowym stopem ponad limit ryzyka bota policzyć osobno, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu połowach. Zbiega się z testem B01–B15 dla e (bufor 0,1–1,5%), ale tam chodzi o 751 dotknięć, a tu o 560 wyzwoleń CHoCH.
+
+**Pewność:** N = 1 wspólne wejście (pięć botów to to samo), N < 20. Nic to nie mówi o skuteczności żadnego wariantu ani o buforze stopu.
