@@ -289,3 +289,48 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH (warianty a i b2) oraz 751 dotknięciach (e): dla każdego wejścia największy wychył ceny pod dalszy brzeg strefy (long) albo nad niego (short) w ciągu 24 h w procentach; rozkład (mediana, percentyle 70 / 80 / 90); wynik netto w R dla stopu na tych percentylach wobec stałych buforów 0,1 / 0,5 / 1,0 / 1,5%; koszty 0,18%, mniejsza pozycja przy szerszym stopie liczona w R; osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu. Zbiega się z hipotezami z 20.12 (bufor stopu) i z testem B01–B15 dla e.
 
 **Pewność:** N = 1 wspólne wejście (pięć botów to to samo), bot e w epoce 3 N = 2; N < 20. Nic to nie mówi o skuteczności żadnego wariantu ani bufora stopu.
+
+## 2026-12-20 (niedziela): przegląd tygodniowy, stan na 18:51 UTC
+
+**Co się stało** (od przeglądu z 13.12)
+- Zamknięte transakcje botów (suma R netto, wszystkie pozycje od startu): a 4 (−1,55R), b 4 (+1,39R), b2 5 (+0,60R), c 5 (−0,90R), d 2 (−2,38R, wchodzi dopiero od 19.12), e w epoce 3 po 2 transakcjach (−1,18R). Konta: a 755, b 1084, b2 942, c 802, d 776, e 960 USDT.
+- Dwie ostatnie wspólne transakcje (19.12 21:15 i 20.12 06:15) skończyły się stopem; opis w dwóch wpisach z 20.12.
+- Teraz otwarta jest tylko pozycja bota e: long od 20.12 15:15 po 46 265,6 (stop 45 393,9, cel 47 053,9, ocena C). Cena 46 745, czyli ok. +0,55R, MFE 0,83R. Tryb góra-dół jest w main, nadzorca w tej pozycji nie ingeruje.
+
+**Sprawdzenie obiecane na dziś: co by było bez interwencji nadzorcy** (świece M15 z `_shared/m15.json`, 48 h po zamknięciu; stopy b2/c liczone jako stałe 48 258, bez dalszego przesuwania za swingami H1)
+
+| zamknięcie | bot | wynik z interwencją | bez interwencji w 48 h | różnica |
+|---|---|---|---|---|
+| short z 13.12, wyjście 14.12 03:02 | a | +1,41R | cel 46 689,6 o 14.12 11:30: +3,78R | −2,37R |
+| | b | +1,60R | cel 45 485 o 14.12 22:45: +4,28R | −2,68R |
+| | b2 | +1,60R | cel 45 485 o 14.12 22:45: +4,28R | −2,68R |
+| | c | +1,10R | stop 48 258 ani cel 40 266 nie padły; dołek 43 644,6 (15.12 06:45), ok. 11,6R poniżej wejścia; wynik nierozstrzygnięty | brak |
+| short z 15.12, wyjście 17.12 10:54 | a | −0,58R | stop 45 896 o 17.12 12:30: ok. −1,07R | +0,49R |
+| | b | +0,67R | stop 45 896 po TP1 o 17.12 12:30: ok. +0,43R | +0,24R |
+
+- Najwyższy szczyt w 48 h po pierwszym zamknięciu to 47 665 (stop 48 697 daleko), po drugim 47 458 (cel 40 895 i 37 895 nie padły).
+- Saldo dwóch interwencji: a −1,88R, b −2,44R (b2 −2,68R, tylko pierwsza). Jedna interwencja kosztowała dużo, druga trochę zaoszczędziła. Sama liczba przypadków (2) nie pozwala na wniosek o regule „nieudane wybicie / CHoCH H1”.
+- Dodatkowo bot e, long z 14.12 09:15 (stop 46 737,6): szerszy stop 0,5% (46 550) padł 14.12 16:45, cel 48 412 w ciągu 48 h nie padł (szczyt 47 277,6). Szerszy stop by tu nie pomógł; to potwierdza wpis z 14.12.
+
+**Zestawienie `btc_odbicia`** (zamknięte 523 dotknięcia; 3 otwarte pominięte; czysty przypadek przy stopie 1R to ok. 50% / 33% / 25%)
+
+| dotknięcie | N historia / na żywo | 1R / 2R / 3R, historia | 1R / 2R / 3R, na żywo | śr. R netto, historia / na żywo |
+|---|---|---|---|---|
+| 1 | 254 / 16 | 42% / 19% / 12% | 50% / 38% / 19% | −0,60 / −0,25 |
+| 2 | 65 / 10 | 54% / 29% / 25% | 50% / 20% / 10% | −0,23 / −0,53 |
+| 3 | 48 / 6 | 54% / 29% / 23% | 33% / 17% / 17% | −0,24 / −0,53 |
+| 4+ | 115 / 9 | 61% / 36% / 18% | 11% / 11% / 11% | −0,15 / −0,83 |
+| razem | 482 / 41 | 49% / 25% / 16% | 39% / 24% / 15% | −0,41 / −0,49 |
+
+**Czego to uczy** (tylko opis)
+- W danych historycznych pierwsze dotknięcie strefy odbija się najsłabiej (42% do 1R, −0,60R), kolejne dotknięcia lepiej (53–61% do 1R, −0,15 do −0,27R). Różnica ok. 10 punktów procentowych przy N 254 wobec 75 i więcej to mniej niż dwa błędy standardowe.
+- Na żywo (N 41, w grupach 6–16) jest odwrotnie: pierwsze dotknięcie najlepsze, 4+ najgorsze. Przy tak małych grupach to szum, nie przeciwny dowód.
+- Wszystkie grupy mają ujemną średnią R netto. Przy stopach ok. 1% koszt 0,18% to ok. 0,2R na transakcję, więc sam koszt tłumaczy sporą część minusa.
+- Bot e (wejście na pierwszym dotknięciu) gra więc dokładnie w tej grupie, która w historii wychodzi najgorzej. Opis, nie wniosek.
+
+**Co można sprawdzić (jedna hipoteza, zapisana przed testem)**
+- Hipoteza: wejście w strefę dopiero od drugiego dotknięcia (po tym, jak pierwsze dotknięcie dało odbicie co najmniej 1R) daje lepszą średnią R netto niż wejście na pierwszym dotknięciu.
+- Uzasadnienie: w `odbicia.csv` pierwsze dotknięcie ma 42% do 1R, drugie i kolejne 53–61%; strefa, która już raz zatrzymała cenę, ma dowód, że ktoś jej broni (odwrotność wpisu z 16.12 o świeżej strefie).
+- Jak sprawdzić: `replay.py` na 751 dotknięciach, podział na numer dotknięcia 1 oraz 2 i więcej, ten sam stop (bufor 1,0%) i cel (przeciwna strefa oraz stały 4R), koszty 0,18%, mniejsza liczba wejść liczona w R na kwartał; osobno obie połowy roku. Uwzględnić, że w drugiej grupie część dotknięć zdarza się w trendzie ciągłym przez strefę (wtedy stop pada częściej). Brać pod uwagę tylko, jeśli lepiej w obu połowach.
+
+**Pewność:** N = 523 zamknięte dotknięcia w `btc_odbicia`, ale na żywo tylko 41 (w grupach 6–16); N < 20 w każdej grupie na żywo. Dwie interwencje nadzorcy to N = 2. Transakcje botów: a/b/b2/c po 4–5 wspólnych wejść, d 2, e w epoce 3 2. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu.
