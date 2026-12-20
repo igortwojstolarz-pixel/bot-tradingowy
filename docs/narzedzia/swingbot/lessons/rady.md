@@ -253,3 +253,39 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH (warianty a i b2), stop obecny vs trzy bufory za dalszym brzegiem strefy, dwa warianty celu (4R liczone od nowego stopu oraz ta sama cena celu co dziś), koszty 0,18% (przy szerszym stopie koszt w R jest mniejszy), wejścia z nowym stopem ponad limit ryzyka bota policzyć osobno, osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu połowach. Zbiega się z testem B01–B15 dla e (bufor 0,1–1,5%), ale tam chodzi o 751 dotknięć, a tu o 560 wyzwoleń CHoCH.
 
 **Pewność:** N = 1 wspólne wejście (pięć botów to to samo), N < 20. Nic to nie mówi o skuteczności żadnego wariantu ani o buforze stopu.
+
+## 2026-12-20: long 20.12 06:15, wspólny dla a, b, b2, c, d (stop 14:01 UTC, zrzut M15)
+
+**Co się stało**
+- Świeca H1 03:00 zeszła do 46 120,1 i zamknęła się na 46 482,5. Jej dolny knot stał się strefą popytu 46 120,1–46 482,5 (absorpcja 1627 BTC). Po dwóch godzinach (8 świec M15) przyszedł CHoCH M15 z silną świecą (wolumen 1,82× średniej z 20 świec).
+- O 06:15 pięć botów kupiło po 46 594,0. Stop 46 213,74 (1R = 380,26 USD = 0,82%), czyli 0,1% pod dołkiem H1 05:00 (46 260), w obrębie strefy. Ocena C, 50×. Cele: a 48 115 (4R), d 48 412 (przeciwna strefa), b i b2 TP1 2R 47 354,5 i dalej do 7R, c TP1 1R 46 974,3 i trailing.
+- Przez 7 godzin cena stała w przedziale ok. 46 230–46 650. Najniżej była w świecy H1 10:00 (46 227,7): 0,96R pod wejściem, do stopu zostało ok. 14 USD.
+- O 13:00 świeca H1 poszła w górę o 2,0% (szczyt 47 422,3, wolumen 5 703 BTC, MFE 2,18R). O 13:10 TP1 wzięli b, b2 (2R) i c (1R).
+- O 14:00 świeca M15 spadła z 47 059,9 do 45 852,4 (−2,6%, ok. 4,6 tys. BTC) i zamknęła się na 46 491,0. O 14:01 padły stopy wszystkich pięciu botów (i bota e, patrz niżej).
+- Nadzorca nie ingerował: wcześniejsze wyjście wg Węża pkt 8 wymaga zamkniętej świecy H1 z CHoCH przeciw pozycji albo nieudanego wybicia, a żadna zamknięta świeca H1 od 06:15 nie zamknęła się pod poprzednim dołkiem (10:00: 46 362 nad dołkiem 09:00 46 314,8).
+
+| bot | prowadzenie | wynik netto | USDT | konto | suma R netto od startu (opis) |
+|---|---|---|---|---|---|
+| a | cel 4R, bez TP1 | −1,23R | −105,78 | 755,27 | −1,55R (N 4) |
+| b | TP1 2R, reszta do 7R, stop zostaje | +0,27R | +28,65 | 1083,94 | +1,39R (N 4) |
+| b2 | jak b, stop za swingiem H1 po TP1 | +0,27R | +24,89 | 941,68 | +0,60R (N 5) |
+| c | TP1 1R + trailing | −0,23R | −18,75 | 801,67 | −0,90R (N 5) |
+| d | cel w przeciwnej strefie | −1,23R | −108,65 | 775,73 | −2,39R (N 2) |
+
+(N różni się, bo nie wszystkie boty miały każde wejście: a i b były 17.12 09:00 jeszcze w pozycji, d pomija wejścia bez strefy docelowej.)
+
+**Czego to uczy** (jedno wspólne wejście, to tylko opis)
+- Ten sam przebieg dał trzy różne wyniki wyłącznie przez prowadzenie: a i d −1,23R, c −0,23R, b i b2 +0,27R. TP1 na 2R dał 1,50R więcej niż brak TP1, TP1 na 1R dał 1,00R więcej. Przy MFE 2,18R oba TP1 były w zasięgu, przy poprzednim wspólnym wejściu (19.12, MFE 0,18R) żaden.
+- Koszty to 0,23R na transakcję przy stopie 0,82% (0,18% ÷ 0,82%). Przy ciasnym stopie koszt w R jest większy, a TP1 w c zjadły właśnie koszty (brutto 0,00R, netto −0,23R).
+- Po TP1 stopy reszty nie ruszyły (b: z konfiguracji, b2 i c: w dzienniku brak zdarzenia stop_przesuniety). Reszta wróciła do −1R, zgodnie z regułami.
+- To trzecia strata z rzędu ze stopem 0,1% pod dołkiem w obrębie strefy (17.12 10:31, 19.12 21:15, 20.12 14:01). Tym razem stop zebrał zrzut 2,6% w jednej świecy, który wyszedł 0,58% pod dolny brzeg strefy (45 852,4 wobec 46 120,1), a po nim cena wróciła nad strefę (zamknięcie świecy 46 491,0).
+- Ten sam zrzut zebrał stop bota e (long od 19.12 18:15, stop 1% pod dalszym brzegiem strefy 46 554 = 46 088,46; dołek zrzutu leży 1,51% pod tym brzegiem). Bufor 1% nie pomógł, bufor 1,5% (45 855,7) też by padł o ok. 3 USD.
+- Dane doradcze: delta przeciw pozycji w 11 z 32 kwadransów, najdłużej 3 z rzędu; przed zrzutem tylko −12,5% i −5,1%; OI 35 952 → 34 792 (−1 172 BTC w ostatnim kwadransie, na zrzucie); funding +0,0055–0,010%. Ostrzeżenia przed zrzutem nie było. Dane doradcze nie mają testu na historii.
+- Bot e (epoka 3, nie jest nadzorowany): po stopie wszedł o 14:15 w short na świeżej strefie podaży 47 053,9–47 422,3, już po zrzucie, z celem 0,03R od wejścia i stopem 2,96%. Cel padł po minucie (−0,03R). Odwrócenie w long po tym celu nie weszło; opis i przypuszczenie o przyczynie w `lessons/btc_touch_e.md`.
+
+**Co można sprawdzić (jedna hipoteza, zapisana przed testem)**
+- Hipoteza: bufor stopu za dalszym brzegiem strefy powinien wynikać z rozkładu knotów pod strefę (np. 80. percentyl), a nie z okrągłej liczby (0,1 / 0,5 / 1,0 / 1,5%). Dziś knot sięgnął 0,58% pod dalszy brzeg strefy a–d (bufor 0,5% by nie wystarczył, 1,0% i 1,5% tak) i 1,51% pod brzeg strefy e (ani 1,0%, ani 1,5% nie wystarczyło).
+- Uzasadnienie: Wąż v2.0 pkt 7 (stop za najwyraźniejszym dołkiem + 0,5–1,5%); dwa punkty (0,58% i 1,51%) to opis, nie rozkład, a wybór bufora na ich podstawie byłby dopasowaniem do jednego zdarzenia.
+- Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH (warianty a i b2) oraz 751 dotknięciach (e): dla każdego wejścia największy wychył ceny pod dalszy brzeg strefy (long) albo nad niego (short) w ciągu 24 h w procentach; rozkład (mediana, percentyle 70 / 80 / 90); wynik netto w R dla stopu na tych percentylach wobec stałych buforów 0,1 / 0,5 / 1,0 / 1,5%; koszty 0,18%, mniejsza pozycja przy szerszym stopie liczona w R; osobno obie połowy roku. Brać pod uwagę tylko, jeśli lepiej w obu. Zbiega się z hipotezami z 20.12 (bufor stopu) i z testem B01–B15 dla e.
+
+**Pewność:** N = 1 wspólne wejście (pięć botów to to samo), bot e w epoce 3 N = 2; N < 20. Nic to nie mówi o skuteczności żadnego wariantu ani bufora stopu.
