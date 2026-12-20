@@ -334,3 +334,27 @@ Koszt całej transakcji (0,18%) to tu ok. 0,22R do odjęcia.
 - Jak sprawdzić: `replay.py` na 751 dotknięciach, podział na numer dotknięcia 1 oraz 2 i więcej, ten sam stop (bufor 1,0%) i cel (przeciwna strefa oraz stały 4R), koszty 0,18%, mniejsza liczba wejść liczona w R na kwartał; osobno obie połowy roku. Uwzględnić, że w drugiej grupie część dotknięć zdarza się w trendzie ciągłym przez strefę (wtedy stop pada częściej). Brać pod uwagę tylko, jeśli lepiej w obu połowach.
 
 **Pewność:** N = 523 zamknięte dotknięcia w `btc_odbicia`, ale na żywo tylko 41 (w grupach 6–16); N < 20 w każdej grupie na żywo. Dwie interwencje nadzorcy to N = 2. Transakcje botów: a/b/b2/c po 4–5 wspólnych wejść, d 2, e w epoce 3 2. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu.
+
+## 2026-12-20 (wieczór): przegląd wszystkich botów, propozycje poprawek i sprostowanie do wpisu z niedzieli
+
+Na prośbę użytkownika. Nic nie zmieniono w konfiguracjach ani poleceniach; wszystko poniżej to hipotezy do testu. O zmianach decyduje użytkownik.
+
+**Co sprawdzono (eksploracja, nie test)**
+- 398 dotknięć z `btc_odbicia/odbicia.csv` w oknie M15 z `_shared/m15.json` (19.10–20.12.2026), wejście wg pliku, stop za dalszym brzegiem strefy + bufor, koszt 0,18% (w R = 0,0018 ÷ odległość stopu), trzy cele 1R / 2R / 3R po 1/3, przy świecy ze stopem i celem naraz liczony stop. Limit stopu 5%.
+- Wspólna próba, bufor 0,1%: brutto −0,09R, koszt 0,24R, netto −0,32R. Bufor 1,0%: brutto −0,12R, koszt 0,10R, netto −0,22R. Cała poprawka przy szerszym stopie to mniejszy koszt w R; selekcja wejść nie wyszła lepsza.
+- Bufor 1,0% był lepszy od 0,1% w obu połowach okna (cel 4R: −0,33 wobec −0,48R; cel 2R: −0,22 wobec −0,29R; trzy cele: −0,22 wobec −0,31R). Bufory 0,5% i 1,5% nie były spójnie lepsze, 1,5% było gorsze. Żaden wariant nie dał wyniku dodatniego.
+- Ograniczenia: 62 dni jednego, spadkowego rynku (ok. 85 tys. → 46 tys.), dotknięcia nakładają się w czasie, więc nie są niezależnymi próbami, świece M15, kryterium „obie połowy roku” niespełnione (brak rocznych danych do `replay.py`).
+
+**Sprostowanie do wpisu z niedzieli 20.12 (hipoteza o numerze dotknięcia)**
+- W tej samej symulacji przy buforze 1,0% pierwsze dotknięcie (N 166) daje −0,09R, a drugie i kolejne (N 232) −0,31R. Przy buforze 0,1% jest odwrotnie: −0,43R wobec −0,22R. Znak różnicy zależy od bufora, więc hipoteza „wejście dopiero od drugiego dotknięcia” jest słabsza, niż opisano, i nie ma wspierających danych poza historyczną różnicą ok. 10 punktów procentowych (mniej niż dwa błędy standardowe). Zostaje zapisana jako hipoteza, ale bez priorytetu.
+
+**Propozycje (każda jako hipoteza, kolejność wg priorytetu)**
+1. Błąd odwrócenia w trybie góra-dół (e). Gdy cel pada w tej samej świecy M15, na której bot wszedł, odwrócenie przepada (warunek `czas świecy ≥ czas wyjścia`, ta świeca jest już obsłużona; 20.12 14:15–14:16). Wniosek z lektury kodu, niepotwierdzony. Sprawdzenie: odtworzyć przypadek w `sim_live.py` i porównać z `replay.py`. Poprawka kodu jest w `main`, więc decyzja użytkownika.
+2. Dolny próg odległości do celu (e). Wejście z 20.12 14:15 miało cel 0,08% od wejścia (0,03R) przy kosztach 0,18%, więc strata była pewna (−0,03R). Hipoteza: próg np. ≥ 0,4% ceny albo min. 0,5R poprawia wynik netto. Zmienia zapis „bez minimum” z 17.12, więc decyzja użytkownika. Sprawdzenie: wariant F10 z progami 0 / 0,5 / 1R na 751 dotknięciach, osobno obie połowy roku, brać pod uwagę tylko, jeśli lepiej w obu.
+3. Bufor stopu ok. 1% zamiast 0,1% w a, b, b2, c, d (Wąż v2.0 pkt 7: 0,5–1,5%), uzasadniony kosztem w R, nie ochroną przed knotami (zrzut z 20.12 pobił nawet bufor 1,5%). Sprawdzenie: `replay.py` na 560 wyzwoleniach CHoCH (a i b2) oraz 751 dotknięciach (e), bufory 0,1 / 0,5 / 1,0 / 1,5% i rozkład knotów (percentyle 70 / 80 / 90), koszty 0,18%, osobno brutto i koszt w R, obie połowy roku.
+4. Rozjazd dokumentów i configów. W `feat/skaner-patternow` `configs/btc_touch_e.json` i `SUPERVISOR.md` to nadal epoka 2 (brak epoki 3 z PR #12), a w `commands/` nie ma plików dla d i e. Nadzorca czyta tę gałąź, bot działa z `main`. Sprawdzenie: merge `main` do `feat/skaner-patternow`. Decyzja użytkownika.
+5. Wielkość ryzyka. Ryzyko 10 / 15 / 20% konta na transakcję (ocena C / B / A) sprawia, że saldo w USDT odzwierciedla głównie rozmiar pozycji (a: 755 USDT po 4 transakcjach, trzy straty z rzędu ≈ −35% konta). Do porównań wariantów używać R, nie salda; nie zmieniać zasad procedury.
+
+**Czego nie ruszać:** boty a–d. W historii wejścia CHoCH były dodatnie (b +0,51R przy N 55, b2 +0,33R przy N 80 w replayu), a na żywo mają 4–5 transakcji. Dwie interwencje nadzorcy z 14.12 i 17.12 to N = 2 (patrz wpis z niedzieli).
+
+**Pewność:** symulacja 398 nakładających się dotknięć z 62 dni (N na żywo 41), błąd odwrócenia z lektury kodu bez odtworzenia. N < 20 dla botów a–e na żywo. To opis i hipotezy, nie wnioski o skuteczności.
