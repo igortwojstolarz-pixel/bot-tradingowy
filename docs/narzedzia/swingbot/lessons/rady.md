@@ -358,3 +358,35 @@ Na prośbę użytkownika. Nic nie zmieniono w konfiguracjach ani poleceniach; ws
 **Czego nie ruszać:** boty a–d. W historii wejścia CHoCH były dodatnie (b +0,51R przy N 55, b2 +0,33R przy N 80 w replayu), a na żywo mają 4–5 transakcji. Dwie interwencje nadzorcy z 14.12 i 17.12 to N = 2 (patrz wpis z niedzieli).
 
 **Pewność:** symulacja 398 nakładających się dotknięć z 62 dni (N na żywo 41), błąd odwrócenia z lektury kodu bez odtworzenia. N < 20 dla botów a–e na żywo. To opis i hipotezy, nie wnioski o skuteczności.
+
+## 2026-12-26: long 24.12 22:15, wspólny dla a, b, b2, c (stop b2 i c 03:57 UTC, wyjście nadzorcy a i b 04:53 UTC)
+
+**Co się stało**
+- 24.12 o 22:15 cztery boty kupiły po 48 784,8 przy strefie popytu H1 48 138,6–48 558,3 (absorpcja 1815 BTC; CHoCH M15 po 14 świecach od dotknięcia, wolumen 1,64× średniej z 20 świec). Stop 48 127,42 (1R = 657,38 USD = 1,35%), ocena C, 30×. Bot d pominął wejście: do przeciwnej strefy H4 (49 346,9) było tylko 0,86R, a d wymaga 2R.
+- Po 17 minutach (22:32) c wziął TP1 1R po 49 442,2. 25.12 o 07:52 b i b2 wzięły TP1 2R po 50 099,55. Szczyt 50 666,5 (25.12 ok. 10:39) dał MFE 2,86R. Potem cena oddawała zysk: niższe szczyty H1 (50 666,5 / 50 286,6 / 50 118,4) i dołki 49 084,7–49 250,0.
+- b2 i c przesuwały stop za dołek H1 z buforem 0,5%: 48 910,82, potem (25.12 23:00) 49 003,75. 26.12 o 03:45 świeca M15 spadła z 49 442,4 do 48 833,0 (zamknięcie 48 992,6, 2010 BTC) i o 03:57 stop zamknął b2 i c po 48 890,7.
+- Świeca H1 03:00 zamknęła się na 48 992,6 (wolumen 3373 BTC, 1,47× średniej 24 h), pod dołkami 49 250,0, 49 156,6 i 49 084,7. Od 25.12 03:00 to pierwsze zamknięcie H1 pod którymkolwiek z nich (najniższe wcześniejsze zamknięcie 49 315,8). Po niej świeca 04:00 nie odzyskała żadnego z tych dołków (szczyt 49 041,7). To warunek z Węża pkt 8 (zamknięta H1 z CHoCH przeciw pozycji).
+- O 04:53 nadzorca wydał `close_now` dla a i b (te same pozycje; polecenia w `commands/`). Oba bot wykonał po 48 937,0.
+
+| bot | prowadzenie | wyjście | wynik netto | USDT | konto | suma R netto od startu (opis) |
+|---|---|---|---|---|---|---|
+| a | cel 4R, bez TP1 | nadzorca 04:53 | +0,10R | +7,78 | 763,05 | −1,45R (N 5) |
+| b | TP1 2R, stop początkowy zostaje | TP1 + nadzorca 04:53 | +0,99R | +107,01 | 1190,95 | +2,37R (N 5) |
+| b2 | TP1 2R + stop za dołkiem H1 | stop 03:57 | +0,95R | +89,65 | 1031,33 | +1,56R (N 6) |
+| c | TP1 1R + trailing | stop 03:57 | +0,45R | +36,24 | 837,91 | −0,44R (N 6) |
+| d | cel w przeciwnej strefie | pominięte (0,86R < 2R) | — | — | 775,73 | −2,38R (N 2) |
+
+**Czego to uczy** (jedno wspólne wejście, to tylko opis)
+- Ten sam przebieg dał cztery wyniki wyłącznie przez prowadzenie: a +0,10R, c +0,45R, b2 +0,95R, b +0,99R. a bez TP1 oddał prawie cały ruch (z MFE 2,86R zostało 0,23R brutto), b i b2 zabrały +1,0R z TP1 2R przed zwrotem, c tylko +0,5R z TP1 1R. Drugi raz po 20.12 TP1 2R wyraźnie pomógł; tym razem ruch sięgnął 2,86R, więc 2R było w zasięgu, a przy poprzednim wspólnym wejściu z 19.12 (MFE 0,18R) żadne TP1 nie.
+- Trailing b2 (stop za dołkiem H1 − 0,5%) zamknął resztę 56 minut przed nadzorcą, po 48 890,7 wobec 48 937,0, a wynik wyszedł prawie ten sam (+0,95R wobec +0,99R; różnica dla połowy pozycji ok. 0,04R). Mechaniczny trailing i ręczne wyjście na CHoCH H1 dały tu to samo.
+- To trzecia interwencja nadzorcy (14.12, 17.12, 26.12). Dwie pierwsze kosztowały a łącznie −1,88R (wpis z 20.12). Ocena tej: a i b zamknięte po 48 937,0; sprawdzenie, co by było bez niej (czy cena w 48 h, do 28.12 04:53, doszła do stopu 48 127,4 albo celu a 51 414,3 / b TP2 53 386,4), zostaje na kolejne przeglądy. Dziś nie wnioskuję.
+- Koszt na transakcję 0,13R przy stopie 1,35% (a: brutto 0,23R, netto 0,10R). Stop 0,1% pod dołkiem nie był testowany (MAE a 0,12R).
+- Dane doradcze: delta przeciw pozycji w 64 z 123 kwadransów, najdłużej 6 z rzędu; przed świecą zrzutu −26,9 / −9,8 / −3,6 / +15,2%, na zrzucie −22,4%, więc wyraźnego ostrzeżenia nie było. OI rósł razem z ceną (37 914 → 40 491), na zrzucie spadł do 40 097; funding −0,0102% do +0,0075%. Bez testu na historii to tylko tło.
+- Bot e (epoka 3, nie jest nadzorowany): bez pozycji i bez nowej transakcji od stopu z 25.12 09:42.
+
+**Co można sprawdzić (jedna hipoteza, zapisana przed testem)**
+- Hipoteza: po TP1 reszta pozycji wychodzi lepiej (w R netto) przy wyjściu na zamknięciu H1 pod ostatnim dołkiem strukturalnym (long) albo nad szczytem (short) niż przy stałym stopie początkowym (b), i nie gorzej niż przy trailingu za dołkiem H1 z buforem 0,5% (b2).
+- Uzasadnienie: dziś b z wyjściem na CHoCH H1 (+0,99R) wyszło prawie tak jak b2 z trailingiem (+0,95R); stały stop początkowy dałby b ok. +0,5R brutto (jeśli cena doszłaby do 48 127,4). Jedna transakcja, więc to punkt wyjścia do testu, nie dowód. Zbiega się z hipotezą z 20.12 o buforze stopu.
+- Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH (a i b2), trzy warianty po TP1 2R: stały stop początkowy, trailing 0,5% za dołkiem H1, wyjście na zamknięciu H1 pod ostatnim fraktalnym dołkiem (w = 2); koszty 0,18%; wynik netto w R, osobno obie połowy roku; brać pod uwagę tylko, jeśli lepiej w obu. Uwzględnić, że wyjście na zamknięciu H1 ma opóźnienie (dziś 56 min po stopie trailingu).
+
+**Pewność:** N = 1 wspólne wejście (cztery boty to ta sama pozycja), interwencje nadzorcy N = 3 (ocena tej z 26.12 otwarta do 28.12 04:53), boty a–d po 2–6 transakcji; N < 20. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu.
