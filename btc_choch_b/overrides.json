@@ -1,0 +1,22 @@
+{
+ "actions": [
+  {
+   "id": "2026-12-14-0303-b",
+   "ts": 1797217356664,
+   "type": "close_now",
+   "reason": "Procedura Weza v2.0, nieudane wybicie. Swieca H1 14.12 01:00 UTC zamknela sie pod zakresem (C 47136,2; dolki zakresu 47333-47546). Nastepna swieca H1 02:00 wrocila do zakresu (O 47136,2, L 47107,0, C 47663,8, wolumen 3119 BTC wobec 2898). CHoCH H1 przeciw pozycji nie ma (brak zamkniecia nad 48017,8). To samo polecenie dla a, b, b2, c (wspolne wejscie short 13.12 07:00)."
+  },
+  {
+   "id": "2026-12-17-1053-b",
+   "ts": 1797504825895,
+   "type": "close_now",
+   "reason": "Procedura Weza v2.0, zamknieta swieca H1 z CHoCH przeciw shortowi. Swieca H1 17.12 01:00 UTC (O 44353,1 H 45368,4 L 44284,0 C 45025,5, wolumen 5419 BTC) zamknela sie nad ostatnim nizszym szczytem H1 44422,0 (16.12 12:00, potwierdzony fraktal w=2), po ciagu nizszych szczytow 46156,9 / 45850,3 / 45219,8 / 44422,0. Kolejne zamkniecia H1 02:00-09:00 wszystkie nad 44422 (najnizsze 44756,5), dolki wyzsze niz 42482,4 (44700,2 i 44784,5), a w swiecy M15 10:30 cena wybila do 45675,5 (2725 BTC), nad szczyt 45368,4. Cena ok. 45456, stop 45896,15. Tlo (dane doradcze, nie podstawa): delta przeciw pozycji w 3 ostatnich M15 (-29/-28/-12%), OI 36993 -> 36837, funding +0,0036%. Odrzucona alternatywa: czekac na stop 45896 albo cel. Reakcja spozniona: CHoCH powstal o 02:00 UTC. To samo polecenie dla a i b (wspolna pozycja short 15.12 22:45); b2, c, d nie maja pozycji."
+  },
+  {
+   "id": "2026-12-26-0453-b",
+   "ts": 1798260808718,
+   "type": "close_now",
+   "reason": "Procedura Weza v2.0, zamknieta swieca H1 z CHoCH przeciw longowi. Swieca H1 26.12 03:00 UTC (O 49497,9 H 49594,9 L 48833,0 C 48992,6, wolumen 3373 BTC wobec sredniej 24 h ok. 2288) zamknela sie pod ostatnimi dolkami H1: 49250,0 (25.12 20:00, dolek tuz przed ostatnim szczytem 50286,6), 49156,6 (25.12 03:00) i 49084,7 (25.12 15:00) (fraktale w=2), po ciagu nizszych szczytow 50666,5 (25.12 10:00) / 50286,6 (25.12 22:00) / 50118,4 (M15 26.12 02:30). Nastepna swieca H1 04:00 (stan 04:45: O 48992,6 H 49041,7 L 48706,0, cena 48899) nie odzyskala zadnego z tych dolkow. Wejscie 48784,8, stop 48127,4, pozycja ok. +0,17R, MFE 2,86R. Tlo (dane doradcze, nie podstawa): delta M15 -22,4 / -8,5 / -7,0 / +5,3%, OI 40490 -> 40097, funding -0,0039%. Odrzucona alternatywa: czekac na stop 48127,4 albo cel; odrzucona, bo zamknieta H1 pod strukturalnymi dolkami spelnia warunek reguly. To samo polecenie dla a i b (wspolna pozycja long 24.12 22:15); b2 i c zamknely sie stopem 26.12 03:57, d nie wszedl (pominiete_miejsce)."
+  }
+ ]
+}

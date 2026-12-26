@@ -1,0 +1,5 @@
+{"ts": "2026-12-26 06:24", "bot": "btc_choch_b", "type": "rozgrzewka", "do_policzenia": 82, "info": "wejścia wstrzymane do czasu policzenia absorpcji świec z okna stref"}
+{"ts": "2026-12-26 06:31", "bot": "btc_choch_b", "type": "start", "stref_w_oknie": 171, "wyzwolen_historycznych": 78, "ostatnie": "2026-12-24 22:15"}
+{"ts": "2026-12-26 06:32", "bot": "btc_choch_b", "type": "nadzorca_polecenie_pominiete", "id": "2026-12-14-0303-b", "rodzaj": "close_now", "powod": "polecenie starsze niż 30 minut"}
+{"ts": "2026-12-26 06:32", "bot": "btc_choch_b", "type": "nadzorca_polecenie_pominiete", "id": "2026-12-17-1053-b", "rodzaj": "close_now", "powod": "polecenie starsze niż 30 minut"}
+{"ts": "2026-12-26 06:32", "bot": "btc_choch_b", "type": "nadzorca_polecenie_pominiete", "id": "2026-12-26-0453-b", "rodzaj": "close_now", "powod": "polecenie starsze niż 30 minut"}
