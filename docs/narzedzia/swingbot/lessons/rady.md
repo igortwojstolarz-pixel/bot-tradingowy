@@ -390,3 +390,37 @@ Na prośbę użytkownika. Nic nie zmieniono w konfiguracjach ani poleceniach; ws
 - Jak sprawdzić: `replay.py` na 560 wyzwoleniach CHoCH (a i b2), trzy warianty po TP1 2R: stały stop początkowy, trailing 0,5% za dołkiem H1, wyjście na zamknięciu H1 pod ostatnim fraktalnym dołkiem (w = 2); koszty 0,18%; wynik netto w R, osobno obie połowy roku; brać pod uwagę tylko, jeśli lepiej w obu. Uwzględnić, że wyjście na zamknięciu H1 ma opóźnienie (dziś 56 min po stopie trailingu).
 
 **Pewność:** N = 1 wspólne wejście (cztery boty to ta sama pozycja), interwencje nadzorcy N = 3 (ocena tej z 26.12 otwarta do 28.12 04:53), boty a–d po 2–6 transakcji; N < 20. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu.
+
+## 2026-12-27 (niedziela): przegląd tygodniowy, stan na 18:51 UTC
+
+**Co się stało** (od przeglądu z 20.12)
+- Zamknięte transakcje botów (suma R netto od startu, N): a 5 (−1,45R), b 5 (+2,37R), b2 6 (+1,56R), c 6 (−0,44R), d 2 (−2,38R), e w epoce 3 8 (−0,28R). Konta: a 763, b 1191, b2 1031, c 838, d 776, e 994 USDT.
+- W tym tygodniu jedno wspólne wejście zamknięte (24.12 22:15, wpis z 26.12) i jedno otwarte: long od 27.12 14:45 po 49 900,9 (stop 49 498,65 = 0,81%, ocena A, 50×) w a, b, b2 i c; d bez pozycji. Cena 50 135,2, czyli +0,58R (MFE 1,36R, MAE 0,41R). c wziął TP1 1R o 17:59 po 50 303,15; TP1 2R b i b2 (50 705,4) jeszcze nie padł. Ostatnie zamknięte świece H1 14:00–17:00 mają coraz wyższe dołki (49 548,2 / 49 735,9 / 49 815,0 / 49 834,4); 17:00 zamknęła się na 50 154,7 po knocie do 50 446,2, wewnątrz strefy podaży 49 740,5–50 226,9. Nie ma zamkniętej H1 z CHoCH przeciw longowi ani nieudanego wybicia, więc bez polecenia.
+- Bot e (tryb góra-dół w main, nadzorca nie ingeruje): 6 transakcji zamkniętych od 20.12 (3 cele +4,26R, 3 stopy −3,36R, razem +0,90R netto), ostatnia dziś: short od 09:15, stop 17:59, −1,18R (wiersz w `lessons/btc_touch_e.md`). Teraz bez pozycji, czeka na nowe dotknięcie strefy.
+
+**Sprawdzenie obiecane na dziś: co by było bez interwencji z 26.12 04:53** (a i b, `close_now` po 48 937,0; okno 48 h kończy się 28.12 04:53, więc to stan pośredni, nie rozstrzygnięcie). Świece M15 `_shared/m15.json` do 27.12 18:30: dołek 48 637,7 (26.12 10:00), szczyt 50 446,2 (27.12 17:45). Stop początkowy 48 127,4 nie padł, cel a 51 414,3 i TP2 b 53 386,4 też nie. Wartość z bieżącej ceny 50 135,2 (wejście 48 784,8, 1R = 657,38 USD): bez interwencji pozycja a byłaby otwarta na ok. +2,05R brutto wobec +0,23R brutto przy zamknięciu (różnica ok. +1,8R); b (połowa wzięta na TP1 2R) ok. +2,0R brutto wobec +1,12R (różnica ok. +0,9R). To wycena po bieżącej cenie, nie wynik: cena może jeszcze wrócić do stopu do 28.12 04:53, a po tym czasie pozycja trwałaby dalej. Rozstrzygnięcie w pierwszym przeglądzie po 28.12 04:53.
+
+**Zestawienie `btc_odbicia`** (zamknięte 819 dotknięć: 752 historii z okresu 15.10–14.12 i 67 na żywo od 14.12 20:18; 1 otwarte; czysty przypadek przy stopie 1R to ok. 50% / 33% / 25%)
+
+| dotknięcie | N historia / na żywo | 1R / 2R / 3R, historia | 1R / 2R / 3R, na żywo | śr. R netto, historia / na żywo |
+|---|---|---|---|---|
+| 1 | 514 / 26 | 45% / 28% / 22% | 62% / 38% / 19% | −0,40 / −0,15 |
+| 2 | 67 / 17 | 52% / 28% / 24% | 29% / 12% / 6% | −0,26 / −0,79 |
+| 3 | 50 / 9 | 52% / 28% / 22% | 22% / 11% / 11% | −0,28 / −0,74 |
+| 4+ | 121 / 15 | 59% / 34% / 17% | 7% / 7% / 7% | −0,20 / −0,98 |
+| razem | 752 / 67 | 48% / 29% / 21% | 36% / 21% / 12% | −0,35 / −0,58 |
+
+Uwaga: liczba zamkniętych wierszy historii wzrosła od 20.12 z 482 do 752 (plik został uzupełniony; przyczyny nie sprawdzałem), więc liczb z wpisu z 20.12 nie porównuję wprost.
+
+**Czego to uczy** (tylko opis)
+- Wynik na żywo wygląda odwrotnie niż w historii: 1. dotknięcie 62% do 1R (N 26), kolejne tylko 20% (8 z 41) i średnio −0,85R netto (3 cele, 38 stopów). W historii różnica jest odwrotna i mała: 45% (N 514) wobec 55% (N 238) do 1R.
+- Dotknięcia nie są niezależne. Gdy jedna świeca wybija stop kilku wpisów w tej samej strefie, to jedno zdarzenie liczone wiele razy. Dziś o 18:00 jeden knot do 50 446,2 zamknął stopem dwa wpisy w strefie podaży 49 740,5–50 226,9 (2. i 1. dotknięcie, po −1,19R). Po zgrupowaniu (ta sama strefa, ten sam kierunek, to samo wyjście) 752 dotknięcia historii to 228 klastrów (największy 63 dotknięcia), a 67 na żywo to 38 klastrów (największy 5).
+- Średnia R netto na klaster (każdy klaster liczony raz) wygląda inaczej niż średnia na dotknięcie: historia, 1. dotknięcie +0,02R (175 klastrów) wobec +0,07R dla 2+ (99 klastrów), a na dotknięcie było −0,40R wobec −0,24R; na żywo 1. dotknięcie −0,12R (25 klastrów) wobec −0,86R dla 2+ (24 klastry, w tym 22 stopy). Duże klastry, czyli seria dotknięć przy przebiciu strefy, są stratne i zdominowały średnią na dotknięcie. Definicja klastra jest moja, przybliżona.
+- 24 klastry 2+ na żywo pochodzą z 19 różnych stref (najwięcej, 4 klastry, dała strefa 46 120,1–46 482,5) i z jednego, dwutygodniowego odcinka rynku (14–27.12), więc wyniki są skorelowane, a efektywne N jest mniejsze, niż wynika z liczby klastrów.
+
+**Co można sprawdzić (jedna hipoteza, zapisana przed testem; uzupełnia hipotezę z 20.12 o wejściu od 2. dotknięcia)**
+- Hipoteza: po policzeniu zdarzeń jako klastrów (ta sama strefa, kierunek i wyjście) różnica między 1. a kolejnymi dotknięciami w historii jest bliska zera, więc przewaga „wejścia od 2. dotknięcia” z wpisu z 20.12 wynikała z ważenia dużymi, stratnymi klastrami przebić.
+- Uzasadnienie: średnia R netto na klaster to +0,02R (1.) i +0,07R (2+) wobec −0,40R i −0,24R na dotknięcie; na żywo kierunek jest przeciwny (−0,12R wobec −0,86R), ale przy 24 klastrach z 19 stref i jednego odcinka rynku.
+- Jak sprawdzić: w `odbicia.csv` (752 wiersze historii) policzyć średnią R netto na klaster według numeru dotknięcia pierwszego wpisu w klastrze (1 vs 2+), osobno obie połowy okresu 15.10–14.12, z błędem standardowym liczonym po klastrach; dopiero jeśli znak różnicy jest ten sam w obu połowach i różnica przekracza dwa błędy, uruchomić `replay.py` na wejściach od 2. dotknięcia (te same stopy z buforem 1,0%, koszty 0,18%, wynik w R netto na klaster). Dopisać do `replay.py` rozróżnienie klastra, jeśli go nie ma.
+
+**Pewność:** N = 819 zamkniętych dotknięć, ale to 266 klastrów (228 + 38), na żywo 67 dotknięć w 38 klastrach, a w grupie 2+ na żywo 24 klastry z 19 stref. Interwencje nadzorcy N = 3, ocena tej z 26.12 otwarta do 28.12 04:53. Bot e w epoce 3 N 8, wspólne boty a–c po 5–6, d 2; N < 20 wszędzie poza historią `btc_odbicia`. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu ani o zmianie zasad.
