@@ -424,3 +424,34 @@ Uwaga: liczba zamkniętych wierszy historii wzrosła od 20.12 z 482 do 752 (plik
 - Jak sprawdzić: w `odbicia.csv` (752 wiersze historii) policzyć średnią R netto na klaster według numeru dotknięcia pierwszego wpisu w klastrze (1 vs 2+), osobno obie połowy okresu 15.10–14.12, z błędem standardowym liczonym po klastrach; dopiero jeśli znak różnicy jest ten sam w obu połowach i różnica przekracza dwa błędy, uruchomić `replay.py` na wejściach od 2. dotknięcia (te same stopy z buforem 1,0%, koszty 0,18%, wynik w R netto na klaster). Dopisać do `replay.py` rozróżnienie klastra, jeśli go nie ma.
 
 **Pewność:** N = 819 zamkniętych dotknięć, ale to 266 klastrów (228 + 38), na żywo 67 dotknięć w 38 klastrach, a w grupie 2+ na żywo 24 klastry z 19 stref. Interwencje nadzorcy N = 3, ocena tej z 26.12 otwarta do 28.12 04:53. Bot e w epoce 3 N 8, wspólne boty a–c po 5–6, d 2; N < 20 wszędzie poza historią `btc_odbicia`. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu ani o zmianie zasad.
+
+## 2026-12-27 (wieczór): long 27.12 14:45, wspólny dla a, b, b2, c (stop 21:24 UTC; c po TP1)
+
+**Co się stało**
+- 27.12 o 14:45 a, b, b2 i c kupiły po 49 900,9 przy strefie popytu H1 49 230,1–49 567,5 (knot świecy H1 13:00, wiek strefy 0,5 h, absorpcja 1505 BTC). CHoCH M15 po 2 świecach od dotknięcia (dołek H1 14:00 49 548,2), wolumen 2,02× MA20, korpus świecy 0,36 zakresu. Stop 49 498,65 (1R = 402,25 USD = 0,81%), ocena A (pierwsza A w a–c), ryzyko 20% konta, 50×. d pominął wejście (`pominięte_miejsce`, `room` 10,0).
+- Wejście leżało wewnątrz strefy podaży H1 49 740,5–50 226,9, dotykanej od 12:15; do jej górnego brzegu było 326,0 USD (0,81R). c wziął TP1 1R o 17:59 po 50 303,15. Knot do 50 446,2 (H1 17:00, MFE 1,36R) sięgnął nad strefę, ale zamknięcia H1 17:00–19:00 (50 154,7 / 50 171,7 / 50 173,5) zostały w niej, a 2R (50 705,4, TP1 b i b2) nie padło (zabrakło 259 USD).
+- Po 20:00 cena spadała: M15 20:30 (751 BTC, delta −39,3%) i 20:45 (804 BTC, −27,4%), H1 20:00 zamknęła się na 49 737,7. O 21:24 stop 49 498,65 zamknął wszystkie cztery; M15 21:15 sięgnęło 49 434,1 (64,5 USD = 0,16R pod stopem). O 21:50 cena 49 552,4 jest znów w strefie popytu, a jej dalszy brzeg 49 230,1 nie został dotknięty.
+
+| bot | prowadzenie | wyjście | wynik netto | USDT | konto | suma R netto od startu (opis) |
+|---|---|---|---|---|---|---|
+| a | cel 4R, bez TP1 | stop 21:24 | −1,22R | −186,40 | 576,65 | −2,67R (N 6) |
+| b | TP1 2R (nie padł), stop początkowy | stop 21:24 | −1,22R | −290,93 | 900,01 | +1,15R (N 6) |
+| b2 | TP1 2R (nie padł) + trailing | stop 21:24 | −1,22R | −251,94 | 779,39 | +0,34R (N 7) |
+| c | TP1 1R + trailing | TP1 17:59, stop 21:24 | −0,22R | −37,11 | 800,80 | −0,66R (N 7) |
+| d | cel w przeciwnej strefie | pominięte (`room` 10,0) | — | — | 775,73 | −2,38R (N 2) |
+
+**Czego to uczy** (jedno wspólne wejście, tylko opis)
+- Pierwsza ocena A kosztowała najwięcej: −1,22R przy ryzyku 20% konta to −24,4% salda (a 763,05 → 576,65, b 1190,95 → 900,01, b2 1031,33 → 779,39); konto a jest 42,3% pod startem 1000. Dla b2 (N 7) średnia R netto wg oceny to C +0,94R (N 3), B −0,42R (N 3), A −1,22R (N 1), czyli kolejność odwrotna niż ocena, ale przy takim N to szum, nie sygnał.
+- `room` 10,0 nie znaczy „wolne miejsce”. W `engine.py` (linia z `opp`, tak samo `touch.py`) liczone są tylko przeciwne strefy z dolnym brzegiem nad ceną wejścia, więc wejście wewnątrz przeciwnej strefy dostaje 10,0 (limit). Dziś to zmieniło obraz wejścia: bot widział „brak oporu”, a cena stała w strefie podaży H1 z trzema wcześniejszymi dotknięciami. Dla d to znaczyło pominięcie (brak strefy docelowej), więc brak jego straty wynika z tej samej luki, nie z oceny oporu. Czy wcześniejsze wejścia też leżały w przeciwnej strefie, nie sprawdzałem (historia stref nie jest w `swingbot-data`).
+- Stop 0,1% pod dołkiem H1 14:00 (49 548,2) leżał wewnątrz strefy, 268,5 USD nad jej dalszym brzegiem. Knot po stopie sięgnął tylko 64,5 USD (0,16R) pod niego; bufor 0,5% (stop ok. 49 300,5) by nie padł, a cena o 21:50 jest znów nad stopem początkowym. To drugi raz (po 19.12), gdy cena wróciła nad stop po knocie 24–65 USD pod nim; 20.12 poszła dalej w dół (MAE 1,95R). Dopisuje punkt do hipotezy o buforze z 20.12 i 26.12, nie nową hipotezę.
+- Nadzorca nie miał tu okazji do wyjścia z Węża pkt 8. H1 20:00 zamknęła się o 21:00 na 49 737,7, pod czterema ostatnimi dołkami H1 (50 095,1 / 50 058,7 / 49 834,4 / 49 815,0), ale o 1,8 USD nad dołkiem 15:00 (49 735,9) i 189,5 USD nad dołkiem wejścia; to sygnał graniczny, zależny od definicji CHoCH. Stop padł 24 minuty po tej świecy, a przeglądy są co godzinę (:51). Hipotetyczne wyjście po 49 737,7 dałoby a, b i b2 −0,63R netto zamiast −1,22R, a c ok. +0,08R zamiast −0,22R. To scenariusz z perspektywy czasu, nie ocena decyzji; interwencje nadzorcy nadal N 3.
+- TP1 w tej serii: b2 minus c (ten sam trailing, różni się TP1 2R wobec 1R) na 7 wspólnych wejściach to +0,50R (13.12), +0,50R (15.12), 0 (17.12), 0 (19.12), +0,50R (20.12), +0,50R (24.12), −1,00R (27.12), razem +1,00R. TP1 2R wygrywa +0,50R, gdy ruch dojdzie do 2R, a przegrywa 1,00R, gdy utknie między 1R a 2R (dziś MFE 1,36R).
+- Dane doradcze: delta przeciw pozycji w 14 z 27 kwadransów, najdłużej 2 z rzędu; ostrzeżenie pojawiło się dopiero 20:30–20:45 (−39,3% i −27,4% na 751 i 804 BTC), OI spadł 38 714 → 38 418 razem z ceną; funding od −0,0018% do −0,0001%. Wyłącznie doradcze, bez testu na historii.
+- Bot e (epoka 3, nie jest nadzorowany): bez nowej transakcji od stopu z 17:59.
+
+**Co można sprawdzić (jedna hipoteza, zapisana przed testem)**
+- Hipoteza: wejścia CHoCH, w których cena wejścia leży wewnątrz aktywnej przeciwnej strefy (long w strefie podaży, short w strefie popytu), mają niższą średnią R netto niż wejścia z realnym miejscem do przeciwnej strefy (`room` ≥ 2R).
+- Uzasadnienie: dziś long wszedł w strefę podaży H1 (do górnego brzegu 0,81R), przebił ją knotem i spadł pod stop, a `room` pokazało 10,0 (limit zamiast ok. 0). Wąż v2.0 pkt 8 każe liczyć przeszkodę po drodze. Jedna transakcja, więc to punkt wyjścia do testu, nie dowód.
+- Jak sprawdzić: w `engine.py` i `touch.py` dopisać cechę `in_opp` (istnieje aktywna przeciwna strefa z dolnym brzegiem ≤ cenie wejścia ≤ górny brzeg), policzyć na 560 wyzwoleniach CHoCH liczbę wejść z `in_opp` oraz średnią R netto z `in_opp` i bez, osobno obie połowy roku, z błędem standardowym; to samo na 751 dotknięciach. Brać pod uwagę tylko, jeśli znak różnicy jest ten sam w obu połowach, a różnica przekracza dwa błędy. Brakuje rocznych danych badawczych (`h1.json`, `m15.json`, `fp_btc.pkl`), więc test wymaga ich uzupełnienia. Kodu i konfiguracji nie zmieniam.
+
+**Pewność:** N = 1 wspólne wejście (cztery boty to ta sama pozycja), ocena A N 1; interwencje nadzorcy N 3 (ocena tej z 26.12 otwarta do 28.12 04:53); boty a–d po 2–7 transakcji; N < 20. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu ani o zmianie zasad.
