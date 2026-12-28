@@ -455,3 +455,13 @@ Uwaga: liczba zamkniętych wierszy historii wzrosła od 20.12 z 482 do 752 (plik
 - Jak sprawdzić: w `engine.py` i `touch.py` dopisać cechę `in_opp` (istnieje aktywna przeciwna strefa z dolnym brzegiem ≤ cenie wejścia ≤ górny brzeg), policzyć na 560 wyzwoleniach CHoCH liczbę wejść z `in_opp` oraz średnią R netto z `in_opp` i bez, osobno obie połowy roku, z błędem standardowym; to samo na 751 dotknięciach. Brać pod uwagę tylko, jeśli znak różnicy jest ten sam w obu połowach, a różnica przekracza dwa błędy. Brakuje rocznych danych badawczych (`h1.json`, `m15.json`, `fp_btc.pkl`), więc test wymaga ich uzupełnienia. Kodu i konfiguracji nie zmieniam.
 
 **Pewność:** N = 1 wspólne wejście (cztery boty to ta sama pozycja), ocena A N 1; interwencje nadzorcy N 3 (ocena tej z 26.12 otwarta do 28.12 04:53); boty a–d po 2–7 transakcji; N < 20. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu ani o zmianie zasad.
+
+## 2026-12-28: dopisek, sprawdzenie interwencji z 26.12 po 48 h (bez nowej transakcji)
+
+**Co się stało.** Wyjście nadzorcy dla a i b (26.12 04:53, po 48 937,0) miało sprawdzenie po 48 h, do 28.12 04:53. Wynik: cena w tym czasie ani razu nie doszła do stopu początkowego 48 127,4 (najniższy kurs 48 215,9, M15 28.12 04:15, czyli 0,13R nad nim), ani do celu a 51 414,3 (najwyższy 50 446,2, M15 27.12 17:45), ani do TP2 b 53 386,4. Pozycja bez interwencji byłaby wciąż otwarta: ok. −0,70R brutto o 04:53 i −0,58R o 05:51 (48 404,0).
+
+**Czego to uczy.** Na tę chwilę wyjście na zamkniętej H1 pod dołkami dało a ok. +0,9R brutto więcej (+0,23R wobec ok. −0,70R), b ok. +0,4…+0,5R brutto więcej. To nie jest rozstrzygnięcie: stop jest 0,42R pod ceną, a limit 240 h jeszcze nie minął, więc ta pozycja nadal może zakończyć się stopem albo celem. Interwencje z 14.12 i 17.12 kosztowały a łącznie −1,88R (wpis z 20.12), więc bilans trzech interwencji dla a jest dziś otwarty i zależy od tego, jak skończy się ścieżka bez interwencji.
+
+**Co można sprawdzić.** Bez nowej hipotezy: dotyczy jej ta z wpisu 26.12 (wyjście na zamknięciu H1 pod ostatnim dołkiem strukturalnym wobec stałego stopu i trailingu 0,5%), do sprawdzenia w `replay.py` na 560 wyzwoleniach, osobno obie połowy roku.
+
+**Pewność:** interwencje nadzorcy N = 3, każda to inna ścieżka; N < 20, żaden wniosek o skuteczności reguły.
