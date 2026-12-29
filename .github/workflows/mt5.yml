@@ -32,12 +32,13 @@ jobs:
           Invoke-WebRequest https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe -OutFile $env:RUNNER_TEMP\mt5setup.exe
           Start-Process $env:RUNNER_TEMP\mt5setup.exe -ArgumentList '/auto'
           $dir = "$env:ProgramFiles\MetaTrader 5"
-          foreach ($i in 1..60) {
+          foreach ($i in 1..120) {
             $ed = Get-ChildItem $dir -Filter 'metaeditor64.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
             $inc = Get-ChildItem "$env:APPDATA\MetaQuotes\Terminal", $dir -Recurse -Filter Trade.mqh -ErrorAction SilentlyContinue | Select-Object -First 1
             if ($ed -and $inc) { break }
-            if ($ed -and $i -eq 20) { Start-Process "$dir\terminal64.exe" }
-            Start-Sleep 10
+            # pierwsze uruchomienie terminala rozpakowuje bibliotekę standardową MQL5
+            if ($ed -and -not $started) { Start-Process "$dir\terminal64.exe" -ArgumentList '/portable'; $started = $true }
+            Start-Sleep 5
           }
           if (-not $ed -or -not $inc) { throw "Brak MetaEditora albo biblioteki Trade.mqh" }
           "EDITOR=$($ed.FullName)" >> $env:GITHUB_ENV
@@ -48,8 +49,11 @@ jobs:
           $src = "$env:GITHUB_WORKSPACE\mt5\GoldGrid.mq5"
           $log = "$env:RUNNER_TEMP\kompilacja.log"
           Start-Process $env:EDITOR -ArgumentList "/compile:`"$src`"", "/include:`"$env:MQL5`"", "/log:`"$log`"" -Wait
+          if (-not (Test-Path $log)) { throw "MetaEditor nie zapisał logu" }
           $txt = Get-Content $log -Encoding Unicode
           $txt
+          # błędy i podsumowanie widoczne w adnotacjach uruchomienia
+          $txt | Where-Object { $_ -match ' : (error|warning) |^Result' } | Select-Object -First 9 | ForEach-Object { "::notice::$_" }
           if (-not ($txt -match 'Result: 0 errors, 0 warnings')) { throw "Kompilacja z błędami lub ostrzeżeniami" }
           if (-not (Test-Path "$env:GITHUB_WORKSPACE\mt5\GoldGrid.ex5")) { throw "Brak pliku .ex5" }
       - uses: actions/upload-artifact@v4
