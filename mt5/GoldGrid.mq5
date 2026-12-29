@@ -78,7 +78,7 @@ datetime retryModify[2];
 datetime retryClose[2];
 datetime lastTry[2];
 datetime breach=0;             // od kiedy trwa przekroczenie limitu
-string   status="Start";
+string   botStatus="Start";
 bool     warnedLot=false;
 string   keyPrefix="";         // konto, numer magiczny i symbol
 
@@ -232,7 +232,7 @@ bool CheckLimits()
      }
    if(Halted())
      {
-      status="ZATRZYMANY: limit spadku kapitału";
+      botStatus="ZATRZYMANY: limit spadku kapitału";
       return true;
      }
    double dayEq=GetVar("dayEq",eq);
@@ -254,7 +254,7 @@ bool CheckLimits()
    if(overDd)
      {
       SetVar("halt",1);
-      status="ZATRZYMANY: limit spadku kapitału";
+      botStatus="ZATRZYMANY: limit spadku kapitału";
       Say(StringFormat("Kapitał spadł o %.1f%% od szczytu. Zamykam pozycje i zatrzymuję bota.",(peak-eq)/peak*100.0));
       return true;
      }
@@ -265,7 +265,7 @@ bool CheckLimits()
      }
    if(GetVar("dayStop",0)>0)
      {
-      status="Dzienny limit straty, wraca jutro";
+      botStatus="Dzienny limit straty, wraca jutro";
       return true;
      }
    return false;
@@ -436,34 +436,34 @@ void TryStart(const int dir,const MqlTick &t)
   {
    if(known[dir]>0)
      {
-      status="Prowadzi siatkę";
+      botStatus="Prowadzi siatkę";
       return;
      }
    if(TimeCurrent()<waitOpen[dir] || TimeCurrent()<lastTry[dir]+60)
       return;
    lastTry[dir]=TimeCurrent();
    if(known[DIR_BUY]+known[DIR_SELL]==0)
-      status="Czeka na warunki wejścia";
+      botStatus="Czeka na warunki wejścia";
    if(Paused())
      {
-      status="PAUZA";
+      botStatus="PAUZA";
       return;
      }
    MqlDateTime dt;
    TimeToStruct(TimeCurrent(),dt);
    if(FridayStop() || dt.day_of_week==0 || !HourAllowed(dt.hour))
      {
-      status="Poza godzinami handlu";
+      botStatus="Poza godzinami handlu";
       return;
      }
    if((double)TimeCurrent()<GetVar(DirName("stop",dir),0)+InpCooldownMin*60.0)
      {
-      status="Przerwa po stopie";
+      botStatus="Przerwa po stopie";
       return;
      }
    if(t.ask-t.bid>InpMaxSpread)
      {
-      status="Za duży spread";
+      botStatus="Za duży spread";
       return;
      }
    if(!DirectionAllowed(dir))
@@ -475,7 +475,7 @@ void TryStart(const int dir,const MqlTick &t)
    double lot=CalcLot(dir,price,step,t.ask-t.bid);
    if(lot<=0)
      {
-      status="Za mały kapitał na to ryzyko";
+      botStatus="Za mały kapitał na to ryzyko";
       return;
      }
    double sign=(dir==DIR_BUY) ? 1.0 : -1.0;
@@ -504,7 +504,7 @@ bool DirectionAllowed(const int dir)
    double ema[1],cls[1];
    if(BarsCalculated(hEma)<InpTrendEma || CopyBuffer(hEma,0,1,1,ema)!=1 || CopyClose(_Symbol,InpTrendTf,1,1,cls)!=1)
      {
-      status="Czeka na historię cen (EMA)";
+      botStatus="Czeka na historię cen (EMA)";
       return false;
      }
    return (dir==DIR_BUY) ? cls[0]>ema[0] : cls[0]<ema[0];
@@ -515,7 +515,7 @@ double CurrentStep()
    double atr[1];
    if(BarsCalculated(hAtr)<=InpAtrPeriod || CopyBuffer(hAtr,0,1,1,atr)!=1 || atr[0]<=0)
      {
-      status="Czeka na historię cen (ATR)";
+      botStatus="Czeka na historię cen (ATR)";
       return 0;
      }
    return MathMax(atr[0]*InpStepAtr,InpMinStep);
@@ -573,7 +573,7 @@ bool OpenLevel(const int dir,const double lot,const double sl,const double tp,co
    uint code=trade.ResultRetcode();
    if(!sent || (code!=TRADE_RETCODE_DONE && code!=TRADE_RETCODE_DONE_PARTIAL && code!=TRADE_RETCODE_PLACED))
      {
-      status="Broker odrzucił zlecenie";
+      botStatus="Broker odrzucił zlecenie";
       Print("GoldGrid: zlecenie odrzucone: ",trade.ResultRetcodeDescription());
       return false;
      }
@@ -694,7 +694,7 @@ void PanelUpdate()
    double day=(dayEq>0) ? (eq-dayEq)/dayEq*100.0 : 0;
    bool   real=(AccountInfoInteger(ACCOUNT_TRADE_MODE)==ACCOUNT_TRADE_MODE_REAL);
    bool   algo=TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) && MQLInfoInteger(MQL_TRADE_ALLOWED);
-   string st=status;
+   string st=botStatus;
    if(Paused())
       st="PAUZA: bez nowych koszyków";
    if(Halted())
