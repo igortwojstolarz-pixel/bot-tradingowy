@@ -1,0 +1,68 @@
+name: mt5
+
+# Testy bota GoldGrid i kompilacja w prawdziwym MetaEditorze. Gotowy plik .ex5 trafia
+# do artefaktów, a na gałęziach innych niż main także do repo (mt5/GoldGrid.ex5).
+on:
+  push:
+    paths: ["mt5/**", ".github/workflows/mt5.yml", "!mt5/GoldGrid.ex5", "!mt5/README.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: mt5/test/build.sh
+      - run: mt5/test/build/scenariusze
+
+  kompilacja:
+    needs: testy
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalacja MetaTrader 5
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe -OutFile $env:RUNNER_TEMP\mt5setup.exe
+          Start-Process $env:RUNNER_TEMP\mt5setup.exe -ArgumentList '/auto'
+          $dir = "$env:ProgramFiles\MetaTrader 5"
+          foreach ($i in 1..60) {
+            $ed = Get-ChildItem $dir -Filter 'metaeditor64.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+            $inc = Get-ChildItem "$env:APPDATA\MetaQuotes\Terminal", $dir -Recurse -Filter Trade.mqh -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($ed -and $inc) { break }
+            if ($ed -and $i -eq 20) { Start-Process "$dir\terminal64.exe" }
+            Start-Sleep 10
+          }
+          if (-not $ed -or -not $inc) { throw "Brak MetaEditora albo biblioteki Trade.mqh" }
+          "EDITOR=$($ed.FullName)" >> $env:GITHUB_ENV
+          "MQL5=$($inc.Directory.Parent.Parent.FullName)" >> $env:GITHUB_ENV
+      - name: Kompilacja
+        shell: pwsh
+        run: |
+          $src = "$env:GITHUB_WORKSPACE\mt5\GoldGrid.mq5"
+          $log = "$env:RUNNER_TEMP\kompilacja.log"
+          Start-Process $env:EDITOR -ArgumentList "/compile:`"$src`"", "/include:`"$env:MQL5`"", "/log:`"$log`"" -Wait
+          $txt = Get-Content $log -Encoding Unicode
+          $txt
+          if (-not ($txt -match 'Result: 0 errors, 0 warnings')) { throw "Kompilacja z błędami lub ostrzeżeniami" }
+          if (-not (Test-Path "$env:GITHUB_WORKSPACE\mt5\GoldGrid.ex5")) { throw "Brak pliku .ex5" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GoldGrid
+          path: |
+            mt5/GoldGrid.ex5
+            mt5/GoldGrid.mq5
+      - name: Zapis pliku .ex5 na gałęzi
+        if: github.ref != 'refs/heads/main'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f mt5/GoldGrid.ex5
+          git commit -m "mt5: skompilowany GoldGrid.ex5" && git push

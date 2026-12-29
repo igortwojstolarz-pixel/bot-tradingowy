@@ -24,6 +24,10 @@ Plik: [`user_data/strategies/AltyTydzien.py`](user_data/strategies/AltyTydzien.p
 5. **Limit spadku kapitału** – ustala zespół (klucz `limit_obsuniecia` w configu, brak = bez
    limitu). Backtest pokazuje też wariant z limitem 40% (`user_data/config.limit40.json`).
 
+## Złoto na MetaTrader 5
+
+Osobny bot: **[GoldGrid](mt5/README.md)**, siatka na XAUUSD z twardym stopem, domyślnie tylko na konto demo.
+
 ## Struktura
 
 | Ścieżka | Co to jest |
