@@ -465,3 +465,32 @@ Uwaga: liczba zamkniętych wierszy historii wzrosła od 20.12 z 482 do 752 (plik
 **Co można sprawdzić.** Bez nowej hipotezy: dotyczy jej ta z wpisu 26.12 (wyjście na zamknięciu H1 pod ostatnim dołkiem strukturalnym wobec stałego stopu i trailingu 0,5%), do sprawdzenia w `replay.py` na 560 wyzwoleniach, osobno obie połowy roku.
 
 **Pewność:** interwencje nadzorcy N = 3, każda to inna ścieżka; N < 20, żaden wniosek o skuteczności reguły.
+
+## 2026-12-30: short 30.12 04:00, wspólny dla a, b, b2, c (stop 05:16 UTC)
+
+**Co się stało**
+- 30.12 o 04:00 a, b, b2 i c weszły w short po 47 870,1 (stop 48 477,43, 1R = 607,33 USD = 1,27%, ocena B, ryzyko 15% konta, 30×) na strefie podaży H1 (absorpcja 731 BTC, wiek 12,75 h, drugie dotknięcie, CHoCH M15 po 6 świecach, świeca impulsowa, wolumen 1,56× MA20). Cena wejścia leżała wewnątrz strefy popytu H1 47 656,7–47 975,8, tej samej, na której bot e kupił long 28.12 08:15. d pominął wejście (`pominięte_miejsce`, `room_r` 10,0).
+- Cena spadła tylko do 47 673,6 (M15 04:00, MFE 0,32R, 16,9 USD nad dolnym brzegiem strefy popytu), potem godzinę stała w 47 850–47 980. O 05:00 poszła w górę: M15 05:00 z 47 906,3 do 48 409,0 na 1 523 BTC, M15 05:15 do 48 784,9 i stop 48 477,43 padł o 05:16 (MAE 1,51R). O 05:45 cena 48 660,0 jest wciąż 0,30R nad stopem, więc to nie był krótki knot, tylko wybicie w górę. Świeca Crypto.com 05:15 (szczyt 48 759,0) potwierdza ruch.
+
+| bot | prowadzenie | wyjście | wynik netto | USDT | konto | suma R netto od startu (opis) |
+|---|---|---|---|---|---|---|
+| a | cel 4R, bez TP1 | stop 05:16 | −1,14R | −98,77 | 477,88 | −3,81R (N 7) |
+| b | TP1 2R (nie padł), stop początkowy | stop 05:16 | −1,14R | −154,16 | 745,86 | +0,01R (N 7) |
+| b2 | TP1 2R (nie padł) + trailing | stop 05:16 | −1,14R | −133,50 | 645,90 | −0,81R (N 8) |
+| c | TP1 1R (nie padł) + trailing | stop 05:16 | −1,14R | −137,16 | 663,64 | −1,81R (N 8) |
+| d | cel w przeciwnej strefie | pominięte (`room` 10,0) | — | — | 775,73 | −2,39R (N 2) |
+
+**Czego to uczy** (jedno wspólne wejście, tylko opis)
+- To drugie wspólne wejście w ciągu trzech dni, które leży wewnątrz przeciwnej strefy: 27.12 long w strefie podaży, dziś short w strefie popytu. Oba skończyły się stopem (−1,22R i −1,14R netto na a, b, b2) i oba miały `room` 10,0. Przyczyna jest w kodzie: `engine.py` (linia 131) liczy dla shorta tylko strefy popytu z górnym brzegiem pod ceną wejścia, a tu było 47 975,8 > 47 870,1, więc bot widział „brak oporu”. d odpadł z tego samego powodu, jego brak straty to nie ocena wejścia. Pozostałe 5 wejść a to łącznie −1,45R netto (−0,29R średnio, wliczając trzy wyjścia nadzorcy), więc ta próbka nie odróżnia się jeszcze od szumu.
+- Ocena B nie wynikała z jakości wejścia. Według `grade` w `engine.py` 3 punkty to: okrągła liczba 48 000 (0,27% od ceny), funding ≥ 0 przy shorcie (zapis 0,0) i punkt za cel ≥ 3R, który a, b, b2 i c dostają przy każdym wejściu; skoku wolumenu nie było. Różnica 15% zamiast 10% ryzyka kosztowała a dziś ok. 33 USDT więcej (98,77 zamiast ok. 66). Dla a średnia R netto wg oceny to C +0,10R (N 3), B −0,96R (N 3), A −1,22R (N 1); kolejność odwrotna niż ocena, ale przy takim N to szum.
+- Nadzorca nie miał tu okazji do wyjścia z Węża pkt 8: H1 04:00 zamknęła się o 05:00 na 47 906,3 (pod szczytami H1 48 349,1 i 48 429,0), czyli bez CHoCH H1 przeciw shortowi, a stop padł 16 minut później. Interwencje nadzorcy bez zmian: N 3.
+- Dane doradcze: delta przeciw pozycji w 4 z 6 kwadransów, ostatnie cztery z rzędu (−24,8%, −6,2%, −16,9%, −31,9% na 1 523 BTC); OI 37 548 → 36 995 (−553 BTC, −1,5%) przy wybiciu w górę, czyli raczej zamykanie shortów niż nowe longi; funding 0,0. Ostrzeżenie przyszło w kwadransie, w którym padł stop. Wyłącznie doradcze, bez testu na historii.
+- Bot e (epoka 3, nie jest nadzorowany, bez poleceń): na tej samej strefie popytu ma otwarty long z 28.12 08:15 po 47 998,9 (stop 47 180,13, cel 55 342,75 = 8,97R). Po 45,6 h MFE 1,58R (29.12 01:11), MAE 0,40R, teraz ok. +0,75R (48 610). Ta sama strefa, dwa kierunki, dwa różne wyniki; to opis jednego przypadku, bo e ma inne wejście, stop 1% i inny cel.
+- Obserwacja danych: pole `close` w advice e (wiersz 05:30, świeca 05:15) pokazuje 48 386,2, a świeca M15 05:15 w panelu zamknęła się na 48 687,5 (Crypto.com 48 664,5). Przyczyny nie sprawdzałem; to pole doradcze i nie wpływa na stan botów (stop padł naprawdę, cena z Crypto.com 48 564,6 o 05:53 zgodna z panelem).
+
+**Co można sprawdzić (jedna hipoteza, ta sama co 27.12, teraz z drugim punktem)**
+- Hipoteza: wejścia CHoCH, w których cena wejścia leży wewnątrz aktywnej przeciwnej strefy (long w strefie podaży, short w strefie popytu), mają niższą średnią R netto niż wejścia z realnym miejscem do przeciwnej strefy (`room` ≥ 2R).
+- Uzasadnienie: dwa takie wejścia, oba stop (27.12 long w podaży, 30.12 short w popycie, w tym drugim strefa wytrzymała dołek 16,9 USD nad brzegiem). Dwa przypadki to nadal za mało na wniosek.
+- Jak sprawdzić: bez zmian względem wpisu z 27.12 (cecha `in_opp` w `engine.py` i `touch.py`, 560 wyzwoleń CHoCH i 751 dotknięć, osobno obie połowy roku, błąd standardowy, brać pod uwagę tylko przy tym samym znaku w obu połowach i różnicy ponad dwa błędy; test wymaga uzupełnienia rocznych danych badawczych). Dodatkowo przy tym samym teście można rozbić wyniki wg oceny A/B/C, żeby sprawdzić, czy punkt za cel ≥ 3R (stały dla a–c) nie zaciera różnic między ocenami. Kodu i konfiguracji nie zmieniam.
+
+**Pewność:** N = 1 wspólne wejście (cztery boty to ta sama pozycja), łącznie z `in_opp` N 2 (oba stop); interwencje nadzorcy N 3; boty a–d po 2–8 transakcji; bot e epoka 3 N 8 zamkniętych plus jedna otwarta; N < 20. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu ani o zmianie zasad.
