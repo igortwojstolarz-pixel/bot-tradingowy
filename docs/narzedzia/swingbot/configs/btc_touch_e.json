@@ -1,10 +1,11 @@
 {
   "name": "btc_touch_e",
-  "opis": "Góra-dół od strefy do strefy (epoka 3, decyzja użytkownika 17.12.2026). Wejście na PIERWSZYM dotknięciu ważnej strefy H1/H4 (long z popytu, short z podaży), bez CHoCH, bez potwierdzenia i bez filtra trendu. Cel: krawędź najbliższej przeciwnej strefy z chwili wejścia, bez minimalnego celu. Po dojściu do strefy pozycja zamyka się, a pierwsze dotknięcie tej strefy otwiera pozycję w drugą stronę (następna świeca M15). Stop za dalszym brzegiem strefy albo skrajnością świecy dotykającej + 1,0%. Depozyt 25% konta, dźwignia stała 10x (pozycja 2,5x konta). Tylko stop zatrzymuje bota: po stopie czeka z boku na NOWE dotknięcie strefy. Nadzorca nie ingeruje. Konto 1000 USDT; pozycja z epoki 2 jest prowadzona do końca starymi zasadami, potem reset konta (pliki epoki 2 zostają jako *_epoka2.*).",
+  "opis": "Góra-dół od strefy do strefy (epoka 3, decyzja użytkownika 17.12.2026). Wejście na PIERWSZYM dotknięciu ważnej strefy H1/H4 (long z popytu, short z podaży), bez CHoCH, bez potwierdzenia i bez filtra trendu. Cel: krawędź najbliższej przeciwnej strefy z chwili wejścia, bez minimalnego celu. Po dojściu do strefy pozycja zamyka się, a pierwsze dotknięcie tej strefy otwiera pozycję w drugą stronę (następna świeca M15). Stop za dalszym brzegiem strefy albo skrajnością świecy dotykającej + 1,0%. Depozyt 25% konta, dźwignia stała 10x (pozycja 2,5x konta). Tylko stop zatrzymuje bota: po stopie czeka z boku na NOWE dotknięcie strefy. Nadzorca nie ingeruje. Od 31.12.2026 (decyzja użytkownika) dyn_flip: otwarta pozycja zamyka się i odwraca na KAŻDEJ przeciwnej strefie, także takiej, która powstała po wejściu (cel z wejścia zostaje jako dalszy limit). Konto 1000 USDT; pozycja z epoki 2 jest prowadzona do końca starymi zasadami, potem reset konta (pliki epoki 2 zostają jako *_epoka2.*).",
   "entry": "touch",
   "trend": false,
   "epoch": 3,
   "mode": "flip",
+  "dyn_flip": true,
   "buf": 0.01,
   "target": "zone",
   "min_room_r": 0.0,

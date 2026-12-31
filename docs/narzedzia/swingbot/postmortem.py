@@ -7,7 +7,7 @@ MIN15 = 900000
 def cause(cfg, pos, net_r):
     """Przyczyna wyniku: 'cel', 'TP1 potem stop', 'czas', 'nadzorca' albo opis słabego wejścia."""
     k = pos['kind']; bars = (pos['exit_t'] - pos['entry_t']) / MIN15; mfe = pos['mfe_r']; tgt = cfg['tp2_r']
-    if k == 'tp2': return 'cel'
+    if k in ('tp2', 'strefa'): return 'cel'          # 'strefa' = zamknięcie na przeciwnej strefie w trybie dyn_flip (rodzaj zostaje w kolumnie kind)
     if k == 'czas': return 'czas_bez_rozstrzygniecia'
     if k == 'nadzorca': return 'wyjscie_nadzorcy'
     if pos['tp1_done']: return 'TP1_potem_stop' if net_r > 0 else 'TP1_potem_stop_strata'

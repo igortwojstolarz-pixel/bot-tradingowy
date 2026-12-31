@@ -8,7 +8,7 @@ from .data import Feed, HftFiles, STEP, HOUR, MIN
 DAY = 24 * HOUR
 DEFAULTS = dict(exchange='bitget', enabled=True, account_start=1000.0, thr=700.0, group=5, tfset=['h1', 'h4'], zone_life_days=60, buf=0.001, stop_mode='low', rmin=0.003, rmax=0.05,
                 entry='choch', epoch=1, od_ms=None, trend=True, tryb=None, cele_r=[1, 2, 3], ryzyko_pct=0.005, tp1_r=None, tp1_frac=0.5, tp2_r=4, after='orig', trail_buf=0.005, hold_hours=240, fee_rt=0.0018, risk_by_grade=dict(A=0.20, B=0.15, C=0.10), max_lev=100,
-                max_entry_lag_min=10, manage_tf='m15', require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6)
+                max_entry_lag_min=10, manage_tf='m15', require_warm=True, advisors=['oi', 'orderflow'], abs_budget_s=600, use_hft=True, hft_min_age_h=6, dyn_flip=False)
 def load_config(path):
     c = dict(DEFAULTS); c.update(json.load(open(path)))
     if not c.get('name'): raise SystemExit(f'Brak nazwy bota w {path}')
@@ -122,6 +122,7 @@ class Bot:
             try:
                 self.hub.refresh(now, self.cfg['abs_budget_s'])
                 self._manage(st, now); self._overrides(st, now); self._manage(st, now)
+                self._dyn_flip(st, now)
                 if self.cfg['tryb'] == 'odbicia': self._odbicia(st, now)
                 else: self._enter(st, now)
                 self._advise(st, now)
@@ -186,8 +187,33 @@ class Bot:
             if new: w.writeheader()
             w.writerow(t)
         self.log('zamknięta', **t); st['position'] = None; st['last_exit_t'] = int(pos['exit_t'])
-        st['flip'] = dict(d=-pos['d'], px=pos['tp2_px'], t=int(pos['exit_t'])) if (c.get('mode') == 'flip' and pos['kind'] == 'tp2') else None       # góra-dół: dojście do celu = zaproszenie do pozycji w drugą stronę na tej samej strefie
+        st['flip'] = dict(d=-pos['d'], px=pos.get('flip_px', pos['tp2_px']), t=int(pos['exit_t'])) if (c.get('mode') == 'flip' and pos['kind'] in ('tp2', 'strefa')) else None       # góra-dół: dojście do celu albo do przeciwnej strefy = zaproszenie do pozycji w drugą stronę na tej samej strefie
         PM.report(os.path.join(self.dir, 'postmortem.csv'), os.path.join(self.dir, 'lessons_auto.md'))
+    # ---------------------------------------------------------------- góra-dół z dynamicznym celem (dyn_flip)
+    def _dyn_flip(self, st, now):
+        """dyn_flip (decyzja użytkownika 31.12.2026, tylko bot e w trybie góra-dół): otwarta pozycja zamyka się i odwraca na KAŻDEJ przeciwnej strefie, także takiej, która powstała po wejściu
+        (cel ustalony przy wejściu zostaje jako dalszy limit: gdy cena dojdzie do niego pierwsza, działa jak dotąd). Sygnałem jest dotknięcie przeciwnej strefy po wejściu (long: strefa podaży,
+        short: strefa popytu), czyli ten sam sygnał, który bez pozycji otworzyłby pozycję w drugą stronę. Wyjście po cenie otwarcia świecy M15 następującej po dotknięciu (ta sama cena i chwila co
+        wejście w drugą stronę; do 15 minut po dotknięciu), nie po krawędzi strefy. Odwrócenie przechodzi zwykłą drogą _enter (is_flip), więc stop za dalszym brzegiem strefy + bufor, cel w najbliższej
+        przeciwnej strefie i filtry rmin/rmax/target_ok są takie same; gdy wejście w drugą stronę nie przejdzie filtrów, bot stoi z boku do nowego dotknięcia. Sygnał starszy niż max_entry_lag_min
+        jest pomijany ('przegapione': nie gonimy), więc po wdrożeniu reguła działa od nowych dotknięć, a nie wstecz."""
+        c = self.cfg; pos = st['position']
+        if not (c.get('dyn_flip') and c.get('mode') == 'flip') or not pos or pos['closed']: return
+        if int(st.get('epoch', 1)) != int(c['epoch']) or now < st['paused_until']: return          # pozycja ze starej epoki jedzie starymi zasadami; pauza nadzorcy wstrzymuje też to
+        if c['require_warm'] and self.hub.pending: return
+        if 'dyn_t' not in st:          # pierwszy przebieg po włączeniu reguły: stare dotknięcia (sprzed wdrożenia) są historią, nie sygnałami; liczą się tylko świeże (w granicy max_entry_lag_min)
+            st['dyn_t'] = int(now - c['max_entry_lag_min'] * 60000 - 1); self.log('dyn_flip_start', info='reguła włączona: stare dotknięcia przeciwnych stref pomijam bez wpisów, liczą się nowe')
+        trs, _ = self.hub.signals(c, now)
+        cand = sorted([x for x in trs if x['d'] == -pos['d'] and x['t'] > pos['entry_t'] and x['t'] > st.get('dyn_t', 0)], key=lambda x: (x['t'], -x['share']))
+        for x in cand:
+            st['dyn_t'] = int(x['t']); lag = (now - x['t']) / 60000
+            if lag > c['max_entry_lag_min']:
+                self.log('pominięte_zamknięcie', t=iso(x['t']), kierunek=x['d'], spoznienie_min=round(lag, 1), powod='dotknięcie przeciwnej strefy zauważone zbyt późno: przegapione = pomijamy')
+                continue
+            edge = x['zbot'] if x['d'] < 0 else x['ztop']          # krawędź strefy (short na podaży: dolna; long na popycie: górna), po której rozpoznaje się odwrócenie
+            pos['flip_px'] = float(edge); E._close(pos, int(x['t']), float(x['entry']), 'strefa')
+            self.log('strefa', czas=iso(x['t']), cena=round(x['entry'], 2), tf=x['tf'], strefa_dol=round(x['zbot'], 2), strefa_gora=round(x['ztop'], 2), powod='dotknięcie przeciwnej strefy: zamknięcie i odwrócenie (dyn_flip)')
+            self._finish(st, pos); return
     # ---------------------------------------------------------------- wejście
     def _enter(self, st, now):
         c = self.cfg
