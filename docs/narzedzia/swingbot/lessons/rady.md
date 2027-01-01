@@ -494,3 +494,33 @@ Uwaga: liczba zamkniętych wierszy historii wzrosła od 20.12 z 482 do 752 (plik
 - Jak sprawdzić: bez zmian względem wpisu z 27.12 (cecha `in_opp` w `engine.py` i `touch.py`, 560 wyzwoleń CHoCH i 751 dotknięć, osobno obie połowy roku, błąd standardowy, brać pod uwagę tylko przy tym samym znaku w obu połowach i różnicy ponad dwa błędy; test wymaga uzupełnienia rocznych danych badawczych). Dodatkowo przy tym samym teście można rozbić wyniki wg oceny A/B/C, żeby sprawdzić, czy punkt za cel ≥ 3R (stały dla a–c) nie zaciera różnic między ocenami. Kodu i konfiguracji nie zmieniam.
 
 **Pewność:** N = 1 wspólne wejście (cztery boty to ta sama pozycja), łącznie z `in_opp` N 2 (oba stop); interwencje nadzorcy N 3; boty a–d po 2–8 transakcji; bot e epoka 3 N 8 zamkniętych plus jedna otwarta; N < 20. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu ani o zmianie zasad.
+
+## 2027-01-01 (wieczór): long 01.01 17:15, wspólny dla a, b, b2, c (stop 20:54 UTC)
+
+**Co się stało.** Zwykłymi słowami: cena zrobiła na H1 14:00 gwałtowny wyrzut w dół (dołek 48 562,4, 4 396 BTC) i w tej samej godzinie wróciła do 48 927,6. To utworzyło strefę popytu H1 48 562,4–48 927,6. O 17:15 a, b, b2 i c kupiły long po 49 313,5 (CHoCH M15, impulsowa świeca, wolumen 1,74× MA20, trend H4 zgodny, ocena B, ryzyko 15% konta, 40×). Stop 48 810,64 leżał 1,02% niżej (1R = 502,86 USD), 0,1% pod dołkiem świecy dotykającej 48 859,5, czyli wewnątrz strefy.
+- Cena poszła w górę tylko o 55 USD (MFE 0,11R, M15 17:15), potem przez 3,5 h schodziła i wracała na 48 930–49 150. O 20:45 M15 zeszła do 48 658,9 i o 20:54 padł stop (−1,00R brutto, −1,18R netto).
+- To nie był krótki knot: M15 21:00 zeszła do 48 304,5 (pod dalszy brzeg strefy), 21:15 do 47 666,0, 21:30 do 47 407,4, czyli 1 403 USD (2,8R) pod naszym stopem. O 21:51 cena 47 635,2. Bez stopu strata byłaby ponad dwa razy większa.
+- Przeciwna strefa podaży H1 49 626,9–51 714,2 leżała tylko 313,4 USD (0,62R) nad wejściem, więc do celu 4R (51 324,94) cena musiałaby przejść przez całą strefę. Bot d pominął to wejście (`pominięte_miejsce`, `room_r` 0,6, wymóg ≥ 2,0R).
+
+| bot | prowadzenie | wyjście | wynik netto | USDT | konto | suma R netto od startu (opis) |
+|---|---|---|---|---|---|---|
+| a | cel 4R, bez TP1 | stop 20:54 | −1,18R | −84,33 | 393,54 | −4,99R (N 8) |
+| b | TP1 2R (nie padł), stop początkowy | stop 20:54 | −1,18R | −131,63 | 614,23 | −1,17R (N 8) |
+| b2 | TP1 2R (nie padł) + trailing | stop 20:54 | −1,18R | −113,99 | 531,91 | −1,98R (N 9) |
+| c | TP1 1R (nie padł) + trailing | stop 20:54 | −1,18R | −117,12 | 546,52 | −2,98R (N 9) |
+| d | cel w przeciwnej strefie | pominięte (`room_r` 0,6) | — | — | 775,73 | −2,38R (N 2) |
+
+**Czego to uczy** (jedno wspólne wejście, tylko opis)
+- Wszystkie cztery warianty wyszły tak samo, bo przy MFE 0,11R ani TP1 1R (49 816,36, zabrakło 447 USD), ani TP1 2R (50 319,22) nie miały szansy zadziałać. Różnice między wariantami powstają tylko na wejściach, które dochodzą do 1–2R: b − a to +3,82R, a całość pochodzi z czterech wejść z MFE ≥ 2R (na pozostałych czterech wyniki są identyczne).
+- Nadzorca nie miał okazji do wyjścia z Węża pkt 8. Przed stopem nie było zamkniętej świecy H1 przeciw pozycji (zamknięcia 17:00 49 182,1, 18:00 48 989,6, 19:00 49 070,0); H1 20:00 zamknęła się o 21:00 na 48 837,9 (pod dołkiem 48 859,5), 6 minut po stopie. Interwencje nadzorcy bez zmian: N 3.
+- Szerszy stop by nie pomógł. Stop 1,5% za dalszym brzegiem strefy (47 834,0) też by padł (dołek 47 407,4), tylko wejście byłoby mniejsze. Wynik to pęknięcie całej strefy, a nie za ciasny bufor; to jeden punkt przeciw prostemu wnioskowi „szerszy bufor ratuje”, ale nie test hipotezy z 20.12 (ta dotyczy średniej z 560 wyzwoleń).
+- Filtr miejsca z d (cel w przeciwnej strefie co najmniej 2R, a gdy strefy brak w zasięgu `room_r` 10,0, też pominięcie) ma za sobą 7 pominięć. Na 6 wspólnych wejściach pominiętych przez d bot a zrobił ΣR −2,61R (średnio −0,44R; w tym trzy wyjścia nadzorcy +1,41R, −0,58R, +0,10R i trzy stopy −1,22R, −1,14R, −1,18R). Na 2 wejściach wziętych przez d (19.12 21:15 i 20.12 06:15, oba stopy) ΣR −2,38R (średnio −1,19R). Czyli d ma lepszą sumę (−2,38R) niż a (−4,99R), ale różnica 2,61R to dokładnie wynik wejść, które d pominął; na wejściach, które d wziął, wynik na transakcję jest gorszy (−1,19R wobec −0,44R), więc filtr nie wybrał lepszych, tylko ograniczył liczbę transakcji.
+- Dane doradcze: delta przeciw pozycji w 9 z 14 kwadransów (pierwsze cztery z rzędu −29,4%, −5,4%, −31,4%, −45,0%), OI 37 345 → 37 048 (−0,8%), funding ≈ 0. Ostatnie dwa kwadranse (−16,3%, −18,8%) były umiarkowane i nie odróżniały się od kwadransów 17:30–18:15 (od −5,4% do −45,0%), po których cena jeszcze wracała; po zamknięciu pozycji dane doradcze nie są zapisywane (M15 21:00–21:30 bez danych). Wyłącznie doradcze, bez testu na historii.
+- Bot e (epoka 3, nie jest nadzorowany, bez poleceń): od dziś wyłączony w tym repo (`enabled: false`, commit 7083b80: „bo od 1.01.2027 pracuje na serwerze, repo sprezyna-btc-3d”). W `state.json` z `swingbot-data` został ostatni stan z 21:08: otwarty long z 15:15 po 49 009,7 (stop 48 076,78, cel 49 626,9, MAE 0,72R). Cena zeszła w M15 21:15 do 47 666,0, czyli pod ten stop, ale zamknięcia w tym repo nie ma i nie będzie; to opis, wynik policzy serwer, jeśli tam prowadzi tego longa.
+
+**Co można sprawdzić (jedna hipoteza, zapisana przed testem; osobna od hipotezy `in_opp` z 27.12 i 30.12)**
+- Hipoteza: wejścia CHoCH spełniające warunek miejsca z bota d (`room` w przedziale [2R, 10R)) nie mają wyższej średniej R netto niż pozostałe wejścia CHoCH; przewaga d w wyniku (jeśli się pojawi) wynika z mniejszej liczby transakcji, a nie z lepszego wyboru.
+- Uzasadnienie: w a na 8 wejściach `room` [2R, 10R) to N 2 (−1,19R średnio), poza przedziałem N 6 (−0,44R średnio); dziś trzeci stop z rzędu (a, b, b2) na wspólnym wejściu; d pominął łącznie 7 wejść: 4 z `room` < 2R (1,7R, 0,2R, 0,9R, 0,6R) i 3 z `room` 10,0 (brak strefy w zasięgu; dwa z nich to wejścia `in_opp` z wpisów 27.12 i 30.12, gdzie `room` jest liczony błędnie).
+- Jak sprawdzić: w `engine.py` i `replay.py` policzyć dla 560 wyzwoleń CHoCH średnią R netto i błąd standardowy w grupach `room` < 1R, 1–2R, [2R, 10R), 10R (wejścia `in_opp` oznaczyć osobno, bo ich `room` 10,0 bywa błędne), osobno pierwszą i drugą połowę roku; brać pod uwagę tylko, jeśli znak różnicy [2R, 10R) wobec reszty jest ten sam w obu połowach i różnica przekracza dwa błędy. Kodu i konfiguracji nie zmieniam.
+
+**Pewność:** N = 1 wspólne wejście (cztery boty to ta sama pozycja), a–d po 2–9 transakcji, porównanie filtra d: N 6 pominiętych wobec N 2 wziętych; interwencje nadzorcy N 3; N < 20. Nic z tego nie mówi jeszcze o skuteczności żadnego wariantu ani o zmianie zasad.
